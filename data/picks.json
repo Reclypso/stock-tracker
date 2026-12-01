@@ -274,7 +274,7 @@
       "thesis": "Medium-term: Telos beat and raised on Nov 9 (record profit since IPO, full-year revenue guide lifted to $198-201M, +20-22%) and the gap has held for 4 days near a new 52-week high. Post-earnings drift toward analyst targets of $9-11 is the play; graded C because it already ran about 55% in 4 days and Q3 revenue grew only 7%.",
       "catalyst": "Q3 2026 beat-and-raise (Nov 9) plus $58M of new Xacta/Information Assurance orders and analyst target raises (B. Riley $11, Needham $9)",
       "grade": "C",
-      "stop": 6.8,
+      "stop": 7.48,
       "target": 9,
       "targetBase": 9,
       "targetBull": 11,
@@ -354,7 +354,8 @@
       "baseTimeframe": "1-2 months",
       "bullTimeframe": "2-3 months",
       "bullCase": "if new Xacta/government awards keep landing and TSA PreCheck volumes keep Q4 at the top of its guide, re-rating it toward B. Riley's $11 target",
-      "horizon": "swing"
+      "horizon": "swing",
+      "initialStop": 6.8
     },
     {
       "id": "2026-11-12-SLS",
@@ -476,7 +477,8 @@
       "baseTimeframe": "by the Dec 12 FDA decision",
       "bullTimeframe": "1-3 months after approval and launch",
       "bullCase": "the FDA approves Quimilza on time and the BYSANTI/NEREUS launches add sales growth",
-      "horizon": "fast"
+      "horizon": "fast",
+      "eventDate": "2026-12-12"
     },
     {
       "id": "2026-11-27-AFG",
@@ -863,7 +865,7 @@
       "thesis": "Macro (long-term): Fed hiking (Dec 9 hike ~99% priced), 10y real yield at an 18-year high and a 20-month-high dollar keep rotating money out of long-duration tech/AI and commodities into dividend/value defensives. SCHD is ~20% staples + ~19% health care (the two top RS sectors) with only ~12% tech, 3.1% SEC yield, Stage 2 within 2.4% of its 52w high.",
       "catalyst": "Rotation confirms on a close above 35.75 (Nov 27 high); data window: JOLTS Dec 1, ADP Dec 2, jobs Dec 4, FOMC Dec 8-9, CPI Dec 10",
       "grade": "B",
-      "stop": 34,
+      "stop": 34.45,
       "initialStop": 34,
       "target": 39,
       "targetBase": 39,
