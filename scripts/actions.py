@@ -9,18 +9,21 @@
 Default is report-only: it writes only --out / --md, refuses to write those
 over picks.json / stopped.json / prices.json, and writes nothing with
 --dry-run (or without --out). The markdown block is printed to stdout for
-the briefing. TRIM and RAISE STOP stay advisories (RAISE STOP lines carry
-the `pick.mjs update` command).
+the briefing.
 
 `--apply` auto-closes clear "call fell through" cases (SELL and TIME EXIT
 on an official close or a thesis-failed flag — never a quote-only SELL)
-through the same close/stop path as `pick.mjs close`. Stop-rule SELLs are
+through the same close/stop path as `pick.mjs close`, and applies RAISE STOP
+advisories when the new stop is strictly higher than the current one
+(stops on longs are never loosened). Applied raises are marked "applied"
+in the JSON and markdown. TRIM stays an informational note (no shares are
+held on the tracker, so there is nothing to trim). Stop-rule SELLs are
 moved to stopped.json (like check_stops.py). Other closes stay in
 picks.json with status=closed, exitDate, exitPrice, and exitReason.
-`--dry-run` (the safe default for testing) reports what would close and
-writes nothing to the tracker. Scan routines must pass `--apply`. Backups
-go to /tmp/stock-tracker-backups; writes are atomic (temp + rename) after
-JSON validation.
+`--dry-run` (or omitting `--apply`) is preview only: it reports what would
+close or be raised and writes nothing to the tracker. Scan routines must
+pass `--apply`. Backups go to /tmp/stock-tracker-backups; writes are
+atomic (temp + rename) after JSON validation.
 
 Daily bars come from yfinance (no key, ~1 year), only completed sessions up to
 the last US close, and only closes after the pick was called count toward
@@ -540,9 +543,15 @@ def render_markdown(doc: dict) -> str:
             label = f"TRIM {FRACTION_TEXT.get(a.get('fraction'), a.get('fraction'))}"
         if label == "RAISE STOP":
             text = f"{i}. **RAISE STOP {a['ticker']}** {a['stop']} -> {a['newStop']}: {a['why']}."
+            if a.get("applied"):
+                text += " (applied)"
+            elif a.get("wouldApply"):
+                text += " (would apply)"
         else:
             when = " at the open" if a["action"] in ("SELL", "TIME EXIT", "TRIM") else ""
             text = f"{i}. **{label} {a['ticker']}**{when}: {a['why']}."
+            if a["action"] == "TRIM":
+                text += " _(note only; no shares are held on the tracker)_"
         if a.get("basis") == "quote":
             text += " _(quote-based)_"
         if a.get("command"):
@@ -660,12 +669,21 @@ def is_auto_close(action: dict) -> bool:
     return True
 
 
-def closeable_actions(actions: list[dict]) -> list[dict]:
-    """One auto-close per pick id, keeping the first (highest priority) action."""
+def is_auto_raise(action: dict) -> bool:
+    """Official-close RAISE STOP with a usable newStop. Quote-based raises are not applied."""
+    if action.get("action") != "RAISE STOP":
+        return False
+    if action.get("basis") == "quote":
+        return False
+    return usable_number(action.get("newStop")) is not None
+
+
+def _unique_actions(actions: list[dict], predicate) -> list[dict]:
+    """One matching action per pick id, keeping the first (highest priority) hit."""
     seen: set[str] = set()
     out: list[dict] = []
     for action in actions:
-        if not is_auto_close(action):
+        if not predicate(action):
             continue
         pid = str(action.get("id") or "")
         if not pid or pid in seen:
@@ -673,6 +691,16 @@ def closeable_actions(actions: list[dict]) -> list[dict]:
         seen.add(pid)
         out.append(action)
     return out
+
+
+def closeable_actions(actions: list[dict]) -> list[dict]:
+    """One auto-close per pick id, keeping the first (highest priority) action."""
+    return _unique_actions(actions, is_auto_close)
+
+
+def raisable_actions(actions: list[dict]) -> list[dict]:
+    """One RAISE STOP per pick id, keeping the first (highest priority) action."""
+    return _unique_actions(actions, is_auto_raise)
 
 
 def _validate_payload(path: Path, payload: dict, key: str) -> None:
@@ -721,12 +749,15 @@ def apply_closes(
     *,
     now_iso: str | None = None,
 ) -> tuple[dict, dict, dict, list[dict]]:
-    """Apply auto-close actions to copies of the tracker docs. Pure; no I/O.
+    """Apply auto-close and RAISE STOP actions to copies of the tracker docs. Pure; no I/O.
 
     Stop-rule SELLs are moved to stopped.json (same shape as check_stops.py).
     Other SELL / TIME EXIT actions stay in picks.json with status=closed,
-    exitDate, exitPrice, and exitReason. Already-closed or missing picks are
-    skipped. Quote-based actions must not be passed in (use closeable_actions).
+    exitDate, exitPrice, and exitReason. RAISE STOP updates pick.stop only
+    when the new level is strictly higher than the current stop (longs are
+    never loosened). TRIM is ignored. Already-closed or missing picks are
+    skipped. Quote-based actions must not be passed in (use closeable_actions
+    / raisable_actions).
     """
     picks = list(picks_doc.get("picks") or [])
     if not isinstance(picks_doc.get("picks"), list):
@@ -784,6 +815,34 @@ def apply_closes(
             removed.add(pid)
         applied.append(record)
 
+    for action in raisable_actions(actions):
+        pid = str(action.get("id") or "")
+        pick = live.get(pid)
+        if not pick or pid in removed or not is_open_status(pick):
+            continue
+        if side_of(pick) != "long":
+            continue
+        new_stop = usable_number(action.get("newStop"))
+        if new_stop is None:
+            continue
+        current = usable_number(pick.get("stop"))
+        if current is not None and new_stop <= current:
+            continue  # never loosen, and skip no-ops
+        old_stop = current if current is not None else pick.get("stop")
+        if pick.get("initialStop") is None and current is not None and current > 0:
+            pick["initialStop"] = current
+        pick["stop"] = px(new_stop)
+        applied.append({
+            "id": pid,
+            "ticker": str(pick.get("ticker") or action.get("ticker") or ""),
+            "action": "RAISE STOP",
+            "rule": str(action.get("rule") or "raise stop").strip(),
+            "why": str(action.get("why") or "").strip(),
+            "oldStop": px(old_stop) if old_stop is not None else old_stop,
+            "newStop": pick["stop"],
+            "applied": True,
+        })
+
     new_picks = []
     for original in picks:
         if not isinstance(original, dict) or not original.get("id"):
@@ -805,16 +864,56 @@ def apply_closes(
 
 def render_apply(applied: list[dict], *, dry_run: bool) -> str:
     if not applied:
-        return "APPLY: no SELL/TIME EXIT closes to apply." if not dry_run else "DRY RUN: no SELL/TIME EXIT closes would be applied."
-    verb = "DRY RUN: would close" if dry_run else "Applied close"
+        return (
+            "DRY RUN: no closes or stop raises would be applied."
+            if dry_run
+            else "APPLY: no closes or stop raises to apply."
+        )
     lines = []
     for rec in applied:
+        if rec.get("action") == "RAISE STOP":
+            verb = "DRY RUN: would raise stop" if dry_run else "Applied raise stop"
+            lines.append(
+                f"{verb} {rec.get('ticker')} ({rec.get('id')}) "
+                f"{rec.get('oldStop')} -> {rec.get('newStop')} [{rec.get('rule')}]"
+            )
+            continue
+        verb = "DRY RUN: would close" if dry_run else "Applied close"
         where = "stopped.json" if rec.get("toStopped") else "picks.json (closed)"
         lines.append(
             f"{verb} {rec.get('ticker')} ({rec.get('id')}) @ {rec.get('exitPrice')} "
             f"on {rec.get('exitDate')} [{rec.get('rule')}] -> {where}"
         )
     return "\n".join(lines)
+
+
+def apply_commit_message(applied: list[dict]) -> str:
+    closes = [r for r in applied if r.get("action") != "RAISE STOP"]
+    raises = [r for r in applied if r.get("action") == "RAISE STOP"]
+
+    def names(rows: list[dict]) -> str:
+        return ", ".join(str(r.get("ticker") or r.get("id") or "?") for r in rows)
+
+    parts = []
+    if closes:
+        parts.append(f"Close {len(closes)} pick(s): {names(closes)}")
+    if raises:
+        parts.append(f"Raise stop {len(raises)} pick(s): {names(raises)}")
+    return "; ".join(parts) or "Apply tracker actions"
+
+
+def annotate_applied(doc: dict, applied: list[dict], *, dry_run: bool) -> None:
+    """Mark applied (or would-apply) close/raise actions and refresh markdown."""
+    by_id_action = {(str(r.get("id") or ""), r.get("action")): r for r in applied}
+    for action in doc.get("actions") or []:
+        rec = by_id_action.get((str(action.get("id") or ""), action.get("action")))
+        if not rec:
+            continue
+        if dry_run:
+            action["wouldApply"] = True
+        else:
+            action["applied"] = True
+    doc["markdown"] = render_markdown(doc)
 
 
 
@@ -865,7 +964,7 @@ def publish_tracker(message: str, files: list[Path]) -> int:
 
 def parse_args(argv=None):
     ap = argparse.ArgumentParser(
-        description="Build the 5 AM exit-actions list; with --apply, auto-close fallen-through picks."
+        description="Build the 5 AM exit-actions list; with --apply, auto-close fallen-through picks and raise stops."
     )
     ap.add_argument("--picks", type=Path, default=PICKS_PATH, help="picks.json to read (and write with --apply)")
     ap.add_argument("--prices", type=Path, default=PRICES_PATH, help="prices.json to read (quotes fallback; pruned on stop-out)")
@@ -876,9 +975,9 @@ def parse_args(argv=None):
     ap.add_argument("--bars-json", type=Path, help='offline bars {"TICKER": [[date,o,h,l,c,v],...]}')
     ap.add_argument("--no-fetch", action="store_true", help="no yfinance: use --bars-json and/or quotes")
     ap.add_argument("--now", help="ISO timestamp to evaluate as of (default: now)")
-    ap.add_argument("--dry-run", action="store_true", help="print only; write nothing (safe default for testing closes)")
+    ap.add_argument("--dry-run", action="store_true", help="print only; write nothing (preview of closes and stop raises)")
     ap.add_argument("--apply", action="store_true",
-                    help="auto-close SELL/TIME EXIT (stop, time exit, event passed, thesis failed). Routines must pass this.")
+                    help="auto-close SELL/TIME EXIT and apply RAISE STOP (never loosen). TRIM stays a note. Routines must pass this.")
     ap.add_argument("--invalidate", action="append", default=[], metavar="TICKER=reason",
                     help="treat TICKER as thesis-failed for this run (repeatable)")
     ap.add_argument("--backup-dir", type=Path, default=BACKUP_DIR, help="where to write pre-apply backups")
@@ -958,7 +1057,7 @@ def main(argv=None, fetch=fetch_bars) -> int:
     doc = build_actions(picks, bars_by, session, quotes=quotes, regime_color=regime_color, fetch_errors=errors)
     applied: list[dict] = []
     apply_note = ""
-    if args.apply or any(is_auto_close(a) for a in doc["actions"]) or invalidate:
+    if args.apply or any(is_auto_close(a) or is_auto_raise(a) for a in doc["actions"]) or invalidate:
         # Always compute what --apply would do, so a dry run can report it.
         new_picks, new_stopped, new_prices, applied = apply_closes(
             {"picks": picks}, stopped_doc, prices_doc, doc["actions"], now_iso=doc["generatedAt"]
@@ -967,6 +1066,7 @@ def main(argv=None, fetch=fetch_bars) -> int:
         apply_note = render_apply(applied, dry_run=would)
         doc["applied"] = applied
         doc["applyDryRun"] = would
+        annotate_applied(doc, applied, dry_run=would)
         if args.apply or applied:
             print(apply_note, file=sys.stderr)
 
@@ -985,20 +1085,23 @@ def main(argv=None, fetch=fetch_bars) -> int:
     if write_tracker:
         try:
             atomic_write_json(args.picks, new_picks, key="picks", backup_dir=args.backup_dir)
-            atomic_write_json(args.prices, new_prices, key="prices", backup_dir=args.backup_dir)
+            # Only rewrite prices when a close may have dropped an open ticker.
+            if any(r.get("action") != "RAISE STOP" for r in applied):
+                atomic_write_json(args.prices, new_prices, key="prices", backup_dir=args.backup_dir)
             if any(r.get("toStopped") for r in applied):
                 atomic_write_json(args.stopped, new_stopped, key="stopped", backup_dir=args.backup_dir)
         except Exception as exc:
             print(f"APPLY failed, tracker files left unchanged: {exc}", file=sys.stderr)
             return 1
-        wrote_paths = [args.picks, args.prices]
+        wrote_paths = [args.picks]
+        if any(r.get("action") != "RAISE STOP" for r in applied):
+            wrote_paths.append(args.prices)
         if any(r.get("toStopped") for r in applied):
             wrote_paths.append(args.stopped)
         print("wrote " + ", ".join(str(p) for p in wrote_paths), file=sys.stderr)
         live = args.picks.resolve() == PICKS_PATH.resolve()
         if live and not args.no_push:
-            names = ", ".join(r.get("ticker") or r.get("id") or "?" for r in applied)
-            msg = f"Close {len(applied)} pick(s): {names}"
+            msg = apply_commit_message(applied)
             pub = publish_tracker(msg, wrote_paths)
             if pub != 0:
                 return pub

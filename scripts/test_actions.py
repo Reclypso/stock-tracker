@@ -444,20 +444,84 @@ class ApplyTests(unittest.TestCase):
 
     def test_apply_skips_quote_sell_and_trim(self):
         # Quote-only stop: SELL is listed but not applied (need the official close).
+        # Lottery TRIM at target, no eventDate: TRIM is a note only, no RAISE STOP.
         quote_pick = {"id": "q-1", "ticker": "QUOT", "status": "open", "priceAtCall": 10.0,
                       "stop": 9.0, "type": "swing", "dateCalled": "2026-11-20",
                       "calledAt": "2026-11-20T22:00:00Z"}
-        trim_bars = mk(flat_then([10.5, 11.2, 11.9, 12.5]))
-        trim_pick = pick_after(trim_bars, 4, ticker="TRIM", id="2026-11-20-TRIM")
+        trim_bars = mk(flat_then([10.5, 16.0]))
+        trim_pick = pick_after(trim_bars, 2, ticker="TRIM", id="2026-11-20-TRIM",
+                              type="lottery", thesis="Lottery: test")
         self.write([quote_pick, trim_pick], {"TRIM": trim_bars},
-                   prices={"QUOT": {"price": 8.8}, "TRIM": {"price": 12.5}})
+                   prices={"QUOT": {"price": 8.8}, "TRIM": {"price": 16.0}})
         before = (self.picks.read_text(), self.prices.read_text(), self.stopped.read_text())
         code, out, err = self.main(self.argv("--apply"))
         self.assertEqual(code, 0, err)
         self.assertIn("SELL QUOT", out)
         self.assertIn("TRIM", out)
-        self.assertIn("no SELL/TIME EXIT closes", err)
+        self.assertIn("note only; no shares are held on the tracker", out)
+        self.assertIn("no closes or stop raises to apply", err)
         self.assertEqual((self.picks.read_text(), self.prices.read_text(), self.stopped.read_text()), before)
+
+    def test_apply_raises_stop(self):
+        bars = mk(flat_then([10.5, 11.6]))  # +1.6R, raise to breakeven 10.0; no TRIM yet
+        p = pick_after(bars, 2, ticker="WIN", id="2026-11-20-WIN")
+        self.write([p], {"WIN": bars}, prices={"WIN": {"price": 11.6}})
+        prices_before = self.prices.read_text()
+        code, out, err = self.main(self.argv("--apply", "--out", str(self.out)))
+        self.assertEqual(code, 0, err)
+        self.assertIn("RAISE STOP WIN", out)
+        self.assertIn("(applied)", out)
+        self.assertIn("Applied raise stop WIN", err)
+        pick = json.loads(self.picks.read_text())["picks"][0]
+        self.assertEqual(pick["status"], "open")
+        self.assertEqual(pick["stop"], 10.0)
+        self.assertEqual(pick["initialStop"], 9.0)
+        self.assertEqual(json.loads(self.stopped.read_text())["stopped"], [])
+        self.assertEqual(self.prices.read_text(), prices_before)  # raise-only does not rewrite prices
+        actions_doc = json.loads(self.out.read_text())
+        rec = actions_doc["applied"][0]
+        self.assertEqual(rec["action"], "RAISE STOP")
+        self.assertEqual(rec["oldStop"], 9.0)
+        self.assertEqual(rec["newStop"], 10.0)
+        self.assertTrue(rec["applied"])
+        self.assertIn("(applied)", actions_doc["markdown"])
+
+    def test_apply_raise_stop_dry_run_does_not_write(self):
+        bars = mk(flat_then([10.5, 11.6]))
+        p = pick_after(bars, 2, ticker="WIN", id="2026-11-20-WIN")
+        self.write([p], {"WIN": bars})
+        code, out, err = self.main(self.argv("--apply", "--dry-run", "--out", str(self.out)))
+        self.assertEqual(code, 0, err)
+        self.assertIn("RAISE STOP WIN", out)
+        self.assertIn("(would apply)", out)
+        self.assertIn("DRY RUN: would raise stop WIN", err)
+        self.assertFalse(self.out.exists())
+        self.assertEqual((self.picks.read_text(), self.prices.read_text(), self.stopped.read_text()), self.snapshot)
+
+    def test_apply_never_loosens_a_higher_existing_stop(self):
+        p = pick_after(mk(flat_then([10.5, 11.6])), 2, ticker="WIN", id="2026-11-20-WIN",
+                       stop=10.5, initialStop=9.0)
+        stale = {"action": "RAISE STOP", "id": p["id"], "ticker": "WIN", "newStop": 10.0,
+                 "rule": "breakeven", "why": "stale lower stop", "basis": "close"}
+        picks_doc, _, _, applied = actions.apply_closes(
+            {"picks": [p]}, {"stopped": []}, {"prices": {}}, [stale]
+        )
+        self.assertEqual(applied, [])
+        self.assertEqual(picks_doc["picks"][0]["stop"], 10.5)
+
+    def test_pure_apply_raise_is_idempotent(self):
+        bars = mk(flat_then([10.5, 11.6]))
+        p = pick_after(bars, 2)
+        res = evaluate_pick(p, bars, WED)
+        self.assertIn("RAISE STOP", kinds(res))
+        picks_doc, stopped_doc, _, applied = actions.apply_closes(
+            {"picks": [p]}, {"stopped": []}, {"prices": {"FAKE": {"price": 11.6}}}, res["actions"]
+        )
+        self.assertEqual(len(applied), 1)
+        self.assertEqual(applied[0]["action"], "RAISE STOP")
+        self.assertEqual(picks_doc["picks"][0]["stop"], 10.0)
+        _, _, _, applied2 = actions.apply_closes(picks_doc, stopped_doc, {"prices": {}}, res["actions"])
+        self.assertEqual(applied2, [])
 
     def test_apply_invalidate_and_already_closed(self):
         bars = mk(flat_then([10.2, 10.4, 10.3]))
@@ -547,6 +611,25 @@ class PickCliCloseTests(unittest.TestCase):
         self.assertEqual(pick["exitDate"], "2026-11-25")
         self.assertEqual(pick["exitReason"], "time exit")
         self.assertEqual(json.loads(self.stopped.read_text())["stopped"], [])
+
+    def test_update_stop_raises_but_refuses_to_lower(self):
+        code, _, err = self.run_cli([
+            "update", "--id", "2026-11-20-FAKE", "--stop", "9.50",
+            "--picks", str(self.picks),
+        ])
+        self.assertEqual(code, 0, err)
+        pick = json.loads(self.picks.read_text())["picks"][0]
+        self.assertEqual(pick["stop"], 9.5)
+        self.assertEqual(pick["initialStop"], 9.0)
+
+        code, out, err = self.run_cli([
+            "update", "--id", "2026-11-20-FAKE", "--stop", "8.00",
+            "--picks", str(self.picks),
+        ])
+        self.assertNotEqual(code, 0)
+        self.assertTrue("never lowered" in err or "never lowered" in out)
+        pick = json.loads(self.picks.read_text())["picks"][0]
+        self.assertEqual(pick["stop"], 9.5)
 
 
 if __name__ == "__main__":

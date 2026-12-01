@@ -145,6 +145,7 @@ failed setup checks (stored on the pick); caps and bad inputs can't be overridde
 --dry-run builds and vets the pick and prints it: no file write, no git.
 New picks get side "long", initialStop = --stop, and a vet summary.
 --event-date is the binary's decision date (lottery exit rules use it).
+On update, --stop for a long (the default side) may only be raised, never lowered.
 --partial records a trim (e.g. "0.33@15.20") so the exit engine trails the rest.
 --base-timeframe and --bull-timeframe override --timeframe for that case.
 --bull-case is the condition behind the bull target ("if ..."). On update,
@@ -612,6 +613,11 @@ function syncTargetAlias(pick) {
   else if (pick.target != null && pick.targetBase == null) pick.targetBase = pick.target;
 }
 
+function sideOf(pick) {
+  const raw = pick && pick.side != null ? String(pick.side).trim().toLowerCase() : "";
+  return raw || "long";
+}
+
 function applyUpdate(pick, flags, reasons) {
   if (flags.ticker !== undefined) pick.ticker = parseTicker(flags.ticker);
   if (flags.company !== undefined) pick.company = flags.company;
@@ -624,6 +630,12 @@ function applyUpdate(pick, flags, reasons) {
   if (flags.grade !== undefined) pick.grade = parseGrade(flags.grade);
   if (flags.stop !== undefined) {
     const next = parsePositive("stop", flags.stop);
+    const current = Number(pick.stop);
+    if (sideOf(pick) === "long" && Number.isFinite(current) && current > 0 && next < current) {
+      throw new Error(
+        `--stop ${next} is below the current stop ${current}; stops on longs may only be raised, never lowered`,
+      );
+    }
     // Keep the original risk (R) when a stop is trailed up on an older pick.
     if (pick.initialStop == null && Number(pick.stop) > 0) pick.initialStop = Number(pick.stop);
     pick.stop = next;

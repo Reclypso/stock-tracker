@@ -118,7 +118,7 @@ Projection details and horizon (all optional; `""` clears the three text fields 
 node scripts/pick.mjs update --id 2026-11-09-IONQ --base-timeframe "3-6 months" --bull-timeframe "6-12 months" --bull-case "the DOD contract is signed" --horizon fast
 ```
 
-Any add field can be passed to `update` (`--ticker`, `--price`, `--company`, `--thesis`, `--catalyst`, `--grade`, `--stop`, `--target`, `--target-base`, `--target-bull`, `--timeframe`, `--notes`, `--date`). `--price` changes the call price, not the exit.
+Any add field can be passed to `update` (`--ticker`, `--price`, `--company`, `--thesis`, `--catalyst`, `--grade`, `--stop`, `--target`, `--target-base`, `--target-bull`, `--timeframe`, `--notes`, `--date`). `--price` changes the call price, not the exit. For a long (the default side), `--stop` may only be raised, never lowered.
 
 ### Add a reason
 
@@ -134,6 +134,17 @@ node scripts/pick.mjs close --id 2026-11-09-IONQ --exit-price 72.50 --reason "ti
 ```
 
 `--date` defaults to today in America/Los_Angeles. This sets `status` to `closed`, plus `exitPrice` and `exitDate`.
+
+## Exit actions
+
+`scripts/actions.py` builds the daily exit list from open picks and official daily closes.
+
+```bash
+python3 scripts/actions.py --picks data/picks.json --prices data/prices.json \
+  --regime ../gates/regime.json --out /tmp/actions.json --md /tmp/actions.md --apply
+```
+
+`--apply` auto-closes fallen-through picks (SELL and TIME EXIT on an official close or a thesis-failed flag — never a quote-only SELL) and raises stops when the engine's RAISE STOP level is strictly higher than the current stop. Stops on longs are never loosened. Applied raises are marked `(applied)` in the JSON and markdown. TRIM is listed as a note only; the tracker does not hold shares, so there is nothing to trim. `--dry-run`, or omitting `--apply`, is preview only and does not write tracker files. Use `--no-push` to write the live data files without committing. Writes are atomic after a backup under `/tmp/stock-tracker-backups`.
 
 ### Remove
 
