@@ -142,7 +142,7 @@
       "thesis": "Medium-term: post-earnings drift after a beat-and-raise; Xeris lifted 2026 revenue guidance and its 2030 outlook to over $1B, and the gap has held for three days. Graded C because the stock has already about tripled this year and carries a lot of debt.",
       "catalyst": "Q3 2026 beat-and-raise (Nov 5): revenue $107.2M (+44% y/y) vs about $101.7M expected, Recorlev +93%; FY26 guide raised to $395-405M; 2030 outlook raised to over $1B from about $750M",
       "grade": "C",
-      "stop": 14,
+      "stop": 15.59,
       "target": 19,
       "targetBase": 19,
       "targetBull": 23,
@@ -201,7 +201,8 @@
       "baseTimeframe": "1-2 months",
       "bullTimeframe": "2-3 months",
       "bullCase": "Recorlev keeps growing fast and more analysts lift targets toward the new $1B-by-2030 outlook",
-      "horizon": "swing"
+      "horizon": "swing",
+      "initialStop": 14.0
     },
     {
       "id": "2026-11-11-CARL",
@@ -213,7 +214,7 @@
       "thesis": "Medium-term: Q3 beat-and-raise (revenue +65% y/y, FY26 guide raised to $78-80M) gapped the AI-personalized spine surgery company to a new 52-week high above $17.23, holding well above the $15.92 open, with a wave of analyst target raises ($22-26). Graded C, not B, because it still loses money (~$7M/quarter adj. EBITDA burn) and has an effective universal S-3 shelf plus routine insider Form 144 sales, so an offering into strength is possible.",
       "catalyst": "Q3 2026 beat-and-raise (Nov 10 after close) and analyst PT raises; next: Q4/2027 guidance early 2027, new aprevo Lumbar Bi-lateral Posterior launch, higher CMS inpatient reimbursement since Oct 1",
       "grade": "C",
-      "stop": 15.8,
+      "stop": 17.47,
       "target": 21.5,
       "targetBase": 21.5,
       "targetBull": 26,
@@ -262,7 +263,8 @@
       "baseTimeframe": "1-2 months",
       "bullTimeframe": "2-3 months",
       "bullCase": "if the new bi-lateral lumbar system and the higher CMS inpatient payment keep growth near 50%+ and the first 2027 guidance beats, and no equity raise lands",
-      "horizon": "swing"
+      "horizon": "swing",
+      "initialStop": 15.8
     },
     {
       "id": "2026-11-12-TLS",
@@ -946,7 +948,7 @@
       "thesis": "Macro (long-term): Oil supply-shock optionality plus a company-specific FCF inflection. Strait of Hormuz tanker/infrastructure attacks keep a geopolitical bid under Brent (~$92), while COP's EPS growth has accelerated 3 straight quarters (-20% -> +107% -> +142% y/y), net debt/EBITDA 0.5x, shares -4.1% y/y from buybacks, and Qatar NFE LNG starts 1H 2027. Machine rubric A (88/100) downgraded to B for oil-surplus/de-escalation risk. Buy only on a reclaim above 143.60 (Nov 17 high); half size (RED regime).",
       "catalyst": "Hormuz shipping attacks / Middle East supply risk; Qatar NFE LNG first half 2027; Q4 earnings Feb 4 2027; 45% CFO return incl. $2.4B/qtr buybacks",
       "grade": "B",
-      "stop": 132.8,
+      "stop": 137.68,
       "initialStop": 132.8,
       "target": 158,
       "targetBase": 158,
