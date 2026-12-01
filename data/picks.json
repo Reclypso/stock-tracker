@@ -1024,6 +1024,83 @@
         "stopAtr": 2.84,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-01-SN",
+      "ticker": "SN",
+      "company": "SharkNinja",
+      "dateCalled": "2026-12-01",
+      "calledAt": "2026-12-01T15:21:33.936Z",
+      "priceAtCall": 236.09,
+      "entryTrigger": 239.5,
+      "side": "long",
+      "type": "long",
+      "thesis": "Multi-year compounder: 14 straight double-digit growth quarters, Q3 2026 sales +21.2% (2nd straight 20%+ qtr), FY26 guide raised to +18-19% sales / $6.65-6.75 adj EPS; ROE ~30%, net debt/EBITDA 0.3x, buying back shares. Buy a breakout over the $239.30 52-week high out of a 4-week $212-239 base.",
+      "catalyst": "New-category flywheel (Ninja Luxe Cafe espresso, Crispi, skincare/beauty +46%, fans/air) plus 25% international growth; next catalyst Q4/FY26 report and FY27 guide ~Feb 2027",
+      "grade": "B",
+      "stop": 211,
+      "initialStop": 211,
+      "target": 300,
+      "targetBase": 300,
+      "targetBull": 470,
+      "timeframe": null,
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Q3 2026: net sales +21.2% to $1.976B (2nd consecutive 20%+ quarter, 14th straight double-digit quarter); net income +79% to $338M, diluted EPS $2.39; Cooking/Beverage +36.6%, Beauty/Home Env +45.8%, International +25.2%.",
+          "sources": [
+            {
+              "title": "SharkNinja Q3 2026 results (Nov 4, 2026)",
+              "url": "https://ir.sharkninja.com/news/news-details/2026/SharkNinja-Reports-Third-Quarter-2026-Results/default.aspx"
+            }
+          ]
+        },
+        {
+          "text": "FY26 outlook raised: sales growth 18-19% (from 16-17%), adj EPS $6.65-6.75 (from $6.45-6.55), adj EBITDA $1.38-1.391B (+21.5-22.5%). Q4 implied ~+17% sales.",
+          "sources": [
+            {
+              "title": "Q3 2026 earnings call transcript",
+              "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-sharkninja-tops-q3-2026-estimates-and-raises-outlook-93CH-5000461"
+            }
+          ]
+        },
+        {
+          "text": "Machine rubric (compounder) B 80/100: Trend Template 7/7, RS rank 93 (+96pp vs SPY 6m), quality pass (ROE 30%, op margin 16%), clean balance sheet (net debt/EBITDA 0.3x, current ratio 2.0, shares -0.4% y/y). A blocked by only 1 quarter of measured acceleration and heavy insider selling.",
+          "sources": []
+        },
+        {
+          "text": "Setup: 4-week base $211.74 (Nov 20 low) to $239.30 (52w high, Dec 1) above rising 21/50/200-day (approx $224/$203/$153). Trigger is a close/hold over $239.50; stop $211 sits under the base low, about 3.0x the 14-day ATR (~$9.4). RED regime = half size.",
+          "sources": []
+        },
+        {
+          "text": "Risk check: no S-1/S-3/424B/ATM in last 90d on EDGAR and share count down y/y; CEO Barrocas sold ~113k sh (~$25M) and CCO Shah ~40k sh (~$9M) on Nov 6 under Form 144 notices, both still hold large stakes (CEO ~1.6M sh) -> soft flag; Q3 gross margin inflated by ~$134M one-time IEEPA tariff refund (mgmt says Q4 adj GM down ~100bp from reinvestment) and tariffs remain a policy risk; ~35x FY26 adj EPS, up ~93% in 6 months so a pullback to the 50-day is possible; $33B large cap, deep liquidity, no halts or reverse splits; next earnings ~Feb 2027 is the main event risk.",
+          "sources": [
+            {
+              "title": "SEC EDGAR SN filings (Form 4s Nov 6 & Nov 16, 2026)",
+              "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001957132&type=&dateb=&owner=include&count=40"
+            }
+          ]
+        }
+      ],
+      "baseTimeframe": "12 months (Dec 2027)",
+      "bullTimeframe": "3 years (Dec 2029)",
+      "bullCase": "if sales keep compounding ~15-20%/yr and adj EPS reaches ~$11-12 by 2029 (about 20% EPS CAGR off the $6.65-6.75 FY26 guide) while the market keeps paying ~40x for a category-creating consumer-tech brand",
+      "horizon": "swing",
+      "sector": "Consumer Cyclical",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-01T15:21:37Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 9.2709,
+        "stopAtr": 3.07,
+        "size": "half"
+      }
     }
   ]
 }
