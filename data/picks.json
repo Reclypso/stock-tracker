@@ -930,6 +930,100 @@
         "size": "half"
       },
       "sector": "ETF: Large Value"
+    },
+    {
+      "id": "2026-12-01-COP",
+      "ticker": "COP",
+      "company": "ConocoPhillips",
+      "dateCalled": "2026-12-01",
+      "calledAt": "2026-12-01T14:57:20.887Z",
+      "priceAtCall": 140.57,
+      "entryTrigger": 143.6,
+      "side": "long",
+      "type": "macro",
+      "thesis": "Macro (long-term): Oil supply-shock optionality plus a company-specific FCF inflection. Strait of Hormuz tanker/infrastructure attacks keep a geopolitical bid under Brent (~$92), while COP's EPS growth has accelerated 3 straight quarters (-20% -> +107% -> +142% y/y), net debt/EBITDA 0.5x, shares -4.1% y/y from buybacks, and Qatar NFE LNG starts 1H 2027. Machine rubric A (88/100) downgraded to B for oil-surplus/de-escalation risk. Buy only on a reclaim above 143.60 (Nov 17 high); half size (RED regime).",
+      "catalyst": "Hormuz shipping attacks / Middle East supply risk; Qatar NFE LNG first half 2027; Q4 earnings Feb 4 2027; 45% CFO return incl. $2.4B/qtr buybacks",
+      "grade": "B",
+      "stop": 132.8,
+      "initialStop": 132.8,
+      "target": 158,
+      "targetBase": 158,
+      "targetBull": 175,
+      "timeframe": "6-12 months",
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Machine rubric A (compounder 88/100): TT 7/7 Stage 2, EPS accelerating 3 qtrs, FCF $11.5B TTM, ROE 18%, net debt/EBITDA 0.5x; above 50-day 137.69 and 200-day 124.94",
+          "sources": [
+            {
+              "title": "COP Q3 2026 results",
+              "url": "https://www.conocophillips.com/news-media/story/conocophillips-announces-third-quarter-2026-results-and-increases-quarterly-ordinary-dividend-by-11/"
+            }
+          ]
+        },
+        {
+          "text": "Macro: oil rose >$1 Dec 1 on Strait of Hormuz shipping attacks (Brent ~$91.6, WTI ~$83.5) after November's steep drop; Fed hike priced for Dec 9",
+          "sources": [
+            {
+              "title": "Reuters via Euronext Dec 1 2026",
+              "url": "https://live.euronext.com/en/financial-news/stocks-start-december-higher-dollar-eases-fed-and-ai-focus"
+            }
+          ]
+        },
+        {
+          "text": "Credit: Fitch affirmed A / stable on Nov 13 (low-cost portfolio, low decline rate, growing FCF); Qatar NFE expected online 1H 2027",
+          "sources": [
+            {
+              "title": "Fitch Nov 13 2026",
+              "url": "https://www.fitchratings.com/research/corporate-finance/fitch-affirms-conocophillips-at-a-outlook-stable-13-11-2026"
+            },
+            {
+              "title": "COP Q3 2026 call",
+              "url": "https://stockanalysis.com/stocks/cop/transcripts/726533-q3-2026/"
+            }
+          ]
+        },
+        {
+          "text": "Bear side: WTI fell ~20% in November; IEA sees a surplus as soon as this quarter; OPEC+ put off 2027 quotas to June; Bernstein cut to Market Perform with a $122 target on Iran de-escalation risk. Two soft risks, so downgraded A->B",
+          "sources": [
+            {
+              "title": "Kalkine Nov 30 2026",
+              "url": "https://kalkine.com/news/energy/opec-skips-2027-quotas-as-exxon-mobil-nysexom-and-conocophillips-nysecop-face-a-monthly-oil-loss"
+            },
+            {
+              "title": "Yahoo/Insider Monkey on Bernstein",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/bernstein-sees-looming-over-conocophillips-030556041.html"
+            }
+          ]
+        },
+        {
+          "text": "Risk check: $166B cap, no offerings (shares shrinking), one discretionary insider sale $782k in 90d (small vs cap), no halts or reverse splits, ~$894M/day traded; not extended (-8.7% 1M); ATR14 3.54, stop 132.80 under the Nov 19/23/25 lows (131.76-133.40 zone) = ~3.0 ATR from trigger; event risk weekly EIA inventories, OPEC/IEA December reports, Hormuz/Iran headlines, earnings Feb 4 2027 (inside timeframe)",
+          "sources": []
+        },
+        {
+          "text": "X check: no mention spike (~85-160 posts/day, steady over 7 days); Alpaca/Finnhub/firehose had no fresh COP filing in the last 12h",
+          "sources": []
+        }
+      ],
+      "baseTimeframe": "3-6 months",
+      "bullTimeframe": "6-18 months",
+      "bullCase": "A fresh Gulf supply disruption lifts Brent back over $100 (it settled $104.77 on Nov 2) while NFE LNG and buybacks drive a 2027 FCF step-up; COP clears its 154.28 52-week high",
+      "horizon": "swing",
+      "sector": "Energy",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-01T14:57:23Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 3.8006,
+        "stopAtr": 2.84,
+        "size": "half"
+      }
     }
   ]
 }
