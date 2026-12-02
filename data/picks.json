@@ -357,7 +357,18 @@
       "bullTimeframe": "2-3 months",
       "bullCase": "if new Xacta/government awards keep landing and TSA PreCheck volumes keep Q4 at the top of its guide, re-rating it toward B. Riley's $11 target",
       "horizon": "swing",
-      "initialStop": 6.8
+      "initialStop": 6.8,
+      "partials": [
+        {
+          "date": "2026-12-01",
+          "fraction": 0.333,
+          "price": 8.86,
+          "returnPct": 18.45,
+          "rule": "base target / +2R",
+          "basis": "close"
+        }
+      ],
+      "trimmed": true
     },
     {
       "id": "2026-11-12-SLS",
