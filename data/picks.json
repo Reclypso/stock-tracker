@@ -264,7 +264,18 @@
       "bullTimeframe": "2-3 months",
       "bullCase": "if the new bi-lateral lumbar system and the higher CMS inpatient payment keep growth near 50%+ and the first 2027 guidance beats, and no equity raise lands",
       "horizon": "swing",
-      "initialStop": 15.8
+      "initialStop": 15.8,
+      "partials": [
+        {
+          "date": "2026-12-02",
+          "fraction": 0.333,
+          "price": 22.82,
+          "returnPct": 30.62,
+          "rule": "base target / +2R",
+          "basis": "close"
+        }
+      ],
+      "trimmed": true
     },
     {
       "id": "2026-11-12-TLS",
@@ -505,7 +516,18 @@
       "bullCase": "the FDA approves Quimilza on time and the BYSANTI/NEREUS launches add sales growth",
       "horizon": "fast",
       "eventDate": "2026-12-12",
-      "initialStop": 3
+      "initialStop": 3,
+      "partials": [
+        {
+          "date": "2026-12-02",
+          "fraction": 0.5,
+          "price": 4.45,
+          "returnPct": 29.17,
+          "rule": "base target",
+          "basis": "close"
+        }
+      ],
+      "trimmed": true
     },
     {
       "id": "2026-11-27-AFG",
