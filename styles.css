@@ -626,6 +626,9 @@ button { font: inherit; color: inherit; }
   gap: 12px;
 }
 .stat-feed { grid-column: 1 / -1; }
+.stat-perf { grid-column: 1 / -1; }
+.stat-perf .value { font-family: var(--f-mono); }
+.stat-perf .perf-note { margin-top: 6px; font-size: 11px; max-width: 90ch; }
 
 /* Ticker tape */
 .tape {
@@ -1237,53 +1240,38 @@ button { font: inherit; color: inherit; }
   padding-top: 2px;
 }
 
-/* Recently stopped out — quiet, collapsed by default. */
-.block-stopped { margin-top: 28px; }
-.stopped-box {
-  border-radius: 16px;
-  border: 1px solid var(--line);
-  background: rgba(8, 10, 22, 0.45);
+/* Completed trades: summary strip, exit-reason tags, trim lines. */
+.completed-sum { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 4px 0 10px; }
+.cs-item { display: inline-flex; flex-direction: column; gap: 2px; }
+.cs-k { font: 600 11px var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.cs-v { font-family: var(--f-mono); font-size: 22px; font-weight: 600; letter-spacing: -0.03em; }
+.completed-note { font-size: 12px; color: var(--ink-3); margin: 0 0 14px; max-width: 70ch; }
+.tag-exit, .tag-trim {
+  font: 600 10px var(--f-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
 }
-.stopped-box > summary {
-  list-style: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-  font: 600 13px var(--f-display);
-  letter-spacing: 0.04em;
-  color: var(--ink-2);
+.tag-exit { color: var(--ink-2); background: rgba(255, 255, 255, 0.06); }
+.tag-exit.is-win { color: var(--up); background: rgba(var(--up-rgb), 0.12); }
+.tag-exit.is-loss { color: var(--down); background: rgba(var(--down-rgb), 0.12); }
+.tag-trim { color: var(--amber); background: rgba(var(--amber-rgb), 0.12); }
+.lead-archived.is-win { --tone: var(--up); --tone-rgb: var(--up-rgb); }
+.lead-archived.is-loss { --tone: var(--down); --tone-rgb: var(--down-rgb); }
+.trim-lines { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); }
+.trim-lines strong { color: var(--ink); font-weight: 600; }
+.completed-more { margin-top: 14px; }
+.completed-more > summary {
+  display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none;
+  padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px;
+  font: 600 13px var(--f-body); color: var(--ink-2);
 }
-.stopped-box > summary::-webkit-details-marker { display: none; }
-.stopped-box > summary:focus { outline: none; }
-.stopped-box > summary:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: -2px;
-  border-radius: 16px;
-}
-.stopped-title { flex: 1; }
-.stopped-box > summary .chev { width: 16px; height: 16px; color: var(--ink-3); margin-left: auto; }
-.stopped-box[open] > summary .chev { transform: rotate(180deg); }
-.stopped-body { padding: 0 16px 14px; }
-.stopped-note { font-size: 12px; color: var(--ink-3); margin: 0 0 10px; }
-.stopped-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.stopped-row {
-  display: grid;
-  grid-template-columns: 72px 90px minmax(0, 1fr) auto;
-  gap: 8px;
-  align-items: baseline;
-  font-size: 12px;
-  padding: 6px 0;
-  border-top: 1px solid var(--line);
-}
-.stopped-ticker { font-family: var(--f-display); font-weight: 700; letter-spacing: 0.02em; }
-.stopped-day, .stopped-close { color: var(--ink-3); font-family: var(--f-mono); font-size: 11px; }
-.stopped-ret { font-family: var(--f-mono); font-weight: 600; }
-@media (max-width: 520px) {
-  .stopped-row { grid-template-columns: 64px 1fr auto; }
-  .stopped-day { display: none; }
-}
+.completed-more > summary::-webkit-details-marker { display: none; }
+.completed-more > summary .chev { width: 16px; height: 16px; color: var(--ink-3); margin-left: auto; }
+.completed-more[open] > summary .chev { transform: rotate(180deg); }
+.completed-more > .leads { margin-top: 14px; }
 @container (min-width: 520px) {
   .quote-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

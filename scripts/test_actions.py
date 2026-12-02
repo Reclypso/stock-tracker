@@ -442,25 +442,111 @@ class ApplyTests(unittest.TestCase):
         self.assertTrue(closed["exitReason"].startswith("15 sessions"))
         self.assertEqual(json.loads(self.stopped.read_text())["stopped"], [])
 
-    def test_apply_skips_quote_sell_and_trim(self):
-        # Quote-only stop: SELL is listed but not applied (need the official close).
-        # Lottery TRIM at target, no eventDate: TRIM is a note only, no RAISE STOP.
+    def test_apply_skips_quote_sell_and_quote_trim(self):
+        # Quote-only stop and quote-only target: listed but not applied (need the official close).
         quote_pick = {"id": "q-1", "ticker": "QUOT", "status": "open", "priceAtCall": 10.0,
                       "stop": 9.0, "type": "swing", "dateCalled": "2026-11-20",
                       "calledAt": "2026-11-20T22:00:00Z"}
-        trim_bars = mk(flat_then([10.5, 16.0]))
-        trim_pick = pick_after(trim_bars, 2, ticker="TRIM", id="2026-11-20-TRIM",
-                              type="lottery", thesis="Lottery: test")
-        self.write([quote_pick, trim_pick], {"TRIM": trim_bars},
-                   prices={"QUOT": {"price": 8.8}, "TRIM": {"price": 16.0}})
+        quote_trim = {"id": "q-2", "ticker": "QTRM", "status": "open", "priceAtCall": 10.0,
+                      "stop": 9.0, "type": "swing", "targetBase": 12.0, "dateCalled": "2026-11-20",
+                      "calledAt": "2026-11-20T22:00:00Z"}
+        self.write([quote_pick, quote_trim], {},
+                   prices={"QUOT": {"price": 8.8}, "QTRM": {"price": 12.5}})
         before = (self.picks.read_text(), self.prices.read_text(), self.stopped.read_text())
         code, out, err = self.main(self.argv("--apply"))
         self.assertEqual(code, 0, err)
         self.assertIn("SELL QUOT", out)
-        self.assertIn("TRIM", out)
-        self.assertIn("note only; no shares are held on the tracker", out)
-        self.assertIn("no closes or stop raises to apply", err)
+        self.assertIn("TRIM 1/3 QTRM", out)
+        self.assertIn("no closes, trims or stop raises to apply", err)
         self.assertEqual((self.picks.read_text(), self.prices.read_text(), self.stopped.read_text()), before)
+
+    def test_apply_records_trim_on_official_close(self):
+        bars = mk(flat_then([10.5, 16.0]))
+        p = pick_after(bars, 2, ticker="TRIM", id="2026-11-20-TRIM", type="lottery",
+                       thesis="Lottery: test", eventDate="2026-12-20")
+        self.write([p], {"TRIM": bars}, prices={"TRIM": {"price": 16.0}})
+        prices_before = self.prices.read_text()
+        code, out, err = self.main(self.argv("--apply"))
+        self.assertEqual(code, 0, err)
+        self.assertIn("TRIM 1/2 TRIM", out)
+        self.assertIn("(applied: trim recorded on the tracker)", out)
+        self.assertIn("Applied trim TRIM", err)
+        pick = json.loads(self.picks.read_text())["picks"][0]
+        self.assertEqual(pick["status"], "open")
+        self.assertTrue(pick["trimmed"])
+        self.assertEqual(pick["partials"], [{"date": "2026-11-25", "fraction": 0.5, "price": 16.0,
+                                              "returnPct": 60.0, "rule": "base target", "basis": "close"}])
+        self.assertEqual(self.prices.read_text(), prices_before)  # a trim does not touch prices
+        self.assertEqual(json.loads(self.stopped.read_text())["stopped"], [])
+        # Next run: already trimmed, so no second TRIM and nothing to apply.
+        code, out, err = self.main(self.argv("--apply"))
+        self.assertEqual(code, 0, err)
+        self.assertNotIn("TRIM 1/2", out)
+        self.assertEqual(len(json.loads(self.picks.read_text())["picks"][0]["partials"]), 1)
+
+    def test_trim_dry_run_writes_nothing(self):
+        bars = mk(flat_then([10.5, 16.0]))
+        p = pick_after(bars, 2, ticker="TRIM", id="2026-11-20-TRIM", type="lottery",
+                       thesis="Lottery: test", eventDate="2026-12-20")
+        self.write([p], {"TRIM": bars})
+        code, out, err = self.main(self.argv("--apply", "--dry-run"))
+        self.assertEqual(code, 0, err)
+        self.assertIn("would trim", err)
+        self.assertEqual((self.picks.read_text(), self.prices.read_text(), self.stopped.read_text()), self.snapshot)
+
+    def test_swing_third_trim_sets_flags_and_keeps_initial_stop(self):
+        bars = mk(flat_then([10.5, 11.0, 12.1]))  # +2R = 12.0
+        p = pick_after(bars, 3, ticker="TLSX", id="2026-11-20-TLSX", stop=10.0, initialStop=9.0, targetBase=15.0)
+        res = evaluate_pick(p, bars, WED)
+        _, _, _, applied = actions.apply_closes({"picks": [p]}, {"stopped": []}, {"prices": {}}, res["actions"])
+        trim = [a for a in applied if a["action"] == "TRIM"]
+        self.assertEqual(len(trim), 1)
+        self.assertEqual(trim[0]["fraction"], 0.333)
+        self.assertEqual(trim[0]["price"], 12.1)
+        self.assertEqual(trim[0]["realizedPct"], 21.0)
+
+    def test_full_exit_after_trim_is_blended_into_stopped(self):
+        # Trimmed 1/3 at 12 (+20%), then stopped at 9.5 (-5%): 1/3*20 + 2/3*(-5) = +3.33%.
+        bars = mk(flat_then([10.5, 12.0, 9.4]))
+        p = pick_after(bars, 3, stop=9.5, initialStop=9.0, targetBase=15.0, trimmed=True,
+                       partials=[{"date": "2026-11-24", "fraction": 0.333, "price": 12.0, "returnPct": 20.0}])
+        res = evaluate_pick(p, bars, WED)
+        self.assertEqual(kinds(res)[0], "SELL")
+        picks_doc, stopped_doc, _, applied = actions.apply_closes(
+            {"picks": [p]}, {"stopped": []}, {"prices": {"FAKE": {"price": 9.4}}}, res["actions"])
+        self.assertEqual(picks_doc["picks"], [])
+        row = stopped_doc["stopped"][0]
+        self.assertEqual(row["closePrice"], 9.4)
+        self.assertAlmostEqual(row["returnPct"], 0.333 * 20.0 + 0.667 * -6.0, delta=0.011)
+        self.assertEqual(row["pick"]["resultPct"], row["returnPct"])
+        self.assertEqual(row["pick"]["status"], "closed")
+        self.assertTrue(applied[0]["trimmed"])
+        self.assertTrue(row["pick"]["trimmed"])
+        self.assertEqual(set(row), {"stoppedDate", "closePrice", "returnPct", "reason", "pick"})
+
+    def test_untrimmed_stop_out_result_matches_old_return(self):
+        bars = mk(flat_then([10.2, 9.4, 8.9]))
+        p = pick_after(bars, 3)
+        res = evaluate_pick(p, bars, WED)
+        _, stopped_doc, _, _ = actions.apply_closes({"picks": [p]}, {"stopped": []}, {"prices": {}}, res["actions"])
+        self.assertEqual(stopped_doc["stopped"][0]["returnPct"], -11.0)
+
+    def test_trimmed_reads_trimmed_flag_or_partials(self):
+        self.assertTrue(actions.trimmed({"trimmed": True}))
+        self.assertTrue(actions.trimmed({"partials": [{"fraction": 0.33}]}))
+        self.assertFalse(actions.trimmed({"partials": []}))
+        self.assertFalse(actions.trimmed({}))
+
+    def test_check_stops_stop_out_blends_trims(self):
+        p = {"id": "x", "ticker": "TRMD", "status": "open", "side": "long", "priceAtCall": 10.0, "stop": 9.5,
+             "dateCalled": "2026-11-01", "calledAt": "2026-11-01T22:00:00Z", "trimmed": True,
+             "partials": [{"date": "2026-11-10", "fraction": 0.5, "price": 12.0}]}
+        _, stopped, _, moved = apply_stops({"picks": [p]}, {"stopped": []}, {"TRMD": 9.0}, WED)
+        row = stopped["stopped"][0]
+        self.assertEqual(row["returnPct"], 5.0)  # half at +20%, half at -10%
+        self.assertEqual(row["pick"]["resultPct"], 5.0)
+        self.assertEqual(row["pick"]["status"], "closed")
+        self.assertEqual(row["pick"]["exitPrice"], 9.0)
 
     def test_apply_raises_stop(self):
         bars = mk(flat_then([10.5, 11.6]))  # +1.6R, raise to breakeven 10.0; no TRIM yet
@@ -611,6 +697,45 @@ class PickCliCloseTests(unittest.TestCase):
         self.assertEqual(pick["exitDate"], "2026-11-25")
         self.assertEqual(pick["exitReason"], "time exit")
         self.assertEqual(json.loads(self.stopped.read_text())["stopped"], [])
+
+    def test_trim_command_records_partial_then_close_blends(self):
+        code, out, err = self.run_cli([
+            "trim", "--id", "2026-11-20-FAKE", "--price", "12", "--fraction", "1/3",
+            "--date", "2026-11-24", "--rule", "base target / +2R", "--picks", str(self.picks),
+        ])
+        self.assertEqual(code, 0, err)
+        pick = json.loads(self.picks.read_text())["picks"][0]
+        self.assertTrue(pick["trimmed"])
+        self.assertEqual(pick["initialStop"], 9.0)
+        self.assertEqual(pick["partials"], [{"date": "2026-11-24", "fraction": 0.333, "price": 12,
+                                              "returnPct": 20.0, "rule": "base target / +2R"}])
+        # trims may not total more than the whole position
+        code, out, err = self.run_cli(["trim", "--id", "2026-11-20-FAKE", "--price", "13",
+                                       "--fraction", "0.8", "--picks", str(self.picks)])
+        self.assertNotEqual(code, 0)
+        self.assertEqual(len(json.loads(self.picks.read_text())["picks"][0]["partials"]), 1)
+        # dry run writes nothing
+        before = self.picks.read_text()
+        code, out, err = self.run_cli(["trim", "--id", "2026-11-20-FAKE", "--price", "13",
+                                       "--fraction", "0.25", "--dry-run", "--picks", str(self.picks)])
+        self.assertEqual(code, 0, err)
+        self.assertEqual(self.picks.read_text(), before)
+        # final exit: blended result into stopped.json
+        code, out, err = self.run_cli([
+            "close", "--id", "2026-11-20-FAKE", "--exit-price", "9.5", "--reason", "stop",
+            "--date", "2026-11-26", "--to-stopped",
+            "--picks", str(self.picks), "--stopped", str(self.stopped), "--prices", str(self.prices),
+        ])
+        self.assertEqual(code, 0, err)
+        row = json.loads(self.stopped.read_text())["stopped"][0]
+        self.assertAlmostEqual(row["returnPct"], 0.333 * 20.0 + 0.667 * -5.0, delta=0.011)
+        self.assertEqual(row["pick"]["resultPct"], row["returnPct"])
+
+    def test_close_without_trims_has_plain_result(self):
+        code, _, err = self.run_cli(["close", "--id", "2026-11-20-FAKE", "--exit-price", "11",
+                                     "--reason", "time exit", "--picks", str(self.picks)])
+        self.assertEqual(code, 0, err)
+        self.assertEqual(json.loads(self.picks.read_text())["picks"][0]["resultPct"], 10.0)
 
     def test_update_stop_raises_but_refuses_to_lower(self):
         code, _, err = self.run_cli([

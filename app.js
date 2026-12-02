@@ -368,6 +368,123 @@ export function returnPct(pick, pricesDoc) {
   return ((current - entry) / entry) * 100;
 }
 
+// ---- Trades that followed the levels: trims, blended result, exit label.
+
+// Each recorded trim: fraction of the ORIGINAL position sold at a price.
+export function trimSlices(pick) {
+  const out = [];
+  let used = 0;
+  for (const part of Array.isArray(pick?.partials) ? pick.partials : []) {
+    const fraction = num(part?.fraction);
+    const price = num(part?.price);
+    if (fraction == null || price == null || fraction <= 0 || fraction > 1 || price <= 0) continue;
+    const f = Math.min(fraction, 1 - used);
+    if (f <= 0) continue;
+    used += f;
+    const entry = num(pick?.priceAtCall);
+    out.push({
+      fraction: f,
+      price,
+      date: part?.date || null,
+      returnPct: num(part?.returnPct) ?? (entry > 0 ? ((price - entry) / entry) * 100 : null),
+    });
+  }
+  return out;
+}
+
+export function fractionText(f) {
+  const n = num(f);
+  if (n == null) return "—";
+  const known = [[0.25, "¼"], [1 / 3, "⅓"], [0.5, "½"], [2 / 3, "⅔"], [0.75, "¾"]];
+  for (const [value, text] of known) if (Math.abs(n - value) < 0.006) return text;
+  return `${Math.round(n * 100)}%`;
+}
+
+// Whole-trade result vs the call price: trimmed slices at their trim prices
+// plus the remainder at the final exit. Closed picks only.
+export function resultPct(pick) {
+  const stored = num(pick?.resultPct);
+  if (stored != null) return stored;
+  const entry = num(pick?.priceAtCall);
+  const exit = num(pick?.exitPrice);
+  if (entry == null || entry <= 0 || exit == null || exit <= 0) return null;
+  const slices = trimSlices(pick);
+  const sold = slices.reduce((a, t) => a + t.fraction, 0);
+  const total = slices.reduce((a, t) => a + t.fraction * (t.price / entry - 1), 0) + (1 - sold) * (exit / entry - 1);
+  return Math.round(total * 10000) / 100;
+}
+
+// Plain-words reason a trade ended, from the exit rule (actions.py / pick.mjs).
+export function exitLabel(pick) {
+  const rule = String(pick?.exitReason || "").split(":")[0].trim().toLowerCase();
+  const trimmed = trimSlices(pick).length > 0;
+  if (/thesis/.test(rule)) return "Thesis failed";
+  if (/trail|30-week|50-day|breakeven/.test(rule)) return trimmed ? "Trimmed, then trailing stop" : "Trailing stop";
+  if (/^stop|^-30%/.test(rule)) return trimmed ? "Trimmed, then stopped" : "Stopped out";
+  if (/event resolved/.test(rule)) return "Event resolved";
+  if (/session|time/.test(rule)) return "Time exit";
+  if (/target/.test(rule)) return trimmed ? "Target hit / trimmed" : "Target hit";
+  return trimmed ? "Trimmed, then closed" : "Closed";
+}
+
+// Every finished trade, newest exit first: closed picks in picks.json plus
+// the stop-outs in stopped.json, shaped like closed picks.
+export function completedTrades(picks, stopped) {
+  const out = [];
+  const seen = new Set();
+  for (const pick of picks || []) {
+    if (pick?.status !== "closed") continue;
+    seen.add(pickKey(pick));
+    out.push(pick);
+  }
+  for (const row of Array.isArray(stopped) ? stopped : []) {
+    const base = row?.pick && typeof row.pick === "object" ? row.pick : null;
+    if (!base || seen.has(pickKey(base))) continue;
+    seen.add(pickKey(base));
+    const stoppedResult = num(row.returnPct);
+    out.push({
+      ...base,
+      status: "closed",
+      exitPrice: num(base.exitPrice) ?? num(row.closePrice),
+      exitDate: base.exitDate || row.stoppedDate || null,
+      exitReason: base.exitReason || row.reason || "stop",
+      resultPct: num(base.resultPct) ?? stoppedResult,
+      fromStopped: true,
+    });
+  }
+  out.sort((a, b) => String(b.exitDate || "").localeCompare(String(a.exitDate || "")) || cmpDate(b, a));
+  return out;
+}
+
+export function completedSummary(trades) {
+  const results = trades.map(resultPct).filter((n) => n != null);
+  const wins = results.filter((n) => n > 0).length;
+  const losses = results.filter((n) => n < 0).length;
+  const avg = results.length ? results.reduce((a, b) => a + b, 0) / results.length : null;
+  return { count: trades.length, wins, losses, flat: results.length - wins - losses, avg };
+}
+
+// Scorecard cutover: picks called on/after this day count (the Nov 27 sector-agnostic
+// scan and data-source overhaul). Earlier calls are left out of the running total.
+export const PERF_SINCE = "2026-11-27";
+
+// Running total if every finished trade (picks.json closed + stopped.json,
+// trimmed slices blended) had been taken at equal size.
+export function performanceSummary(trades, since = PERF_SINCE) {
+  const results = (trades || [])
+    .filter((t) => String(t?.dateCalled || "") >= since)
+    .map(resultPct)
+    .filter((n) => n != null);
+  const total = results.reduce((a, b) => a + b, 0);
+  return {
+    count: results.length,
+    wins: results.filter((n) => n > 0).length,
+    losses: results.filter((n) => n < 0).length,
+    total: results.length ? total : null,
+    avg: results.length ? total / results.length : null,
+  };
+}
+
 export function projectedPct(entry, target) {
   const base = num(entry);
   const goal = num(target);
@@ -913,7 +1030,7 @@ function renderLead(pick, ctx) {
         <div class="lead-id">
           <div class="ticker-line"><h3 class="ticker" id="${id}-t">${escapeHtml(pick.ticker)}</h3></div>
           ${company}
-          <div class="sum-tags">${typeBadge(pick)}${tradeTypeOf(pick).label === "Lottery" && pick.grade === "Lottery" ? "" : gradeBadge(pick.grade)}</div>
+          <div class="sum-tags">${typeBadge(pick)}${tradeTypeOf(pick).label === "Lottery" && pick.grade === "Lottery" ? "" : gradeBadge(pick.grade)}${trimTag(pick)}</div>
         </div>
         <div class="lead-now">
           <p class="now-v">${now}</p>
@@ -956,28 +1073,50 @@ function renderLead(pick, ctx) {
   return `<article class="${cls}" data-key="${escapeHtml(key)}" data-flip data-pick="${escapeHtml(key)}|open" data-tone="${tone}" aria-labelledby="${id}-t">${cardShell(summary + detail)}</article>`;
 }
 
+function trimTag(pick) {
+  const slices = trimSlices(pick);
+  if (!slices.length) return "";
+  const sold = slices.reduce((a, t) => a + t.fraction, 0);
+  const last = slices[slices.length - 1];
+  const title = slices.map((t) => `Sold ${fractionText(t.fraction)} at ${formatPrice(t.price)}${t.date ? ` on ${formatDay(t.date)}` : ""}${t.returnPct == null ? "" : ` (${formatPct(t.returnPct)})`}`).join("; ");
+  return `<span class="tag-trim" title="${escapeHtml(title)}">Trimmed ${escapeHtml(fractionText(sold))} @ ${escapeHtml(formatPrice(last.price))}</span>`;
+}
+
 function renderArchived(pick, ctx) {
   const key = pickKey(pick);
   const id = domId(key);
-  const move = returnPct(pick, ctx.pricesDoc);
+  const move = resultPct(pick);
+  const slices = trimSlices(pick);
   const pending = ctx.pending.has(key);
   const expanded = ctx.expandedKeys.has(key);
   const type = tradeTypeOf(pick);
   const company = pick.company ? `<p class="company">${escapeHtml(pick.company)}</p>` : "";
   const exit = num(pick.exitPrice);
   const moveHtml = move == null ? '<span class="flat">—</span>' : `<span class="${pctClass(move)}">${escapeHtml(formatPct(move))}</span>`;
+  const outcome = move == null || move === 0 ? "flat" : (move > 0 ? "win" : "loss");
+  const label = exitLabel(pick);
+  const trimLines = slices.map((t) => `<li><strong>Sold ${escapeHtml(fractionText(t.fraction))}</strong> at ${escapeHtml(formatPrice(t.price))}${t.date ? ` on ${escapeHtml(formatDay(t.date))}` : ""}${t.returnPct == null ? "" : ` <span class="${pctClass(t.returnPct)}">${escapeHtml(formatPct(t.returnPct))}</span>`}</li>`);
+  if (slices.length) {
+    const left = 1 - slices.reduce((a, t) => a + t.fraction, 0);
+    if (left > 0.005) {
+      const rest = num(pick.priceAtCall) > 0 && exit != null ? ((exit - num(pick.priceAtCall)) / num(pick.priceAtCall)) * 100 : null;
+      trimLines.push(`<li><strong>Sold the rest (${escapeHtml(fractionText(left))})</strong> at ${escapeHtml(formatPrice(exit))} on ${escapeHtml(formatDay(pick.exitDate))}${rest == null ? "" : ` <span class="${pctClass(rest)}">${escapeHtml(formatPct(rest))}</span>`}</li>`);
+    }
+  }
+  const trimBlock = trimLines.length ? `<ul class="trim-lines" aria-label="How the trade was sold">${trimLines.join("")}</ul>` : "";
+  const resultSub = slices.length ? "trims + exit, blended" : "entry → exit";
   const summary = `
     <button type="button" class="lead-toggle" data-expand="${escapeHtml(key)}" aria-expanded="${expanded ? "true" : "false"}" aria-controls="${id}-detail" id="${id}-toggle">
       <div class="sum-top">
         <div class="lead-id">
           <div class="ticker-line"><h3 class="ticker" id="${id}-t">${escapeHtml(pick.ticker)}</h3></div>
           ${company}
-          <div class="sum-tags">${typeBadge(pick)}${tradeTypeOf(pick).label === "Lottery" && pick.grade === "Lottery" ? "" : gradeBadge(pick.grade)}<span class="tag-archived">Archived</span></div>
+          <div class="sum-tags">${typeBadge(pick)}${tradeTypeOf(pick).label === "Lottery" && pick.grade === "Lottery" ? "" : gradeBadge(pick.grade)}<span class="tag-exit is-${outcome}">${escapeHtml(label)}</span></div>
         </div>
         <div class="lead-now">
-          <p class="now-k">Closed at</p>
-          <p class="now-v">${escapeHtml(formatPrice(exit))}</p>
-          <p class="now-move">${moveHtml}</p>
+          <p class="now-k">Result</p>
+          <p class="now-v">${moveHtml}</p>
+          <p class="now-move"><span class="now-move-k">${slices.length ? "final exit " : "exit "}${escapeHtml(formatPrice(exit))}</span></p>
         </div>
       </div>
       ${compactLevels(pick, exit, { closed: true })}
@@ -991,9 +1130,10 @@ function renderArchived(pick, ctx) {
         <dl class="quote quote-4">
           <div><dt>Entry</dt><dd><span class="q-v">${escapeHtml(formatPrice(pick.priceAtCall))}</span><span class="q-sub">called ${escapeHtml(formatDay(pick.dateCalled))}</span></dd></div>
           <div><dt>Closed</dt><dd><span class="q-v">${escapeHtml(formatPrice(pick.exitPrice))}</span><span class="q-sub">${escapeHtml(formatDay(pick.exitDate))}</span></dd></div>
-          <div><dt>Entry → close</dt><dd><span class="q-v">${moveHtml}</span><span class="q-sub">move</span></dd></div>
-          <div><dt>Listed</dt><dd><span class="q-v">${escapeHtml(formatDays(daysHeld(pick, ctx.today)))}</span><span class="q-sub">on the feed</span></dd></div>
+          <div><dt>Result</dt><dd><span class="q-v">${moveHtml}</span><span class="q-sub">${resultSub}</span></dd></div>
+          <div><dt>Held</dt><dd><span class="q-v">${escapeHtml(formatDays(daysHeld(pick, ctx.today)))}</span><span class="q-sub">${escapeHtml(label)}</span></dd></div>
         </dl>
+        ${trimBlock}
         <div class="notes">
           ${blurb("Notes", pick.notes || "—")}
           ${pick.thesis ? blurb("Thesis", displayThesis(pick)) : ""}
@@ -1001,13 +1141,14 @@ function renderArchived(pick, ctx) {
         ${reasonsBlock(pick, ctx.openKeys)}
         <footer class="lead-foot">
           <span class="held"><span class="k">Flagged</span> ${escapeHtml(formatDay(pick.dateCalled))}</span>
-          ${deleteButton(pick, pending)}
+          ${pick.fromStopped ? "" : deleteButton(pick, pending)}
         </footer>
       </div>
     </div>`;
   const cls = [
     "lead",
     "lead-archived",
+    `is-${outcome}`,
     isFast(pick) ? "is-fast" : "",
     `is-type-${type.key}`,
     pending ? "is-pending" : "",
@@ -1016,39 +1157,33 @@ function renderArchived(pick, ctx) {
   return `<article class="${cls}" data-key="${escapeHtml(key)}" data-flip data-pick="${escapeHtml(key)}|closed" data-tone="archived" aria-labelledby="${id}-t">${cardShell(summary + detail)}</article>`;
 }
 
-function renderStopped(stopped) {
-  const raw = Array.isArray(stopped) ? stopped.filter((row) => row && typeof row === "object") : [];
-  if (!raw.length) return "";
-  const list = raw.slice(0, 10);
-  const items = list.map((row) => {
-    const original = row.pick && typeof row.pick === "object" ? row.pick : {};
-    const ticker = escapeHtml(original.ticker || "—");
-    const day = escapeHtml(formatDay(row.stoppedDate) || String(row.stoppedDate || "—"));
-    const close = num(row.closePrice);
-    const closeText = close == null ? "—" : formatPrice(close);
-    const move = num(row.returnPct);
-    const moveText = move == null ? "—" : formatPct(move);
-    const cls = move == null ? "flat" : pctClass(move);
-    return `<li class="stopped-row">
-      <span class="stopped-ticker">${ticker}</span>
-      <span class="stopped-day">${day}</span>
-      <span class="stopped-close">close ${escapeHtml(closeText)}</span>
-      <span class="stopped-ret ${cls}">${escapeHtml(moveText)}</span>
-    </li>`;
-  }).join("");
-  return `<section class="block block-stopped" data-key="sec-stopped">
-    <details class="stopped-box">
-      <summary data-ripple>
-        <span class="stopped-title">Recently stopped out</span>
-        <span class="count">${list.length}</span>
-        ${ICONS.chev}
-      </summary>
-      <div class="stopped-body">
-        <p class="stopped-note">Dropped after a daily close at or below its stop loss. A ticker can come back later if a new setup appears.</p>
-        <ul class="stopped-list">${items}</ul>
+function pctText(value) {
+  return value == null ? "—" : formatPct(value);
+}
+
+const COMPLETED_VISIBLE = 6;
+
+// Finished trades (closed picks + stop-outs), as if every level were followed.
+function renderCompleted(trades, ctx) {
+  if (!trades.length) return "";
+  const sum = completedSummary(trades);
+  const shown = trades.slice(0, COMPLETED_VISIBLE);
+  const rest = trades.slice(COMPLETED_VISIBLE);
+  const cards = (list) => list.map((pick) => renderArchived(pick, ctx)).join("");
+  const more = rest.length
+    ? `<details class="completed-more" data-key="completed-more"><summary data-ripple><span>Show ${rest.length} older trade${rest.length === 1 ? "" : "s"}</span>${ICONS.chev}</summary><div class="leads leads-archive">${cards(rest)}</div></details>`
+    : "";
+  return `<section class="block block-archive block-completed" data-key="sec-archive" aria-labelledby="h-archive">
+      <div class="section-head"><h2 id="h-archive"><span class="h-idx" aria-hidden="true">02</span>Completed trades <span class="count">${trades.length}</span><span class="h-sub">followed to the exit</span></h2></div>
+      <div class="completed-sum" role="group" aria-label="Completed trades summary">
+        <span class="cs-item"><span class="cs-k">Winners</span><span class="cs-v up">${sum.wins}</span></span>
+        <span class="cs-item"><span class="cs-k">Losers</span><span class="cs-v down">${sum.losses}</span></span>
+        <span class="cs-item"><span class="cs-k">Average result</span><span class="cs-v ${pctClass(sum.avg)}">${escapeHtml(pctText(sum.avg))}</span></span>
       </div>
-    </details>
-  </section>`;
+      <p class="completed-note">Each trade is closed out the way you would on Robinhood if you followed the levels: part sold at the target, the rest at the stop, trailing stop, time exit or when the thesis failed. Results are percent per trade vs the call price, trimmed slices and final exit blended.</p>
+      <div class="leads leads-archive">${cards(shown)}</div>
+      ${more}
+    </section>`;
 }
 
 function sortRail(sort) {
@@ -1124,7 +1259,7 @@ export function renderBoard(model) {
 
   const ordered = sortPicks(picks, pricesDoc, sort);
   const open = ordered.filter((pick) => pick.status !== "closed");
-  const closed = ordered.filter((pick) => pick.status === "closed");
+  const completed = completedTrades(picks, stopped);
   const filter = FILTER_VALUES.has(model.filter) ? model.filter : "all";
   const shownOpen = filterLeads(open, filter);
   const sorters = `<div class="sorters">${sortRail(sort)}${sortSelect(sort)}</div>`;
@@ -1141,13 +1276,7 @@ export function renderBoard(model) {
     ${open.length ? filterBar(filter, open) : ""}
     ${activeBody}
   </section>`;
-  html += renderStopped(stopped);
-  if (closed.length) {
-    html += `<section class="block block-archive" data-key="sec-archive" aria-labelledby="h-archive">
-      <div class="section-head"><h2 id="h-archive"><span class="h-idx" aria-hidden="true">02</span>Archive <span class="count">${closed.length}</span><span class="h-sub">past leads</span></h2></div>
-      <div class="leads leads-archive">${closed.map((pick) => renderArchived(pick, ctx)).join("")}</div>
-    </section>`;
-  }
+  html += renderCompleted(completed, ctx);
   return html;
 }
 
@@ -1178,6 +1307,24 @@ function emptyFilter(filter, open) {
   </div>`;
 }
 
+function renderPerformance(model) {
+  const loaded = model.loaded;
+  const perf = performanceSummary(completedTrades(model.picks, model.stopped));
+  const day = formatDay(PERF_SINCE).replace(/,\s*\d{4}$/, "");
+  const total = loaded && perf.total != null ? perf.total : null;
+  const cls = total == null ? "flat" : pctClass(total);
+  const value = !loaded ? "—" : (total == null ? "—" : formatPct(total));
+  const sub = !loaded
+    ? "connecting…"
+    : (perf.count === 0
+      ? `No closed trades yet since ${day}`
+      : `${formatPct(perf.avg)} average per trade · ${perf.wins} win${perf.wins === 1 ? "" : "s"} · ${perf.losses} loss${perf.losses === 1 ? "" : "es"} · ${perf.count} closed trade${perf.count === 1 ? "" : "s"}`);
+  return `<article class="stat stat-perf" data-key="st-perf">
+      <div class="stat-body"><p class="label">Performance since ${escapeHtml(day)} · every closed trade</p><p class="value ${cls}">${escapeHtml(value)}</p><p class="sub">${escapeHtml(sub)}</p><p class="sub perf-note">Sum of each trade's % result, equal size per trade, wins and losses both counted. Stop-outs included; trimmed slices and the final exit blended. Trades called on or after ${escapeHtml(day)} only; open trades not counted.</p></div>
+    </article>
+    `;
+}
+
 export function renderStats(model) {
   const s = computeFeedStats(model.picks, model.pricesDoc);
   const loaded = model.loaded;
@@ -1196,8 +1343,9 @@ export function renderStats(model) {
   const newestSub = newest
     ? `${escapeHtml(formatDay(newest.dateCalled))} · ${escapeHtml(formatAgo(daysHeld(newest, todayPT(now))))}`
     : (loaded ? "nothing flagged yet" : "connecting…");
-  const archiveValue = loaded ? animNum("stat:archive", s.closedCount, "int", String(s.closedCount), "", { count: true }) : "—";
-  return `<article class="stat stat-active" data-key="st-active">
+  const completedCount = completedTrades(model.picks, model.stopped).length;
+  const archiveValue = loaded ? animNum("stat:archive", completedCount, "int", String(completedCount), "", { count: true }) : "—";
+  return renderPerformance(model) + `<article class="stat stat-active" data-key="st-active">
       <div class="mini-scope" aria-hidden="true"><span class="ms-ring"></span><span class="ms-ring ms-ring-2"></span><span class="ms-sweep"></span>${blips}</div>
       <div class="stat-body"><p class="label">Active leads</p><p class="value">${openValue}</p><p class="sub">${escapeHtml(awaitingSub)}</p></div>
     </article>
@@ -1205,7 +1353,7 @@ export function renderStats(model) {
       <div class="stat-body"><p class="label">Newest lead</p><p class="value">${newestValue}</p><p class="sub">${newestSub}</p></div>
     </article>
     <article class="stat stat-archive" data-key="st-archive">
-      <div class="stat-body"><p class="label">Archive</p><p class="value">${archiveValue}</p><p class="sub">past leads</p></div>
+      <div class="stat-body"><p class="label">Completed</p><p class="value">${archiveValue}</p><p class="sub">trades followed to the exit</p></div>
     </article>
     <article class="stat stat-feed" data-key="st-feed">
       <svg class="cd-ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="cd-bg" cx="22" cy="22" r="18"/><circle class="cd-fg" cx="22" cy="22" r="18" pathLength="100"/></svg>

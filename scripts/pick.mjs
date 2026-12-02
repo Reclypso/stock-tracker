@@ -9,6 +9,7 @@
  *   node scripts/pick.mjs add-reason --id ID --reason "..." [--source "Title|https://url"]
  *   node scripts/pick.mjs close --id ID --exit-price N [--date YYYY-MM-DD] [--reason "..."]
  *   node scripts/pick.mjs close TICKER --exit-price N [--reason "..."] [--to-stopped] [--dry-run]
+ *   node scripts/pick.mjs trim --id ID --price N --fraction 1/3 [--date YYYY-MM-DD] [--rule "..."]
  *   node scripts/pick.mjs remove --id ID
  *   node scripts/pick.mjs list
  *
@@ -33,7 +34,7 @@ const VET_PATH = process.env.STOCKBOT_VET || path.resolve(ROOT, "..", "gates", "
 const PYTHON = process.env.PYTHON || "python3";
 const TYPES = ["swing", "fast", "lottery", "long", "macro"];
 
-const COMMANDS = new Set(["add", "update", "close", "remove", "list", "add-reason"]);
+const COMMANDS = new Set(["add", "update", "close", "trim", "remove", "list", "add-reason"]);
 const BOOLEAN_FLAGS = new Set(["no-push", "clear-reasons", "help", "skip-vet", "dry-run", "pead", "to-stopped"]);
 const VALUE_FLAGS = new Set([
   "type",
@@ -42,6 +43,8 @@ const VALUE_FLAGS = new Set([
   "sector",
   "event-date",
   "partial",
+  "fraction",
+  "rule",
   "exit-price",
   "picks",
   "stopped",
@@ -92,6 +95,7 @@ const ALLOWED = {
     "thesis-failed", "picks",
   ]),
   close: new Set(["id", "ticker", "price", "exit-price", "date", "notes", "reason", "no-push", "dry-run", "to-stopped", "picks", "stopped", "prices"]),
+  trim: new Set(["id", "ticker", "price", "fraction", "date", "rule", "no-push", "dry-run", "picks"]),
   remove: new Set(["id", "no-push"]),
   list: new Set(["no-push"]),
   "add-reason": new Set(["id", "no-push"]),
@@ -128,6 +132,8 @@ const USAGE = `Stock Bot pick CLI
   node scripts/pick.mjs close --id ID --exit-price N [--date YYYY-MM-DD] [--reason "..."] \
     [--notes "..."] [--to-stopped] [--dry-run] [--no-push]
   node scripts/pick.mjs close TICKER --exit-price N [--reason "..."] [--to-stopped] [--dry-run]
+  node scripts/pick.mjs trim --id ID --price N --fraction 1/3 [--date YYYY-MM-DD] \
+    [--rule "base target / +2R"] [--dry-run] [--no-push]
   node scripts/pick.mjs remove --id ID
   node scripts/pick.mjs list
 
@@ -147,6 +153,12 @@ New picks get side "long", initialStop = --stop, and a vet summary.
 --event-date is the binary's decision date (lottery exit rules use it).
 On update, --stop for a long (the default side) may only be raised, never lowered.
 --partial records a trim (e.g. "0.33@15.20") so the exit engine trails the rest.
+trim is the same thing as its own command: it sets trimmed=true and appends a
+partials entry {date, fraction, price, returnPct (realized % on that slice vs
+the call price), rule}. The fraction is of the ORIGINAL position (1/3, 0.33, 25%).
+Trims on an open pick may total at most 1. When the pick later closes, resultPct
+is the blended result (trimmed slices + the final exit). actions.py --apply does
+this automatically on an official close at the trim level.
 --base-timeframe and --bull-timeframe override --timeframe for that case.
 --bull-case is the condition behind the bull target ("if ..."). On update,
 an empty value ("") clears any of these three.
@@ -157,7 +169,7 @@ close records exitDate, exitPrice and exitReason and sets status to "closed"
 so the site shows it in the closed list. --ticker or a bare TICKER can
 replace --id when exactly one open pick has that ticker. --exit-price is
 an alias for --price. --to-stopped moves the pick into data/stopped.json
-(the "Recently stopped out" list) the same way check_stops.py does, and
+(shown with the other "Completed trades") the same way check_stops.py does, and
 drops it from the live feed; use that for stop-outs. --thesis-failed on
 update stores a thesisFailed reason that actions.py --apply will close.
 --picks / --stopped / --prices point the CLI at copies (implies --no-push).
@@ -239,6 +251,54 @@ function parsePartial(raw) {
     fraction: parseFraction(parts[0]),
     price: parsePositive("partial price", parts[1]),
   };
+}
+
+function round2(n) {
+  return Math.round(n * 100) / 100;
+}
+
+function trimSlices(pick) {
+  const out = [];
+  let used = 0;
+  for (const part of Array.isArray(pick?.partials) ? pick.partials : []) {
+    const frac = Number(part?.fraction);
+    const price = Number(part?.price);
+    if (!Number.isFinite(frac) || !Number.isFinite(price) || frac <= 0 || frac > 1 || price <= 0) continue;
+    const f = Math.min(frac, 1 - used);
+    if (f <= 0) continue;
+    out.push([f, price]);
+    used += f;
+  }
+  return out;
+}
+
+// Whole-trade result vs the call price: trimmed slices + the remainder at the exit.
+function blendedReturnPct(pick, exitPrice) {
+  const entry = Number(pick.priceAtCall);
+  const last = Number(exitPrice);
+  if (!Number.isFinite(entry) || entry <= 0 || !Number.isFinite(last) || last <= 0) return null;
+  const slices = trimSlices(pick);
+  const sold = slices.reduce((a, [f]) => a + f, 0);
+  const total = slices.reduce((a, [f, p]) => a + f * (p / entry - 1), 0) + (1 - sold) * (last / entry - 1);
+  return round2(total * 100);
+}
+
+// Record a trim on an open pick: trimmed=true plus a partials entry.
+function recordTrim(pick, { fraction, price, date, rule }) {
+  const sold = trimSlices(pick).reduce((a, [f]) => a + f, 0);
+  if (sold + fraction > 1.0005) {
+    throw new Error(`${pick.ticker}: trims would total ${Math.round((sold + fraction) * 1000) / 10}% of the position (max 100%)`);
+  }
+  const entry = Number(pick.priceAtCall);
+  if (pick.initialStop == null && Number(pick.stop) > 0 && Number(pick.stop) < entry) {
+    pick.initialStop = Number(pick.stop); // keep the original risk (R) once the stop trails
+  }
+  if (!Array.isArray(pick.partials)) pick.partials = [];
+  const part = { date, fraction, price, returnPct: Number.isFinite(entry) && entry > 0 ? round2((price / entry - 1) * 100) : null };
+  if (rule) part.rule = rule;
+  pick.partials.push(part);
+  pick.trimmed = true;
+  return part;
 }
 
 function parseSector(raw) {
@@ -653,8 +713,7 @@ function applyUpdate(pick, flags, reasons) {
     else delete pick.eventDate;
   }
   if (flags.partial !== undefined) {
-    if (!Array.isArray(pick.partials)) pick.partials = [];
-    pick.partials.push(parsePartial(flags.partial));
+    recordTrim(pick, parsePartial(flags.partial));
   }
   const targets = resolveTargets(flags);
   if (targets.hasBase) {
@@ -922,6 +981,30 @@ function main() {
     return;
   }
 
+  if (command === "trim") {
+    if (flags.price === undefined) throw new Error("Missing --price");
+    if (flags.fraction === undefined) throw new Error("Missing --fraction (e.g. 1/3, 0.33)");
+    const price = parsePositive("price", flags.price);
+    const fraction = parseFraction(flags.fraction);
+    const date = flags.date !== undefined ? parseDate(flags.date) : todayPT();
+    const rule = flags.rule !== undefined ? String(flags.rule).trim() : "";
+    if (!dryRun && !paths.custom) syncBeforeEdit(noPush);
+    const doc = readDoc(paths.picks);
+    const pick = doc.picks[findCloseIndex(doc, flags)];
+    if (!isOpenPick(pick)) throw new Error(`${pick.ticker} (${pick.id}) is already ${pick.status || "not open"}`);
+    const target = dryRun ? JSON.parse(JSON.stringify(pick)) : pick;
+    recordTrim(target, { fraction, price, date, rule });
+    if (dryRun) {
+      printPick("Dry run (NOT written)", target);
+      console.log("DRY RUN: data/picks.json not written; no git pull, commit, or push.");
+      return;
+    }
+    writeDoc(doc, paths.picks);
+    printPick("Trimmed", pick);
+    publish(`Trim pick ${pick.ticker} ${fraction} @ ${money(price)}`, noPush);
+    return;
+  }
+
   if (command === "close") {
     if (flags.price === undefined) throw new Error("Missing --exit-price (or --price)");
     const exitPrice = parsePositive("exit-price", flags.price);
@@ -941,6 +1024,8 @@ function main() {
     pick.exitPrice = exitPrice;
     pick.exitDate = exitDate;
     if (exitReason) pick.exitReason = exitReason;
+    const resultPct = blendedReturnPct(pick, exitPrice);
+    if (resultPct !== null) pick.resultPct = resultPct;
     if (flags.notes !== undefined) pick.notes = flags.notes;
     if (dryRun) {
       printPick("Dry run (NOT written)", pick);
@@ -949,10 +1034,7 @@ function main() {
     }
     if (toStopped) {
       const [moved] = doc.picks.splice(idx, 1);
-      const entry = Number(moved.priceAtCall);
-      const ret = Number.isFinite(entry) && entry > 0
-        ? Math.round(((exitPrice - entry) / entry) * 10000) / 100
-        : null;
+      const ret = blendedReturnPct(moved, exitPrice);
       const stoppedDoc = readStopped(paths.stopped);
       stoppedDoc.stopped.unshift({
         stoppedDate: exitDate,

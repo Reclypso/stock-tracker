@@ -148,6 +148,44 @@ def return_pct(entry, close) -> float | None:
     return round((last - base) / base * 100.0, 2)
 
 
+def trim_slices(pick: dict) -> list[tuple[float, float]]:
+    """(fraction, price) of each recorded trim, fractions capped so they sum to <= 1.
+
+    Trims without a usable price are skipped (they cannot be valued). The
+    fraction is of the ORIGINAL position, so a 1/3 trim then a 1/4 trim sells
+    1/3 and 1/4 of the original, leaving 5/12.
+    """
+    parts = pick.get("partials") if isinstance(pick, dict) else None
+    out: list[tuple[float, float]] = []
+    used = 0.0
+    for part in parts if isinstance(parts, list) else []:
+        if not isinstance(part, dict):
+            continue
+        frac, price = usable_number(part.get("fraction")), usable_number(part.get("price"))
+        if frac is None or price is None or frac > 1:
+            continue
+        frac = min(frac, 1.0 - used)
+        if frac <= 0:
+            continue
+        out.append((frac, price))
+        used += frac
+    return out
+
+
+def blended_return_pct(pick: dict, exit_price) -> float | None:
+    """Result of the whole trade vs the call price: trimmed slices at their
+    trim prices plus the remainder at the final exit. With no trims this is
+    exactly return_pct(priceAtCall, exit_price)."""
+    entry = usable_number(pick.get("priceAtCall")) or usable_number(pick.get("entryPrice"))
+    last = usable_number(exit_price)
+    if entry is None or last is None:
+        return None
+    slices = trim_slices(pick)
+    sold = sum(f for f, _ in slices)
+    total = sum(f * (p / entry - 1.0) for f, p in slices) + (1.0 - sold) * (last / entry - 1.0)
+    return round(total * 100.0, 2)
+
+
 def bar_date(index_val) -> date | None:
     try:
         from datetime import date as date_cls
@@ -316,11 +354,20 @@ def apply_stops(
         if stop is None or close > stop:
             remaining.append(pick)
             continue
+        stopped_day = close_day.isoformat() if isinstance(close_day, date) else session.isoformat()
+        closed_pick = dict(pick)
+        closed_pick.update({"status": "closed", "exitPrice": round(close, 4), "exitDate": stopped_day,
+                            "exitReason": "stop"})
+        result = blended_return_pct(pick, close)
+        if trim_slices(pick):
+            closed_pick["trimmed"] = True
+            closed_pick["resultPct"] = result
         record = {
-            "stoppedDate": close_day.isoformat() if isinstance(close_day, date) else session.isoformat(),
+            "stoppedDate": stopped_day,
             "closePrice": round(close, 4),
-            "returnPct": return_pct(pick.get("priceAtCall"), close),
-            "pick": pick,
+            "returnPct": result,
+            "reason": "stop",
+            "pick": closed_pick,
         }
         moved.append(record)
 
