@@ -1207,6 +1207,88 @@
         "stopAtr": 2.32,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-02-CME",
+      "ticker": "CME",
+      "company": "CME Group",
+      "dateCalled": "2026-12-02",
+      "calledAt": "2026-12-02T14:51:58.254Z",
+      "priceAtCall": 322.27,
+      "entryTrigger": 329.5,
+      "side": "long",
+      "type": "macro",
+      "thesis": "Macro (long-term): Rates/Fed volatility toll-booth. The Fed is restarting hikes (Dec 9 hike fully priced, ~65% odds of another in January), 10y back above 5% and the dollar at a 20-month high; that hedging churn drove CME to a record November ADV of 39.5M contracts (+19% y/y) with all-time records in Treasury futures/options (14.2M) and equity index (11.5M), after a single-day record Nov 24. Machine rubric B (70). Buy only on a breakout above 329.50 (52-week high 329.16); half size (RED regime).",
+      "catalyst": "Record November ADV (Dec 2); single-day volume record 71.5M (Nov 24); FOMC Dec 9 and CPI Dec 10 keep rates volumes high; December ADV report early Jan; Q4 earnings Feb 2 2027",
+      "grade": "B",
+      "stop": 311,
+      "initialStop": 311,
+      "target": 360,
+      "targetBase": 360,
+      "targetBull": 390,
+      "timeframe": "6-12 months",
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Machine rubric B (compounder 70/100): Stage 2, quality and clean balance sheet; 50-day 295, 200-day 282; 2% below 52-week high 329.16. Vet PASS (RED, half size, stop 3.0 ATR; warning: MAs not fully stacked 50>150>200).",
+          "sources": []
+        },
+        {
+          "text": "Catalyst: record November ADV 39.5M (+19% y/y); interest-rate ADV 20.9M (+19%); record Treasury futures/options ADV 14.2M; equity index ADV +29%; FX +45%",
+          "sources": [
+            {
+              "title": "CME Group via PR Newswire Dec 2 2026",
+              "url": "https://www.prnewswire.com/news-releases/cme-group-hits-record-november-adv-of-39-5-million-contracts-up-19-year-over-year-302955298.html"
+            },
+            {
+              "title": "CME single-day record Nov 24 2026",
+              "url": "https://www.prnewswire.com/news-releases/cme-group-sets-new-daily-volume-record-of-71-5-million-contracts-driven-by-strong-interest-rates-volume-302949619.html"
+            }
+          ]
+        },
+        {
+          "text": "Macro: futures price 100% odds of a Dec 9 hike (from 3.75-4.00%); core PCE 3.3%; 10y 5.06% and DXY ~104.6 (20-month high) on Dec 1",
+          "sources": [
+            {
+              "title": "CFO Dive Nov 30 2026",
+              "url": "https://www.cfodive.com/news/odds-fed-hike-benchmark-rate-dec9-100-futures-traders-inflation/875916/"
+            },
+            {
+              "title": "CNBC Dec 1 2026",
+              "url": "https://www.cnbc.com/2026/11/30/stock-market-today-live-updates.html"
+            }
+          ]
+        },
+        {
+          "text": "Bear side: exchanges are a crowded defensive trade (NDAQ/CBOE also at highs); a dovish Fed surprise or calm rates market would slow volumes; CEO Duffy and other insiders sold ~$20M in 90 days; low-beta name, so the 20%+ path is slower than for commodity plays.",
+          "sources": []
+        },
+        {
+          "text": "Risk check: no offerings; heavy discretionary insider selling (~$20.2M by 10 sellers in 90d incl. CEO Duffy, one small $79k buy) = one soft risk, no downgrade; 1.9M shares/day, tight spread; ATR ~$6, stop 311 under the Nov 25-27 closes (~309-312) at ~3 ATR from the trigger; +7% off the 20-day low so wait for the breakout; earnings Feb 2 2027; FOMC Dec 9 / CPI Dec 10 event risk (likely volume-positive); X chatter steady (~100/day), no spike.",
+          "sources": []
+        }
+      ],
+      "bullTimeframe": "12-24 months",
+      "bullCase": "A multi-hike Fed cycle into 2027 keeps Treasury/SOFR volumes at records, FX and equity-index volumes stay elevated, plus the annual variable dividend; EPS beats push the stock to 390 (+18%) with low drawdown risk versus the tape.",
+      "horizon": "swing",
+      "sector": "Financial",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-02T14:52:00Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 6.2283,
+        "stopAtr": 2.97,
+        "size": "half",
+        "warnings": [
+          "moving averages not stacked 50 > 150 > 200"
+        ]
+      }
     }
   ]
 }
