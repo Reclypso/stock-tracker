@@ -1741,7 +1741,7 @@ button { font: inherit; color: inherit; }
 .lead-archived .now-v { font-size: 18px; }
 .lead-archived::before { opacity: 0.25; }
 
-.none-active {
+.none-active, .none-completed {
   display: flex;
   gap: 14px;
   align-items: center;

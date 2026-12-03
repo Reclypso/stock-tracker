@@ -465,14 +465,18 @@ export function completedSummary(trades) {
 }
 
 // Scorecard cutover: picks called on/after this day count (the Nov 27 sector-agnostic
-// scan and data-source overhaul). Earlier calls are left out of the running total.
+// scan and data-source overhaul). Earlier calls are left out of the running total
+// and the Completed trades list. Records stay in picks.json / stopped.json.
 export const PERF_SINCE = "2026-11-27";
+
+export function calledSince(trades, since = PERF_SINCE) {
+  return (trades || []).filter((t) => String(t?.dateCalled || "") >= since);
+}
 
 // Running total if every finished trade (picks.json closed + stopped.json,
 // trimmed slices blended) had been taken at equal size.
 export function performanceSummary(trades, since = PERF_SINCE) {
-  const results = (trades || [])
-    .filter((t) => String(t?.dateCalled || "") >= since)
+  const results = calledSince(trades, since)
     .map(resultPct)
     .filter((n) => n != null);
   const total = results.reduce((a, b) => a + b, 0);
@@ -1164,8 +1168,15 @@ function pctText(value) {
 const COMPLETED_VISIBLE = 6;
 
 // Finished trades (closed picks + stop-outs), as if every level were followed.
+// Caller already applied calledSince(), so this list is post-cutover only.
 function renderCompleted(trades, ctx) {
-  if (!trades.length) return "";
+  if (!trades.length) {
+    const day = formatDay(PERF_SINCE).replace(/,\s*\d{4}$/, "");
+    return `<section class="block block-archive block-completed" data-key="sec-archive" aria-labelledby="h-archive">
+      <div class="section-head"><h2 id="h-archive"><span class="h-idx" aria-hidden="true">02</span>Completed trades <span class="count">0</span><span class="h-sub">followed to the exit</span></h2></div>
+      <div class="none-active none-completed" data-key="none-completed"><span class="none-dot" aria-hidden="true"></span><p>No completed trades since ${escapeHtml(day)} yet.</p></div>
+    </section>`;
+  }
   const sum = completedSummary(trades);
   const shown = trades.slice(0, COMPLETED_VISIBLE);
   const rest = trades.slice(COMPLETED_VISIBLE);
@@ -1259,7 +1270,7 @@ export function renderBoard(model) {
 
   const ordered = sortPicks(picks, pricesDoc, sort);
   const open = ordered.filter((pick) => pick.status !== "closed");
-  const completed = completedTrades(picks, stopped);
+  const completed = calledSince(completedTrades(picks, stopped));
   const filter = FILTER_VALUES.has(model.filter) ? model.filter : "all";
   const shownOpen = filterLeads(open, filter);
   const sorters = `<div class="sorters">${sortRail(sort)}${sortSelect(sort)}</div>`;
@@ -1343,7 +1354,7 @@ export function renderStats(model) {
   const newestSub = newest
     ? `${escapeHtml(formatDay(newest.dateCalled))} · ${escapeHtml(formatAgo(daysHeld(newest, todayPT(now))))}`
     : (loaded ? "nothing flagged yet" : "connecting…");
-  const completedCount = completedTrades(model.picks, model.stopped).length;
+  const completedCount = calledSince(completedTrades(model.picks, model.stopped)).length;
   const archiveValue = loaded ? animNum("stat:archive", completedCount, "int", String(completedCount), "", { count: true }) : "—";
   return renderPerformance(model) + `<article class="stat stat-active" data-key="st-active">
       <div class="mini-scope" aria-hidden="true"><span class="ms-ring"></span><span class="ms-ring ms-ring-2"></span><span class="ms-sweep"></span>${blips}</div>
