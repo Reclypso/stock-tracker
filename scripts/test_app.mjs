@@ -15,6 +15,10 @@ import {
   loadDaytradeFile,
   DAYTRADE_FILE,
   parseDaytrades,
+  parseDaycalls,
+  loadDaycallsFile,
+  renderCallCard,
+  DAYCALLS_FILE,
 } from "../app.js";
 
 function pick(overrides = {}) {
@@ -285,4 +289,70 @@ test("renderDayTradesBoard keeps BUZZ-S1 off the leads markup and shows rules, P
   assert.doesNotMatch(html, /data-delete/);
   assert.doesNotMatch(html, /Auto-Sell/);
   assert.doesNotMatch(html, /Completed trades since Nov 27/);
+});
+
+const callsDoc = () => parseDaycalls(JSON.stringify({
+  sessionDate: "2026-12-03",
+  updated: "2026-12-03T10:20:00-08:00",
+  overlay: { active: true, spyGapPct: -0.0078, sessionDate: "2026-12-03", detail: "SPY opened -0.78%.", note: "overlay note" },
+  open: [
+    { id: "2026-12-03-SAIC", ticker: "SAIC", name: "Science Applications", grade: "A", status: "open", catalyst: "Q3 beat", thesis: "Beat and raise.",
+      sources: [{ title: "Benzinga", url: "https://www.benzinga.com/x" }, { title: "bad", url: "javascript:alert(1)" }],
+      entryType: "zone", entryLow: 167, entryHigh: 171, entry: 170.72, stop: 162.5, target: 181, maxHoldDays: 3, timeStopDate: "2026-12-07",
+      last: 172, pnlPct: 172 / 170.72 - 1, sizeHintPct: 0.2, tags: ["earnings-beat", "down-open-overlay"], risk: "Gap can fade." },
+    { id: "2026-12-03-TTEK", ticker: "TTEK", name: "Tetra Tech", grade: "B", status: "pending", catalyst: "<b>NASA</b> BPA", thesis: "t",
+      sources: [{ title: "Investing", url: "https://www.investing.com/y" }], entryType: "breakout", entryLow: 38.45, entryHigh: 38.45,
+      stop: 36.6, target: 40.4, maxHoldDays: 3, validThrough: "2026-12-04", last: 37.9, sizeHintPct: 0.12 },
+  ],
+  closed: [
+    { ticker: "OLD", grade: "B", calledSession: "2026-12-01", entry: 10, exit: 10.6, pnlPct: 0.06, exitReason: "target", daysHeld: 2 },
+    { ticker: "LOSE", grade: "Lottery", calledSession: "2026-12-01", entry: 5, exit: 4.7, pnlPct: -0.06, exitReason: "stop", daysHeld: 1 },
+    { ticker: "MISS", grade: "A", calledSession: "2026-12-01", pnlPct: null, exitReason: "no-fill" },
+  ],
+  stats: { closedCount: 2, noFillCount: 1, winRatePct: 0.5, avgPnlPct: 0, avgWinPct: 0.06, avgLossPct: -0.06, byGrade: { B: { n: 1, winRatePct: 1, avgPnlPct: 0.06 } } },
+}));
+
+test("loadDaycallsFile reads daycalls.json only", async () => {
+  assert.equal(DAYCALLS_FILE, "daycalls.json");
+  const seen = [];
+  const fetchImpl = async (url) => { seen.push(url); return { ok: true, text: async () => "{\"open\":[]}" }; };
+  const text = await loadDaycallsFile(fetchImpl, { hostname: "localhost", search: "" }, 1);
+  assert.equal(seen.length, 1);
+  assert.match(seen[0], /daycalls\.json/);
+  assert.equal(text, "{\"open\":[]}");
+  const failed = await loadDaycallsFile(async () => { throw new Error("x"); }, { hostname: "localhost", search: "" }, 1);
+  assert.equal(failed, null);
+});
+
+test("calls board shows open calls first, catalysts with source links, then the closed log with win rate", () => {
+  const html = renderDayTradesBoard({ loaded: true, daytradesLoaded: true, daycallsLoaded: true, daytrades: parseDaytrades("{}"), daycalls: callsDoc() });
+  const openAt = html.indexOf("Open calls");
+  const closedAt = html.indexOf("Closed calls");
+  const archiveAt = html.indexOf("BUZZ-S1 archive");
+  assert.ok(openAt >= 0 && openAt < closedAt && closedAt < archiveAt, "open, then closed, then retired archive");
+  assert.match(html, /SAIC/);
+  assert.match(html, /In trade · sell by Dec 7/);
+  assert.match(html, /Waiting for entry · valid through Dec 4/);
+  assert.match(html, /Buy on break above \$38\.45/);
+  assert.match(html, /href="https:\/\/www\.benzinga\.com\/x"/);
+  assert.doesNotMatch(html, /javascript:/);
+  assert.match(html, /&lt;b&gt;NASA&lt;\/b&gt;/);
+  assert.match(html, /Win rate/);
+  assert.match(html, /50%/);
+  assert.match(html, /Avg % P\/L/);
+  assert.match(html, /Never triggered \(not counted\): MISS/);
+  assert.match(html, /Down-open overlay/);
+  assert.match(html, /Fired Dec 3/);
+  assert.match(html, /down-open-overlay/);
+  assert.match(html, /Max hold/);
+  assert.doesNotMatch(html, /Short<\/span>/);
+});
+
+test("renderCallCard grades and sizing; empty calls book has an explanatory empty state", () => {
+  const html = renderCallCard(callsDoc().open[0]);
+  assert.match(html, /grade-a/);
+  assert.match(html, /Paper P\/L/);
+  const empty = renderDayTradesBoard({ loaded: true, daytradesLoaded: true, daycalls: parseDaycalls("{}"), daytrades: parseDaytrades("{}") });
+  assert.match(empty, /No live calls right now/);
+  assert.match(empty, /No closed calls yet/);
 });

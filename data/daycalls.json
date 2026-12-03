@@ -1,0 +1,227 @@
+{
+  "updated": "2026-12-03T10:18:38.134745-08:00",
+  "sessionDate": "2026-12-03",
+  "mode": "check",
+  "book": "calls",
+  "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
+  "risks": [
+    "These are discretionary research calls, not a tested algorithm. Win rate is unproven until the closed log grows.",
+    "Stops are not guaranteed: names can gap through them overnight, and thin or penny names can slip a lot.",
+    "Account is under $5,000: size from the suggested % per grade, never all-in. Lottery calls are lottery tickets.",
+    "Paper fills are the quote seen at each check; real fills and misses will differ.",
+    "No shorts, options, or inverse ETFs, ever."
+  ],
+  "overlay": {
+    "id": "DOWN-OPEN",
+    "title": "Down-open overlay",
+    "active": true,
+    "threshold": -0.003,
+    "spyGapPct": -0.0078,
+    "sessionDate": "2026-12-03",
+    "note": "Down-open overlay (extra tagged signal, fires on about 1 session in 4): when SPY opens 0.3% or more below its prior close, buy up to 10 liquid stocks that gap 1.5-10% below their own sector ETF and closed down yesterday, and sell at the 12:55 PM PT close. The 0.3% cut was set before the 2022-2026 out-of-sample test and is not retuned. On those days only, the basket averaged +0.35% a trade (confidence range +0.14% to +0.56%). It is not an everyday system, and a random liquid basket on the same days lost.",
+    "status": "fired-missed",
+    "detail": "SPY opened 733.10 vs 738.86 prior close (-0.78%): the down-open overlay FIRED today, but this tab launched after the open (about 10:14 AM PT) and SPY had already recovered to 739.37, so no overlay basket was bought. It will be tagged on the next day it fires."
+  },
+  "open": [
+    {
+      "id": "2026-12-03-SAIC",
+      "ticker": "SAIC",
+      "name": "Science Applications Intl",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "A",
+      "tags": [
+        "earnings-beat",
+        "gap-and-go",
+        "volume"
+      ],
+      "catalyst": "Q3 earnings blowout: EPS $3.07 vs $2.35 expected, revenue $1.93B vs $1.82B; stock about +14% on heavy volume",
+      "thesis": "Big beat on both lines gives a fresh gap-and-hold. It is trading near the high of day, so post-earnings drift is the play. Buy the 167-171 zone and give it up to 3 trading days to reach about +6%. Exit if it loses the 162.5 stop, which would mean the gap is failing.",
+      "sources": [
+        {
+          "title": "Benzinga: SAIC, SEALSQ, Zscaler and other big stocks moving higher Thursday",
+          "url": "https://www.benzinga.com/trading-ideas/movers/26/12/63830797/saic-sealsq-zscaler-and-other-big-stocks-moving-higher-on-thursday"
+        }
+      ],
+      "calledAt": "2026-12-03T10:14:29.736190-08:00",
+      "calledSession": "2026-12-03",
+      "validThrough": "2026-12-04",
+      "entryType": "zone",
+      "entryLow": 167.0,
+      "entryHigh": 171.0,
+      "chasePct": 0.015,
+      "target": 181.0,
+      "stop": 162.5,
+      "targetPct": 0.07100591715976323,
+      "stopPct": -0.038461538461538436,
+      "rewardRisk": 1.8461538461538463,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.2,
+      "priceAtCall": 170.72,
+      "risk": "Post-earnings gaps can fade; day range already ran 157-177, so a drop back under 162 means the gap failed.",
+      "status": "open",
+      "last": 170.19,
+      "lastAt": "2026-12-03T10:18:38.134745-08:00",
+      "entry": 170.72,
+      "entryAt": "2026-12-03T10:14:29.797135-08:00",
+      "entrySession": "2026-12-03",
+      "timeStopDate": "2026-12-07",
+      "pnlPct": -0.0031044985941893755,
+      "stopHit": false,
+      "targetHit": false
+    },
+    {
+      "id": "2026-12-03-MU",
+      "ticker": "MU",
+      "name": "Micron Technology",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "analyst-upgrade",
+        "momentum"
+      ],
+      "catalyst": "Goldman Sachs upgrades to Buy with a $1,100 target; says DRAM supply stays tight through 2027; stock +6% on the day",
+      "thesis": "Sell-side upgrade plus a memory-shortage thesis on the leading name in the group, trading near the high of day. Buy the 755-768 zone and ride the continuation for up to 3 days. A close back under 731 would void the move.",
+      "sources": [
+        {
+          "title": "CNBC: Micron upgraded to Buy at Goldman Sachs on DRAM tightness",
+          "url": "https://www.cnbc.com/2026/12/03/micron-goldman-sachs-upgrade-buy-dram.html"
+        },
+        {
+          "title": "MarketBeat: Micron upgraded at Goldman Sachs",
+          "url": "https://www.marketbeat.com/instant-alerts/analyst-micron-technology-nasdaq-mu-upgraded-at-the-goldman-sachs-group-2026-12-03/"
+        }
+      ],
+      "calledAt": "2026-12-03T10:14:29.736190-08:00",
+      "calledSession": "2026-12-03",
+      "validThrough": "2026-12-04",
+      "entryType": "zone",
+      "entryLow": 755.0,
+      "entryHigh": 768.0,
+      "chasePct": 0.015,
+      "target": 820.0,
+      "stop": 731.0,
+      "targetPct": 0.07682206172028883,
+      "stopPct": -0.040052527905449775,
+      "rewardRisk": 1.9180327868852458,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 764.11,
+      "risk": "High-priced share (about $764): needs fractional shares on a small account. Already up 6% today, so this is a chase of a leader.",
+      "status": "open",
+      "last": 762.9186,
+      "lastAt": "2026-12-03T10:18:38.134745-08:00",
+      "entry": 764.1101,
+      "entryAt": "2026-12-03T10:14:29.797135-08:00",
+      "entrySession": "2026-12-03",
+      "timeStopDate": "2026-12-07",
+      "pnlPct": -0.0015593302588200464,
+      "stopHit": false,
+      "targetHit": false
+    },
+    {
+      "id": "2026-12-03-TTEK",
+      "ticker": "TTEK",
+      "name": "Tetra Tech",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "contract-win",
+        "breakout"
+      ],
+      "catalyst": "$1.4B, eight-year NASA logistics contract (BPA) announced",
+      "thesis": "Large multi-year government award for a mid-cap, but the stock is only +0.6% so far, so the news is not yet priced in. Buy only on a break above today's high of 38.45, with a chase limit of 1.5%. Targets a push to the low 40s within 3 days.",
+      "sources": [
+        {
+          "title": "Investing.com: Tetra Tech stock ticks higher on $1.4B NASA logistics contract",
+          "url": "https://www.investing.com/news/stock-market-news/tetra-tech-stock-ticks-higher-on-14b-nasa-logistics-contract-5064982"
+        }
+      ],
+      "calledAt": "2026-12-03T10:14:29.736190-08:00",
+      "calledSession": "2026-12-03",
+      "validThrough": "2026-12-04",
+      "entryType": "breakout",
+      "entryLow": 38.45,
+      "entryHigh": 38.45,
+      "chasePct": 0.015,
+      "target": 40.4,
+      "stop": 36.6,
+      "targetPct": 0.050715214564369226,
+      "stopPct": -0.04811443433029916,
+      "rewardRisk": 1.0540540540540508,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 37.86,
+      "risk": "May never trigger; a muted reaction can mean the contract was already expected.",
+      "status": "pending",
+      "last": 37.8,
+      "lastAt": "2026-12-03T10:18:38.134745-08:00"
+    },
+    {
+      "id": "2026-12-03-LAES",
+      "ticker": "LAES",
+      "name": "SEALSQ",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "Lottery",
+      "tags": [
+        "momentum",
+        "penny-ish",
+        "sector-theme"
+      ],
+      "catalyst": "Post-quantum chip program expansion and QS7001 evaluation kits; +21% today after +120% over the last week (new Euronext Growth Paris listing Dec 2)",
+      "thesis": "Quantum-security theme momentum with heavy retail volume. A pure momentum lottery ticket: small size, tight stop, 2 days max. It is holding 3.64 after touching 3.78.",
+      "sources": [
+        {
+          "title": "RTTNews: SEALSQ stock rises 29% on post-quantum program expansion",
+          "url": "https://www.rttnews.com/3720328/sealsq-stock-rises-29-on-post-quantum-program-expansion.aspx"
+        },
+        {
+          "title": "SEALSQ press release: QS7001 post-quantum evaluation kits",
+          "url": "https://www.sealsq.com/investors/news-releases/sealsq-to-provide-qs7001-post-quantum-evaluation-kits-to-partners-as-u.s.-industry-urges-faster-migration"
+        }
+      ],
+      "calledAt": "2026-12-03T10:14:29.736190-08:00",
+      "calledSession": "2026-12-03",
+      "validThrough": "2026-12-04",
+      "entryType": "zone",
+      "entryLow": 3.55,
+      "entryHigh": 3.8,
+      "chasePct": 0.015,
+      "target": 4.22,
+      "stop": 3.32,
+      "targetPct": 0.14829931972789123,
+      "stopPct": -0.09659863945578229,
+      "rewardRisk": 1.5352112676056338,
+      "maxHoldDays": 2,
+      "sizeHintPct": 0.04,
+      "priceAtCall": 3.64,
+      "risk": "Up about 170% in a week: a reversal can be violent and stops can slip. Lottery size only.",
+      "status": "open",
+      "last": 3.7,
+      "lastAt": "2026-12-03T10:18:38.134745-08:00",
+      "entry": 3.6401,
+      "entryAt": "2026-12-03T10:14:29.797135-08:00",
+      "entrySession": "2026-12-03",
+      "timeStopDate": "2026-12-04",
+      "pnlPct": 0.01645559187934409,
+      "stopHit": false,
+      "targetHit": false
+    }
+  ],
+  "closed": [],
+  "stats": {
+    "closedCount": 0,
+    "noFillCount": 0,
+    "winCount": 0,
+    "winRatePct": null,
+    "avgPnlPct": null,
+    "avgWinPct": null,
+    "avgLossPct": null,
+    "sumPnlPct": 0.0,
+    "avgDaysHeld": null,
+    "byGrade": {}
+  }
+}

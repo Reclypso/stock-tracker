@@ -260,7 +260,242 @@ function renderDaytradeCard(row) {
   </article>`;
 }
 
-export function renderDayTradesBoard(model) {
+export const DAYCALLS_FILE = "daycalls.json";
+
+export const DAYCALLS_RULES = "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.";
+
+export const DAYCALLS_RISKS = [
+  "These are discretionary research calls, not a tested algorithm. Win rate is unproven until the closed log grows.",
+  "Stops are not guaranteed: names can gap through them overnight, and thin or penny names can slip a lot.",
+  "Account is under $5,000: size from the suggested % per grade, never all-in. Lottery calls are lottery tickets.",
+  "Paper fills are the quote seen at each check; real fills and misses will differ.",
+  "No shorts, options, or inverse ETFs, ever.",
+];
+
+export function emptyDaycalls() {
+  return {
+    updated: null,
+    sessionDate: null,
+    mode: null,
+    rules: DAYCALLS_RULES,
+    risks: DAYCALLS_RISKS,
+    overlay: { id: "DOWN-OPEN", title: "Down-open overlay", active: false, spyGapPct: null, sessionDate: null, status: null, detail: "", note: "" },
+    open: [],
+    closed: [],
+    stats: { closedCount: 0, noFillCount: 0, winRatePct: null, avgPnlPct: null, byGrade: {} },
+  };
+}
+
+export function parseDaycalls(text) {
+  if (!text) return emptyDaycalls();
+  let doc;
+  try {
+    doc = JSON.parse(text);
+  } catch {
+    return emptyDaycalls();
+  }
+  if (!doc || typeof doc !== "object") return emptyDaycalls();
+  const base = emptyDaycalls();
+  const rows = (value) => (Array.isArray(value) ? value.filter((row) => row && typeof row === "object") : []);
+  return {
+    ...base,
+    ...doc,
+    open: rows(doc.open),
+    closed: rows(doc.closed),
+    overlay: { ...base.overlay, ...(doc.overlay && typeof doc.overlay === "object" ? doc.overlay : {}) },
+    stats: { ...base.stats, ...(doc.stats && typeof doc.stats === "object" ? doc.stats : {}) },
+    rules: DAYCALLS_RULES,
+    risks: DAYCALLS_RISKS,
+  };
+}
+
+async function loadBookFile(file, fetchImpl, loc, now) {
+  const demo = isLocalDemo(loc);
+  const relative = `./data/${file}?t=${now}`;
+  if (demo) return fetchText(fetchImpl, `./demo/${file}?t=${now}`);
+  if (isGithubPages(loc && loc.hostname)) {
+    const raw = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/data/${file}?t=${now}`;
+    try {
+      return await fetchText(fetchImpl, raw);
+    } catch {
+      return fetchText(fetchImpl, relative);
+    }
+  }
+  return fetchText(fetchImpl, relative);
+}
+
+export async function loadDaycallsFile(fetchImpl, loc, now = Date.now()) {
+  try {
+    return await loadBookFile(DAYCALLS_FILE, fetchImpl, loc, now);
+  } catch {
+    return null;
+  }
+}
+
+const CALL_GRADE = { A: "a", B: "b", Lottery: "lot" };
+const EXIT_LABEL = { target: "Target hit", stop: "Stopped", time: "Time stop", "no-fill": "Never filled", invalidated: "Invalidated" };
+
+function safeUrl(url) {
+  const s = String(url || "").trim();
+  return /^https:\/\//i.test(s) ? s : null;
+}
+
+function formatShortDay(isoDate) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate || "");
+  if (!match) return "—";
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return `${months[Number(match[2]) - 1]} ${Number(match[3])}`;
+}
+
+function entryText(row) {
+  const lo = num(row.entryLow);
+  const hi = num(row.entryHigh);
+  if (row.entryType === "breakout") return `Buy on break above ${formatPrice(hi)}`;
+  if (lo != null && hi != null && lo !== hi) return `${formatPrice(lo)} – ${formatPrice(hi)}`;
+  return formatPrice(hi ?? lo);
+}
+
+function relPct(from, to) {
+  const a = num(from);
+  const b = num(to);
+  if (a == null || b == null || a === 0) return null;
+  return b / a - 1;
+}
+
+export function renderCallCard(row) {
+  const ticker = escapeHtml(String(row.ticker || "").toUpperCase());
+  const grade = CALL_GRADE[row.grade] ? row.grade : "B";
+  const filled = row.status === "open";
+  const mid = ((num(row.entryLow) ?? 0) + (num(row.entryHigh) ?? 0)) / 2 || null;
+  const base = filled ? num(row.entry) : mid;
+  const tgtPct = relPct(base, row.target);
+  const stopPct = relPct(base, row.stop);
+  const stateChip = filled
+    ? `<span class="dt-chip in">In trade · sell by ${escapeHtml(formatShortDay(row.timeStopDate))}</span>`
+    : `<span class="dt-chip wait">Waiting for entry · valid through ${escapeHtml(formatShortDay(row.validThrough))}</span>`;
+  const tags = (Array.isArray(row.tags) ? row.tags : []).slice(0, 6)
+    .map((t) => `<span class="dt-tag${t === "down-open-overlay" ? " ov" : ""}">${escapeHtml(String(t))}</span>`).join("");
+  const sources = (Array.isArray(row.sources) ? row.sources : []).map((s) => {
+    const url = safeUrl(s && s.url);
+    if (!url) return "";
+    return `<a class="dt-src" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(String((s && s.title) || url))}</a>`;
+  }).join("");
+  const last = num(row.last);
+  const stop = num(row.stop);
+  const target = num(row.target);
+  let bar = "";
+  if (last != null && stop != null && target != null && target > stop) {
+    const p = Math.max(0, Math.min(1, (last - stop) / (target - stop)));
+    const e = base != null ? Math.max(0, Math.min(1, (base - stop) / (target - stop))) : 0;
+    bar = `<div class="dt-bar" role="img" aria-label="Price between stop and target"><span class="dt-bar-fill" style="width:${(p * 100).toFixed(1)}%"></span><span class="dt-bar-entry" style="left:${(e * 100).toFixed(1)}%"></span><span class="dt-bar-last" style="left:${(p * 100).toFixed(1)}%"></span><span class="dt-bar-l">Stop ${escapeHtml(formatPrice(stop))}</span><span class="dt-bar-r">Target ${escapeHtml(formatPrice(target))}</span></div>`;
+  }
+  const size = row.sizeHintPct == null ? "—" : `~${Math.round(Number(row.sizeHintPct) * 100)}% of account`;
+  return `<article class="dt-card call grade-${CALL_GRADE[grade]}" data-key="call-${escapeHtml(String(row.id || ticker))}" data-flip="call-${escapeHtml(String(row.id || ticker))}">
+    <div class="dt-card-head">
+      <span class="dt-ticker">${ticker}</span>
+      <span class="dt-name">${escapeHtml(row.name || "")}</span>
+      <span class="dt-grade dg-${CALL_GRADE[grade]}" title="Grade">${escapeHtml(grade)}</span>
+    </div>
+    <div class="dt-chips">${stateChip}${tags}</div>
+    <p class="dt-catalyst"><strong>Catalyst:</strong> ${escapeHtml(row.catalyst || "")}</p>
+    <p class="dt-thesis">${escapeHtml(row.thesis || "")}</p>
+    ${sources ? `<p class="dt-srcs"><span class="k">Sources</span>${sources}</p>` : ""}
+    <div class="dt-grid">
+      <div><span class="k">${filled ? "Filled at" : "Entry"}</span><span class="v">${escapeHtml(filled ? formatPrice(row.entry) : entryText(row))}</span></div>
+      <div><span class="k">Target</span><span class="v up">${escapeHtml(formatPrice(row.target))}${tgtPct != null ? ` <small>${escapeHtml(formatPct(tgtPct * 100, 1))}</small>` : ""}</span></div>
+      <div><span class="k">Stop</span><span class="v down">${escapeHtml(formatPrice(row.stop))}${stopPct != null ? ` <small>${escapeHtml(formatPct(stopPct * 100, 1))}</small>` : ""}</span></div>
+      <div><span class="k">Max hold</span><span class="v">${escapeHtml(String(row.maxHoldDays || "—"))} trading day${Number(row.maxHoldDays) === 1 ? "" : "s"}</span></div>
+      <div><span class="k">Last</span><span class="v">${escapeHtml(formatPrice(row.last))}</span></div>
+      <div><span class="k">${filled ? "Paper P/L" : "Size"}</span><span class="v ${filled ? toneClass(row.pnlPct) : ""}">${escapeHtml(filled ? formatFracPct(row.pnlPct, 2) : size)}</span></div>
+    </div>
+    ${bar}
+    ${row.risk ? `<p class="dt-risk"><span class="k">Risk</span> ${escapeHtml(row.risk)}</p>` : ""}
+  </article>`;
+}
+
+function winText(stats) {
+  return stats && stats.winRatePct != null ? `${Math.round(stats.winRatePct * 1000) / 10}%` : "—";
+}
+
+export function renderCallsBoard(model) {
+  const calls = model?.daycalls && typeof model.daycalls === "object" ? { ...emptyDaycalls(), ...model.daycalls } : emptyDaycalls();
+  const stats = { ...emptyDaycalls().stats, ...(calls.stats || {}) };
+  const openRows = Array.isArray(calls.open) ? calls.open : [];
+  const inTrade = openRows.filter((r) => r.status === "open").length;
+  const waiting = openRows.length - inTrade;
+  const closedRows = Array.isArray(calls.closed) ? [...calls.closed].reverse() : [];
+  const filledRows = closedRows.filter((r) => num(r.pnlPct) != null);
+  const noFillRows = closedRows.filter((r) => num(r.pnlPct) == null);
+  const order = { A: 0, B: 1, Lottery: 2 };
+  const sorted = [...openRows].sort((a, b) =>
+    (a.status === "open" ? 0 : 1) - (b.status === "open" ? 0 : 1) || (order[a.grade] ?? 3) - (order[b.grade] ?? 3));
+
+  const strip = `<section class="dt-strip dt-strip-calls" data-key="calls-strip">
+    <div class="dt-stat"><dt>Live calls</dt><dd class="mono">${openRows.length}<small> ${inTrade} in · ${waiting} waiting</small></dd></div>
+    <div class="dt-stat"><dt>Win rate</dt><dd class="mono">${escapeHtml(winText(stats))}<small> ${stats.closedCount || 0} closed</small></dd></div>
+    <div class="dt-stat"><dt>Avg P/L per call</dt><dd class="mono ${toneClass(stats.avgPnlPct)}">${escapeHtml(formatFracPct(stats.avgPnlPct, 2))}</dd></div>
+    <div class="dt-stat"><dt>Holds</dt><dd class="mono">1–3 days</dd></div>
+  </section>`;
+
+  const ov = calls.overlay || {};
+  const ovBox = `<aside class="dt-bonus dt-overlay${ov.active ? " is-active" : ""}" data-key="calls-overlay">
+    <h2>${escapeHtml(ov.title || "Down-open overlay")}</h2>
+    <span class="dt-bonus-flag">${ov.active ? `Fired ${escapeHtml(formatShortDay(ov.sessionDate))}${ov.spyGapPct != null ? ` · SPY ${escapeHtml(formatFracPct(ov.spyGapPct, 2))} at the open` : ""}` : "Extra signal · not firing"}</span>
+    ${ov.detail ? `<p>${escapeHtml(ov.detail)}</p>` : ""}
+    ${ov.note ? `<p class="dt-empty">${escapeHtml(ov.note)}</p>` : ""}
+  </aside>`;
+
+  const rulesBox = `<section class="dt-rules" data-key="calls-rules">
+    <h2>How the calls work</h2>
+    <p>${escapeHtml(DAYCALLS_RULES)}</p>
+    <ul class="dt-risks">${DAYCALLS_RISKS.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+  </section>`;
+
+  const openBody = sorted.length
+    ? `<div class="dt-cards">${sorted.map(renderCallCard).join("")}</div>`
+    : `<p class="dt-empty">No live calls right now. New catalyst calls are posted before the open (about 6 AM PT) and refreshed around 10 AM PT.</p>`;
+
+  const byGrade = stats.byGrade && typeof stats.byGrade === "object" ? stats.byGrade : {};
+  const gradeLine = ["A", "B", "Lottery"].filter((g) => byGrade[g])
+    .map((g) => `${g}: ${winText(byGrade[g])} win · ${formatFracPct(byGrade[g].avgPnlPct, 2)} avg (${byGrade[g].n})`).join(" · ");
+  const closedBody = filledRows.length || noFillRows.length
+    ? `<div class="dt-score">
+        <div class="dt-stat"><dt>Win rate</dt><dd class="mono">${escapeHtml(winText(stats))}</dd></div>
+        <div class="dt-stat"><dt>Avg % P/L</dt><dd class="mono ${toneClass(stats.avgPnlPct)}">${escapeHtml(formatFracPct(stats.avgPnlPct, 2))}</dd></div>
+        <div class="dt-stat"><dt>Avg win / loss</dt><dd class="mono">${escapeHtml(formatFracPct(stats.avgWinPct, 1))} / ${escapeHtml(formatFracPct(stats.avgLossPct, 1))}</dd></div>
+        <div class="dt-stat"><dt>Never filled</dt><dd class="mono">${stats.noFillCount || 0}</dd></div>
+      </div>
+      ${gradeLine ? `<p class="dt-net">${escapeHtml(gradeLine)}</p>` : ""}
+      ${filledRows.length ? `<div class="dt-table-wrap"><table class="dt-table">
+        <thead><tr><th>Called</th><th>Ticker</th><th>Grade</th><th>Entry</th><th>Exit</th><th>How</th><th>Days</th><th>P/L</th></tr></thead>
+        <tbody>${filledRows.map((row) => `<tr>
+          <td>${escapeHtml(formatShortDay(row.calledSession))}</td>
+          <td class="ticker">${escapeHtml(String(row.ticker || "").toUpperCase())}</td>
+          <td>${escapeHtml(row.grade || "")}</td>
+          <td>${escapeHtml(formatPrice(row.entry))}</td>
+          <td>${escapeHtml(formatPrice(row.exit ?? row.last))}</td>
+          <td>${escapeHtml(EXIT_LABEL[row.exitReason] || row.exitReason || "")}</td>
+          <td>${escapeHtml(String(row.daysHeld ?? "—"))}</td>
+          <td class="${toneClass(row.pnlPct)}">${escapeHtml(formatFracPct(row.pnlPct, 2))}</td>
+        </tr>`).join("")}</tbody>
+      </table></div>` : `<p class="dt-empty">No filled calls have closed yet.</p>`}
+      ${noFillRows.length ? `<p class="dt-empty">Never triggered (not counted): ${noFillRows.map((r) => escapeHtml(String(r.ticker || "").toUpperCase())).join(", ")}.</p>` : ""}`
+    : `<p class="dt-empty">No closed calls yet. Calls close on the target, the stop, or the time stop, and log here with win rate and average % P/L.</p>`;
+
+  return `${strip}
+    <section class="dt-open dt-calls-open" data-key="calls-open">
+      <h2>Open calls <span class="count">${openRows.length}</span></h2>
+      ${openBody}
+    </section>
+    ${ovBox}
+    <section class="dt-closed dt-calls-closed" data-key="calls-closed">
+      <h2>Closed calls <span class="count">${filledRows.length}</span></h2>
+      ${closedBody}
+    </section>
+    ${rulesBox}`;
+}
+
+export function renderBuzzArchive(model) {
   const doc = model?.daytrades && typeof model.daytrades === "object"
     ? { ...emptyDaytrades(), ...model.daytrades, open: model.daytrades.open || [], closed: model.daytrades.closed || [], sizing: { ...emptyDaytrades().sizing, ...(model.daytrades.sizing || {}) }, bonus: { ...emptyDaytrades().bonus, ...(model.daytrades.bonus || {}) } }
     : emptyDaytrades();
@@ -311,7 +546,7 @@ export function renderDayTradesBoard(model) {
 
   const openBody = openRows.length
     ? `<div class="dt-cards">${openRows.map(renderDaytradeCard).join("")}</div>`
-    : `<p class="dt-empty">No new short entries. Open paper names will appear here until they are covered. Buy-only setups are coming.</p>`;
+    : `<p class="dt-empty">No open paper shorts. The archive closed log is below.</p>`;
 
   const closedBody = closedRows.length
     ? `<p class="dt-net ${toneClass(doc.runningNetPct)}">Running net ${escapeHtml(running)} equal-weight · ${escapeHtml(sizedNet)} S1v-weighted</p>
@@ -331,11 +566,12 @@ export function renderDayTradesBoard(model) {
     : `<p class="dt-empty">No closed day trades yet. Covers log here after 12:55 PM PT, or sooner on a stop.</p>`;
 
   const retired = `<aside class="dt-retired" data-key="dt-retired">
-    <h2>BUZZ-S1 is retired</h2>
-    <p>Shorts on this tab are paper-only. No new short entries. Buy-only day trades (normal buy-then-sell, no options) are being researched and will land here if a setup passes. The closed log is kept.</p>
+    <h2>Retired archive: BUZZ-S1 paper shorts</h2>
+    <p>BUZZ-S1 is retired. Shorts here are paper-only: no new short entries, and nothing on this archive is a recommendation. Buy-only calls are the live section above. This closed log is kept as a record.</p>
   </aside>`;
 
-  return `${retired}${strip}${rulesBox}${bonusBox}
+  return `<section class="dt-archive" data-key="dt-archive">
+    ${retired}${strip}${rulesBox}${bonusBox}
     <section class="dt-open" data-key="dt-open">
       <h2>Paper shorts still open <span class="count">${openRows.length}</span></h2>
       ${openBody}
@@ -343,7 +579,20 @@ export function renderDayTradesBoard(model) {
     <section class="dt-closed" data-key="dt-closed">
       <h2>Closed trades <span class="count">${closedRows.length}</span></h2>
       ${closedBody}
-    </section>`;
+    </section>
+  </section>`;
+}
+
+export function renderDayTradesBoard(model) {
+  const loaded = model?.daytradesLoaded !== false && (model?.loaded || model?.daytradesLoaded);
+  const callsLoaded = model?.daycallsLoaded || (model?.daycalls && model.daycalls.updated);
+  if (!loaded && !callsLoaded && model?.loading) {
+    return `<p class="loading">Loading day trades…</p>`;
+  }
+  const callsHtml = renderCallsBoard(model);
+  const archive = loaded || model?.daytrades ? renderBuzzArchive(model) : "";
+  return `<div class="dt-live" data-key="dt-live">${callsHtml}</div>
+    <div class="dt-retired-wrap" data-key="dt-retired-wrap"><h2 class="dt-divider">Retired · BUZZ-S1 archive</h2>${archive}</div>`;
 }
 
 function applyDaytradeResult(result) {
@@ -358,6 +607,22 @@ function applyDaytradeResult(result) {
   state.daytrades = text ? parseDaytrades(text) : emptyDaytrades();
   state.daytradesError = null;
   state.daytradesLoaded = true;
+  return changed;
+}
+
+function applyDaycallsResult(result) {
+  if (result && result.error) {
+    if (!state.daycalls) state.daycalls = emptyDaycalls();
+    state.daycallsError = "Couldn't refresh day-trade calls.";
+    return true;
+  }
+  const text = result && "text" in result ? result.text : result;
+  if (!text && state.daycallsText) return false; // keep the last good snapshot on a failed fetch
+  const changed = text !== state.daycallsText;
+  state.daycallsText = text;
+  state.daycalls = text ? parseDaycalls(text) : emptyDaycalls();
+  state.daycallsError = null;
+  state.daycallsLoaded = true;
   return changed;
 }
 
@@ -1927,6 +2192,9 @@ function model() {
     daytrades: state.daytrades || emptyDaytrades(),
     daytradesError: state.daytradesError,
     daytradesLoaded: state.daytradesLoaded,
+    daycalls: state.daycalls || emptyDaycalls(),
+    daycallsError: state.daycallsError,
+    daycallsLoaded: state.daycallsLoaded,
     now: new Date(),
   };
 }
@@ -2051,30 +2319,24 @@ function patchStatus() {
   if (live) live.className = `live ${mode}`;
   const label = document.getElementById("live-label");
   if (label) label.textContent = LIVE_LABEL[mode];
-  patchDaytradeStatus({ ...state, daytrades: state.daytrades || emptyDaytrades(), now });
+  patchDaytradeStatus({ ...state, daytrades: state.daytrades || emptyDaytrades(), daycalls: state.daycalls || emptyDaycalls(), now });
 }
 
 function patchDaytradeStatus(m) {
   const doc = m?.daytrades || emptyDaytrades();
+  const calls = m?.daycalls || emptyDaycalls();
   const session = document.getElementById("dt-session");
   if (session) {
-    const text = doc.sessionDate ? formatDay(doc.sessionDate) : "—";
+    const day = calls.sessionDate || doc.sessionDate;
+    const text = day ? formatDay(day) : "—";
     if (session.textContent !== text) session.textContent = text;
-  }
-  const sizing = document.getElementById("dt-sizing");
-  if (sizing) {
-    const s = doc.sizing || {};
-    const regime = s.regime || "S1v";
-    const mult = s.multiplier == null ? "" : ` · ${Number(s.multiplier).toFixed(2)}×`;
-    const text = `${regime}${mult}`;
-    if (sizing.textContent !== text) sizing.textContent = text;
   }
   const note = document.getElementById("dt-status-note");
   if (note) {
-    note.textContent = m?.daytradesError
-      ? m.daytradesError
-      : (doc.updated ? `Updated ${formatPT(doc.updated)}` : "");
-    note.className = m?.daytradesError ? "status-note bad" : "status-note";
+    const error = m?.daycallsError || m?.daytradesError;
+    const updated = calls.updated || doc.updated;
+    note.textContent = error ? error : (updated ? `Updated ${formatPT(updated)}` : "");
+    note.className = error ? "status-note bad" : "status-note";
   }
 }
 
@@ -2208,9 +2470,14 @@ async function poll() {
     (text) => ({ text }),
     (error) => ({ error }),
   );
+  const callsP = loadDaycallsFile(timedFetch, location, Date.now()).then(
+    (text) => ({ text }),
+    (error) => ({ error }),
+  );
   try {
     const { picksText, pricesText, stoppedText } = await loadDataFiles(timedFetch, location, Date.now());
     const dayChanged = applyDaytradeResult(await dayP);
+    const callsChanged = applyDaycallsResult(await callsP);
     const picksDoc = JSON.parse(picksText);
     const pricesDoc = JSON.parse(pricesText);
     let stoppedDoc = { stopped: [] };
@@ -2218,7 +2485,7 @@ async function poll() {
     state.checkedAt = new Date().toISOString();
     state.error = null;
     state.loading = false;
-    const changed = picksText !== state.picksText || pricesText !== state.pricesText || stoppedText !== state.stoppedText || !state.loaded || dayChanged;
+    const changed = picksText !== state.picksText || pricesText !== state.pricesText || stoppedText !== state.stoppedText || !state.loaded || dayChanged || callsChanged;
     state.picksText = picksText;
     state.pricesText = pricesText;
     state.stoppedText = stoppedText;
@@ -2243,6 +2510,7 @@ async function poll() {
     pollLine();
   } catch {
     try { applyDaytradeResult(await dayP); } catch { /* daytrades stay as last good snapshot */ }
+    try { applyDaycallsResult(await callsP); } catch { /* calls stay as last good snapshot */ }
     state.checkedAt = new Date().toISOString();
     state.loading = false;
     state.error = "Couldn't refresh data. Will try again shortly.";
@@ -3076,6 +3344,7 @@ function boot() {
   state.pending = loadPending();
   state.tab = tabFromHash(location.hash);
   state.daytrades = emptyDaytrades();
+  state.daycalls = emptyDaycalls();
   applyTab(state.tab);
   window.addEventListener("hashchange", () => {
     const tab = tabFromHash(location.hash);

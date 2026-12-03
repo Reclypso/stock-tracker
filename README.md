@@ -175,24 +175,24 @@ python3 -m pip install -r scripts/requirements.txt
 python3 scripts/fetch_prices.py
 ```
 
-## Day Trades (paper log)
+## Day Trades (daily catalyst calls, paper-tracked)
 
-The live site has a separate **Day Trades** tab (`#day-trades`) that is not mixed with the Leads feed. It reads only `data/daytrades.json`. **BUZZ-S1 is retired.** Shorts on that tab are paper-only; no new short entries. Buy-only day-trade setups are being researched. The closed-trade log is kept. The scanner never reads or writes `picks.json`, `prices.json`, or `stopped.json`, and it never places orders. Existing paper names may still be marked and covered by the check/close commands below until that book is flat.
+The live site has a separate **Day Trades** tab (`#day-trades`) that is not mixed with the Leads feed. It now shows **buy-only daily catalyst calls**: researched stock/ETF/ADR picks that could move 3-10%+ over a 1-3 trading day hold, each with a catalyst and source links, an entry zone (or breakout level), a target, a stop, a max hold (time stop), and a grade (A / B / Lottery). Open calls are on top, then the closed log with win rate and average % P/L, the down-open overlay badge, and the rules. The retired **BUZZ-S1** short book is kept below as an archive (`data/daytrades.json`, paper-only, no new entries).
 
-From this directory, after a routine turn has written a quotes JSON file (Robinhood MCP, read-only):
+- Calls book: `data/daycalls.json` (read by the tab alongside `daytrades.json`; the three Leads files are untouched).
+- Scanner (read-only, never places orders): `python3 scripts/daytrade_scan.py <add|overlay|open|check|close> --book calls ...`. Entry/stop/target/time-stop logic is deterministic; picks themselves are discretionary research.
+- Runbook for routines (6:00 AM research, 6:35 AM confirm/fill, 10:00 AM refresh, stop checks, 12:56 PM close): `/workspace/stock-bot/research/daytrades/RUNBOOK.md` (on the bot box).
+- Without `--book` the scanner still targets the retired BUZZ-S1 file, so older routines keep working:
 
 ```bash
-# After 6:31 AM PT — rank gap-ups and write today's short book
-python3 scripts/daytrade_scan.py open --quotes /tmp/buzz_s1_quotes.json --data data/daytrades.json
-
-# Intraday — mark last prices and close any +15% stop hits
-python3 scripts/daytrade_scan.py check --quotes /tmp/buzz_s1_quotes.json --data data/daytrades.json
-
-# At 12:55 PM PT — cover remaining names and append the closed-trades log
-python3 scripts/daytrade_scan.py close --quotes /tmp/buzz_s1_quotes.json --data data/daytrades.json
+python3 scripts/daytrade_scan.py add   --book calls --slate slate.json
+python3 scripts/daytrade_scan.py open  --book calls --quotes /tmp/daycalls_quotes.json   # 6:31 AM PT or later
+python3 scripts/daytrade_scan.py check --book calls --quotes /tmp/daycalls_quotes.json
+python3 scripts/daytrade_scan.py close --book calls --quotes /tmp/daycalls_quotes.json   # 12:55 PM PT or later
+python3 scripts/daytrade_scan.py close --quotes /tmp/buzz_s1_quotes.json --data data/daytrades.json   # legacy BUZZ-S1
 ```
 
-`--force` bypasses the 6:31 AM / 12:55 PM PT time gates (tests, or a missed run). Prior closes and 20-day ADV come from Alpaca SIP (credentials loaded silently from a nearby `.env`; values are never printed). Commit `data/daytrades.json` so the live tab updates. Tests: `python3 scripts/test_daytrade_scan.py`.
+Calls are paper fills at the quote supplied at each pass, not trade advice. The scanner never reads or writes `picks.json`, `prices.json`, or `stopped.json`. Tests: `python3 scripts/test_daytrade_scan.py` and `node --test scripts/test_app.mjs`.
 
 ## Local preview
 

@@ -2459,3 +2459,64 @@ button { font: inherit; color: inherit; }
   color: var(--down);
 }
 .dt-retired p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* --- Day Trades: daily catalyst calls (buy-only) ------------------------ */
+.dt-live { display: grid; gap: 22px; }
+.dt-strip-calls .dt-stat dd small { display: block; margin-top: 2px; font-size: 11px; font-weight: 500; color: var(--ink-4); letter-spacing: 0.02em; }
+.dt-score { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 10px 0 12px; }
+
+.dt-card.call { gap: 10px; border-left: 3px solid var(--line-2); }
+.dt-card.call.grade-a { border-left-color: var(--up); }
+.dt-card.call.grade-b { border-left-color: var(--cyan); }
+.dt-card.call.grade-lot { border-left-color: #ff7ce5; }
+.dt-card.call .dt-card-head { justify-content: flex-start; align-items: center; }
+.dt-card.call .dt-name { flex: 1 1 auto; min-width: 0; color: var(--ink-3); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dt-grade {
+  font-family: var(--f-display); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  border: 1px solid var(--line-2); border-radius: 999px; padding: 2px 10px;
+}
+.dt-grade.dg-a { color: var(--up); border-color: rgba(var(--up-rgb), 0.45); background: rgba(var(--up-rgb), 0.1); }
+.dt-grade.dg-b { color: var(--cyan); border-color: rgba(var(--cyan-rgb), 0.45); background: rgba(var(--cyan-rgb), 0.1); }
+.dt-grade.dg-lot { color: #ff7ce5; border-color: rgba(255, 124, 229, 0.45); background: rgba(255, 124, 229, 0.1); }
+
+.dt-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dt-chip, .dt-tag { font-size: 11px; letter-spacing: 0.04em; border-radius: 999px; padding: 2px 9px; border: 1px solid var(--line-2); color: var(--ink-3); }
+.dt-chip.in { color: var(--up); border-color: rgba(var(--up-rgb), 0.4); background: rgba(var(--up-rgb), 0.08); font-weight: 650; }
+.dt-chip.wait { color: var(--amber); border-color: rgba(var(--amber-rgb), 0.4); background: rgba(var(--amber-rgb), 0.07); font-weight: 650; }
+.dt-tag.ov { color: var(--violet); border-color: rgba(var(--violet-rgb), 0.5); }
+
+.dt-catalyst, .dt-thesis, .dt-risk, .dt-srcs { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.45; }
+.dt-catalyst strong { color: var(--ink); }
+.dt-thesis { color: var(--ink-3); }
+.dt-risk { font-size: 13px; color: var(--ink-3); }
+.dt-risk .k, .dt-srcs .k { color: var(--ink-4); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; margin-right: 6px; }
+.dt-srcs { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 13px; }
+.dt-src { color: var(--cyan); text-decoration: underline; text-decoration-color: rgba(var(--cyan-rgb), 0.4); text-underline-offset: 2px; overflow-wrap: anywhere; }
+.dt-grid .v small { font-size: 11px; color: var(--ink-4); font-weight: 500; }
+
+.dt-bar { position: relative; height: 6px; margin: 6px 0 16px; border-radius: 999px; background: rgba(var(--down-rgb), 0.22); }
+.dt-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, rgba(var(--cyan-rgb), 0.35), rgba(var(--up-rgb), 0.6)); }
+.dt-bar-entry { position: absolute; top: -3px; width: 2px; height: 12px; background: var(--ink-3); transform: translateX(-1px); }
+.dt-bar-last { position: absolute; top: -4px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px rgba(var(--cyan-rgb), 0.35); transform: translateX(-6px); }
+.dt-bar-l, .dt-bar-r { position: absolute; top: 12px; font-size: 10px; color: var(--ink-4); letter-spacing: 0.04em; font-family: var(--f-mono); }
+.dt-bar-l { left: 0; }
+.dt-bar-r { right: 0; }
+
+.dt-overlay { border-color: rgba(var(--violet-rgb), 0.35); background: linear-gradient(170deg, rgba(var(--violet-rgb), 0.1), rgba(11, 14, 30, 0.8)); }
+.dt-overlay.is-active { border-color: rgba(var(--violet-rgb), 0.7); box-shadow: 0 0 0 1px rgba(var(--violet-rgb), 0.25); }
+.dt-overlay .dt-bonus-flag { color: var(--violet); }
+
+.dt-divider {
+  margin: 14px 0 0; font-family: var(--f-display); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-4);
+  display: flex; align-items: center; gap: 12px;
+}
+.dt-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.dt-retired-wrap { display: grid; gap: 14px; opacity: 0.9; }
+.dt-archive { display: grid; gap: 22px; }
+
+@media (min-width: 720px) {
+  .dt-score { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dt-card.call .dt-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+.day-board > *, .dt-live > *, .dt-archive > *, .dt-retired-wrap > * { min-width: 0; }
+.dt-cards > *, .dt-card > * { min-width: 0; }
