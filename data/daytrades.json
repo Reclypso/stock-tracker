@@ -1,18 +1,21 @@
 {
-  "updated": null,
-  "sessionDate": null,
-  "mode": null,
+  "updated": "2026-12-03T06:41:55.789673-08:00",
+  "sessionDate": "2026-12-03",
+  "mode": "open",
   "strategy": "BUZZ-S1",
   "sizing": {
     "id": "BUZZ-S1v",
     "label": "S1v vol-sizing (recommended)",
-    "regime": null,
-    "multiplier": null,
-    "detail": ""
+    "regime": "ON",
+    "multiplier": 1.0,
+    "sd20": 0.019186971711871458,
+    "median250": 0.009150722960133334,
+    "detail": "Full size: 20-day open-to-close vol is above its trailing 1-year median."
   },
   "bonus": {
     "active": false,
     "title": "Month-end SPY overlay",
+    "window": null,
     "note": "Bonus overlay only (not the daily book, ~14 trades/year): on last-trading-day and late-month pension-rebalancing sessions, the month-end SPY open-to-close rules may apply (buy SH when stocks beat Treasuries month-to-date; buy SPY when the 60/40 mix is badly underweight equities). Do not mix those shares with this short basket. Check SPY, TLT, and IEF closes the evening before."
   },
   "rules": "BUZZ-S1 shorts the day's 5 biggest gap-ups among liquid non-ETF stocks (prior close at least $20, 20-day average dollar volume at least $20M) when the gap is at least 2%. Enter at the official open (6:31 AM PT, after the print). Cover by 12:55 PM PT (15:55 ET), or earlier if the +15% disaster buy-stop is hit. Recommended sizing is S1v: full size when the market's 20-day open-to-close vol is above its 1-year median, half size otherwise. This is a short book. It needs a Robinhood margin account of at least $2,000 and locates on each name. Borrow fees and locate availability were not in the backtest. Out-of-sample max drawdown was about 48%. 2023 lost money. Never mixed with the main Leads feed.",
@@ -23,9 +26,487 @@
     "Out-of-sample max drawdown was about 48%.",
     "2023 lost money."
   ],
-  "open": [],
+  "open": [
+    {
+      "ticker": "LSCC",
+      "date": "2026-12-03",
+      "side": "short",
+      "strategy": "BUZZ-S1",
+      "gapPct": 0.13689304461942275,
+      "priorClose": 121.92,
+      "adv": 295665452.24450004,
+      "entry": 138.61,
+      "stop": 159.4015,
+      "coverBy": "12:55 PM PT / 15:55 ET",
+      "sizeMult": 1.0,
+      "sizingId": "BUZZ-S1v",
+      "last": 142.125,
+      "lastAt": "2026-12-03T06:41:55.789673-08:00",
+      "pnlPct": -0.025358920712791184,
+      "status": "open",
+      "stopHit": false
+    },
+    {
+      "ticker": "NET",
+      "date": "2026-12-03",
+      "side": "short",
+      "strategy": "BUZZ-S1",
+      "gapPct": 0.11391599490878224,
+      "priorClose": 329.98,
+      "adv": 1273557772.3969998,
+      "entry": 367.57,
+      "stop": 422.7055,
+      "coverBy": "12:55 PM PT / 15:55 ET",
+      "sizeMult": 1.0,
+      "sizingId": "BUZZ-S1v",
+      "last": 370.5,
+      "lastAt": "2026-12-03T06:41:55.789673-08:00",
+      "pnlPct": -0.007971270778355162,
+      "status": "open",
+      "stopHit": false
+    },
+    {
+      "ticker": "NTSK",
+      "date": "2026-12-03",
+      "side": "short",
+      "strategy": "BUZZ-S1",
+      "gapPct": 0.11264124293785316,
+      "priorClose": 28.32,
+      "adv": 174047861.89850003,
+      "entry": 31.51,
+      "stop": 36.2365,
+      "coverBy": "12:55 PM PT / 15:55 ET",
+      "sizeMult": 1.0,
+      "sizingId": "BUZZ-S1v",
+      "last": 34.695,
+      "lastAt": "2026-12-03T06:41:55.789673-08:00",
+      "pnlPct": -0.10107902253252932,
+      "status": "open",
+      "stopHit": false
+    },
+    {
+      "ticker": "PANW",
+      "date": "2026-12-03",
+      "side": "short",
+      "strategy": "BUZZ-S1",
+      "gapPct": 0.102970982253201,
+      "priorClose": 404.58,
+      "adv": 2924017978.069,
+      "entry": 446.24,
+      "stop": 513.1759999999999,
+      "coverBy": "12:55 PM PT / 15:55 ET",
+      "sizeMult": 1.0,
+      "sizingId": "BUZZ-S1v",
+      "last": 463.405,
+      "lastAt": "2026-12-03T06:41:55.789673-08:00",
+      "pnlPct": -0.03846584797418421,
+      "status": "open",
+      "stopHit": false
+    },
+    {
+      "ticker": "RMBS",
+      "date": "2026-12-03",
+      "side": "short",
+      "strategy": "BUZZ-S1",
+      "gapPct": 0.09641169710126407,
+      "priorClose": 78.31,
+      "adv": 104060523.0385,
+      "entry": 85.86,
+      "stop": 98.73899999999999,
+      "coverBy": "12:55 PM PT / 15:55 ET",
+      "sizeMult": 1.0,
+      "sizingId": "BUZZ-S1v",
+      "last": 87.685,
+      "lastAt": "2026-12-03T06:41:55.789673-08:00",
+      "pnlPct": -0.021255532261821603,
+      "status": "open",
+      "stopHit": false
+    }
+  ],
   "closed": [],
   "runningNetPct": 0.0,
   "runningNetSizeWpct": 0.0,
-  "closedCount": 0
+  "closedCount": 0,
+  "skipped": [
+    {
+      "ticker": "RNG",
+      "reason": "gap",
+      "gapPct": -0.026880994191543883
+    },
+    {
+      "ticker": "ROCK",
+      "reason": "gap",
+      "gapPct": -0.012269938650306678
+    },
+    {
+      "ticker": "ROG",
+      "reason": "gap",
+      "gapPct": 0.00955388551327152
+    },
+    {
+      "ticker": "RUSHB",
+      "reason": "adv"
+    },
+    {
+      "ticker": "RVMD",
+      "reason": "gap",
+      "gapPct": 0.006068487212830487
+    },
+    {
+      "ticker": "RVTY",
+      "reason": "gap",
+      "gapPct": 0.0054573306950918
+    },
+    {
+      "ticker": "RYZ",
+      "reason": "adv"
+    },
+    {
+      "ticker": "SAH",
+      "reason": "adv"
+    },
+    {
+      "ticker": "SEDG",
+      "reason": "gap",
+      "gapPct": -0.02091078066914498
+    },
+    {
+      "ticker": "SEI",
+      "reason": "gap",
+      "gapPct": 0.009223104887572386
+    },
+    {
+      "ticker": "SHOO",
+      "reason": "gap",
+      "gapPct": -0.01422334882410936
+    },
+    {
+      "ticker": "SILC",
+      "reason": "adv"
+    },
+    {
+      "ticker": "SITM",
+      "reason": "gap",
+      "gapPct": 0.002075971731448689
+    },
+    {
+      "ticker": "SKE",
+      "reason": "adv"
+    },
+    {
+      "ticker": "SLGL",
+      "reason": "gap",
+      "gapPct": -0.020499256075384387
+    },
+    {
+      "ticker": "SMCI",
+      "reason": "gap",
+      "gapPct": 0.015246286161063383
+    },
+    {
+      "ticker": "SMMT",
+      "reason": "gap",
+      "gapPct": -0.013362224629830277
+    },
+    {
+      "ticker": "SMP",
+      "reason": "adv"
+    },
+    {
+      "ticker": "SN",
+      "reason": "gap",
+      "gapPct": -0.01167740675649287
+    },
+    {
+      "ticker": "SPB",
+      "reason": "gap",
+      "gapPct": -0.020598006644518274
+    },
+    {
+      "ticker": "SPCX",
+      "reason": "gap",
+      "gapPct": -0.010652748981196836
+    },
+    {
+      "ticker": "SPRB",
+      "reason": "adv"
+    },
+    {
+      "ticker": "SRRK",
+      "reason": "gap",
+      "gapPct": 0.0007144132880871901
+    },
+    {
+      "ticker": "STLD",
+      "reason": "gap",
+      "gapPct": 0.006094532978195177
+    },
+    {
+      "ticker": "STN",
+      "reason": "gap",
+      "gapPct": -0.005228398458998251
+    },
+    {
+      "ticker": "STRL",
+      "reason": "gap",
+      "gapPct": 0.011812105118578886
+    },
+    {
+      "ticker": "SWKS",
+      "reason": "gap",
+      "gapPct": 0.0015523932729626377
+    },
+    {
+      "ticker": "TANH",
+      "reason": "no-open"
+    },
+    {
+      "ticker": "TARS",
+      "reason": "gap",
+      "gapPct": 0.0059220656164871155
+    },
+    {
+      "ticker": "TECH",
+      "reason": "skip"
+    },
+    {
+      "ticker": "TEL",
+      "reason": "gap",
+      "gapPct": 0.0041318433655743725
+    },
+    {
+      "ticker": "TEM",
+      "reason": "gap",
+      "gapPct": -0.008394044979410875
+    },
+    {
+      "ticker": "TGT",
+      "reason": "gap",
+      "gapPct": -0.01214115511176661
+    },
+    {
+      "ticker": "TGTX",
+      "reason": "gap",
+      "gapPct": -0.004119318181818321
+    },
+    {
+      "ticker": "TLN",
+      "reason": "gap",
+      "gapPct": 0.0031884283381289347
+    },
+    {
+      "ticker": "TMO",
+      "reason": "gap",
+      "gapPct": -0.007117437722419906
+    },
+    {
+      "ticker": "TNC",
+      "reason": "adv"
+    },
+    {
+      "ticker": "TRP",
+      "reason": "gap",
+      "gapPct": -0.006249999999999978
+    },
+    {
+      "ticker": "TT",
+      "reason": "gap",
+      "gapPct": -0.003688916905979278
+    },
+    {
+      "ticker": "TWLO",
+      "reason": "gap",
+      "gapPct": 0.00729005667181859
+    },
+    {
+      "ticker": "TWST",
+      "reason": "gap",
+      "gapPct": -0.002369868810833675
+    },
+    {
+      "ticker": "TXG",
+      "reason": "gap",
+      "gapPct": 0.00048293625241480065
+    },
+    {
+      "ticker": "TXR",
+      "reason": "adv"
+    },
+    {
+      "ticker": "UAN",
+      "reason": "no-open"
+    },
+    {
+      "ticker": "ULH",
+      "reason": "no-open"
+    },
+    {
+      "ticker": "ULS",
+      "reason": "gap",
+      "gapPct": -0.005169867060561328
+    },
+    {
+      "ticker": "UNH",
+      "reason": "gap",
+      "gapPct": 0.002825330549756311
+    },
+    {
+      "ticker": "UVV",
+      "reason": "gap",
+      "gapPct": -0.0012668918918918859
+    },
+    {
+      "ticker": "VALU",
+      "reason": "no-open"
+    },
+    {
+      "ticker": "VC",
+      "reason": "gap",
+      "gapPct": -0.009038526720144713
+    },
+    {
+      "ticker": "VECO",
+      "reason": "gap",
+      "gapPct": 0.005580923389142622
+    },
+    {
+      "ticker": "VGNT",
+      "reason": "gap",
+      "gapPct": -0.011682352941176366
+    },
+    {
+      "ticker": "VIAV",
+      "reason": "gap",
+      "gapPct": 0.0196629213483146
+    },
+    {
+      "ticker": "VICR",
+      "reason": "gap",
+      "gapPct": 0.0062590591645801386
+    },
+    {
+      "ticker": "VIRT",
+      "reason": "gap",
+      "gapPct": -0.017359284587059487
+    },
+    {
+      "ticker": "VRT",
+      "reason": "gap",
+      "gapPct": 0.016135389466423566
+    },
+    {
+      "ticker": "VSEC",
+      "reason": "gap",
+      "gapPct": 0.010646108663729725
+    },
+    {
+      "ticker": "VSH",
+      "reason": "gap",
+      "gapPct": 0.005540166204986097
+    },
+    {
+      "ticker": "VSNT",
+      "reason": "gap",
+      "gapPct": -0.018649335970613246
+    },
+    {
+      "ticker": "VST",
+      "reason": "gap",
+      "gapPct": 0.006858506038467382
+    },
+    {
+      "ticker": "VVX",
+      "reason": "gap",
+      "gapPct": 0.009204806954743017
+    },
+    {
+      "ticker": "VYLR",
+      "reason": "gap",
+      "gapPct": -0.004271070615034178
+    },
+    {
+      "ticker": "WAT",
+      "reason": "gap",
+      "gapPct": -0.006439866833125363
+    },
+    {
+      "ticker": "WCC",
+      "reason": "gap",
+      "gapPct": 0.01872032144161695
+    },
+    {
+      "ticker": "WDC",
+      "reason": "gap",
+      "gapPct": 0.012066831683168466
+    },
+    {
+      "ticker": "WEX",
+      "reason": "gap",
+      "gapPct": -0.014316261604255809
+    },
+    {
+      "ticker": "WF",
+      "reason": "adv"
+    },
+    {
+      "ticker": "WGO",
+      "reason": "adv"
+    },
+    {
+      "ticker": "WGS",
+      "reason": "gap",
+      "gapPct": -0.005564387917329161
+    },
+    {
+      "ticker": "WINA",
+      "reason": "adv"
+    },
+    {
+      "ticker": "WRLD",
+      "reason": "adv"
+    },
+    {
+      "ticker": "WS",
+      "reason": "adv"
+    },
+    {
+      "ticker": "WSM",
+      "reason": "gap",
+      "gapPct": -0.011041091609812037
+    },
+    {
+      "ticker": "WWB",
+      "reason": "adv"
+    },
+    {
+      "ticker": "WWW",
+      "reason": "gap",
+      "gapPct": -0.02077616620932976
+    },
+    {
+      "ticker": "XMTR",
+      "reason": "gap",
+      "gapPct": 0.007505823483737517
+    },
+    {
+      "ticker": "YOU",
+      "reason": "gap",
+      "gapPct": -0.03190928270042204
+    },
+    {
+      "ticker": "YPF",
+      "reason": "gap",
+      "gapPct": -0.018171160609613102
+    },
+    {
+      "ticker": "ZETA",
+      "reason": "gap",
+      "gapPct": 0.019568151147098645
+    },
+    {
+      "ticker": "ZS",
+      "reason": "skip"
+    }
+  ],
+  "candidateCount": 71
 }
