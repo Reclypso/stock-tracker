@@ -1,7 +1,16 @@
 #!/usr/bin/env python3
-"""BUZZ-S1 / S1v day-trade scanner (read-only; never places orders).
+"""Day-trade scanner (read-only; never places orders).
 
-Modes:
+Two books share this script:
+
+* ``--book calls`` (new, buy-only): discretionary catalyst CALLS held 1-3 trading
+  days. Long stocks/ETFs/ADRs only; no shorts, options, or inverse ETFs. Data:
+  data/daycalls.json. Modes: add | overlay | open | check | close.
+* ``--book buzz`` (the DEFAULT; retired short archive): the BUZZ-S1 paper book in
+  data/daytrades.json. It stays the default so the existing 12:56 PM PT routines
+  that call ``open|check|close`` without --book keep working unchanged.
+
+BUZZ-S1 / S1v modes:
   open   After 6:31 AM PT, rank liquid stocks (prior close >= $20, 20-day ADV
          >= $20M, non-ETF) with a gap-up >= 2%, take the top 5, write signals.
   check  Update live P/L on open names and close any that trade at or above
@@ -296,6 +305,12 @@ def parse_quotes(doc) -> dict[str, dict]:
         symbol = str(symbol or "").upper().strip()
         if not symbol or not isinstance(row, dict):
             return
+        inner_q = row.get("quote")
+        if isinstance(inner_q, dict):
+            # Robinhood get_equity_quotes rows: {"symbol", "quote": {...}, "close": {...}}
+            merged = dict(inner_q)
+            merged.update({k: v for k, v in row.items() if k != "quote"})
+            row = merged
         quotes[symbol] = row
 
     if isinstance(doc, list):
@@ -307,6 +322,8 @@ def parse_quotes(doc) -> dict[str, dict]:
         raise ValueError("quotes JSON must be an object or an array")
     # {quotes: {SYM: {...}}} or {quotes: [{symbol, ...}]}
     inner = doc.get("quotes", doc.get("results", doc.get("data", doc)))
+    if isinstance(inner, dict) and isinstance(inner.get("results"), list):
+        inner = inner["results"]
     if isinstance(inner, dict):
         # Sometimes MCP wraps as {results: {quotes: [...]}}
         if "quotes" in inner and inner is not doc:
@@ -878,6 +895,469 @@ class Scanner:
         return doc
 
 
+# ---------------------------------------------------------------------------
+# Long CALLS book (buy-only, 1-3 trading days). Data: data/daycalls.json.
+# Never places orders. Fills are PAPER fills at the quote the routine supplies.
+
+DEFAULT_CALLS = ROOT / "data" / "daycalls.json"
+CALLS_GRADES = ("A", "B", "Lottery")
+CALLS_MAX_HOLD = 3
+CALLS_MIN_TARGET = 0.03
+CALLS_MAX_STOP = 0.15
+CALLS_MAX_ACTIVE = 15
+CALLS_CHASE_DEFAULT = 0.015
+SIZE_HINT = {"A": 0.20, "B": 0.12, "Lottery": 0.04}
+OVERLAY_GAP = -0.003  # frozen SPY open-gap cut for the down-open overlay (do not retune)
+
+# Inverse / short-style funds are never allowed on this book.
+INVERSE_ETFS = {
+    "SH", "PSQ", "DOG", "SDS", "QID", "DXD", "SPXU", "SPXS", "SQQQ", "SOXS", "TZA", "FAZ",
+    "LABD", "DUST", "JDST", "TECS", "SDOW", "SRTY", "YANG", "TBT", "UVXY", "SVXY", "VXX",
+    "VIXY", "SPDN", "SARK", "BITI", "ETHD", "KOLD", "ERY", "DRIP", "REW", "SKF", "SMN",
+}
+
+CALLS_RULES_TEXT = (
+    "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: "
+    "no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ "
+    "target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: "
+    "A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance "
+    "momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice."
+)
+CALLS_RISKS = [
+    "These are discretionary research calls, not a tested algorithm. Win rate is unproven until the closed log grows.",
+    "Stops are not guaranteed: names can gap through them overnight, and thin or penny names can slip a lot.",
+    "Account is under $5,000: size from the suggested % per grade, never all-in. Lottery calls are lottery tickets.",
+    "Paper fills are the quote seen at each check; real fills and misses will differ.",
+    "No shorts, options, or inverse ETFs, ever.",
+]
+OVERLAY_NOTE = (
+    "Down-open overlay (extra tagged signal, fires on about 1 session in 4): when SPY opens 0.3% or more below its prior "
+    "close, buy up to 10 liquid stocks that gap 1.5-10% below their own sector ETF and closed down yesterday, and sell at "
+    "the 12:55 PM PT close. The 0.3% cut was set before the 2022-2026 out-of-sample test and is not retuned. On those days only, the "
+    "basket averaged +0.35% a trade (confidence range +0.14% to +0.56%). It is not an everyday system, and a random liquid basket on the same days lost."
+)
+
+
+def empty_calls_doc() -> dict:
+    return {
+        "updated": None,
+        "sessionDate": None,
+        "mode": None,
+        "book": "calls",
+        "rules": CALLS_RULES_TEXT,
+        "risks": list(CALLS_RISKS),
+        "overlay": {
+            "id": "DOWN-OPEN",
+            "title": "Down-open overlay",
+            "active": False,
+            "threshold": OVERLAY_GAP,
+            "spyGapPct": None,
+            "sessionDate": None,
+            "note": OVERLAY_NOTE,
+        },
+        "open": [],
+        "closed": [],
+        "stats": calls_stats([]),
+    }
+
+
+def load_calls_doc(path: Path) -> dict:
+    if not path.exists():
+        return empty_calls_doc()
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"Invalid JSON in {path}: {exc}") from exc
+    if not isinstance(doc, dict):
+        raise SystemExit(f"{path} must be a JSON object")
+    base = empty_calls_doc()
+    base.update(doc)
+    base["open"] = [r for r in (doc.get("open") or []) if isinstance(r, dict)]
+    base["closed"] = [r for r in (doc.get("closed") or []) if isinstance(r, dict)]
+    base["rules"] = CALLS_RULES_TEXT
+    base["risks"] = list(CALLS_RISKS)
+    ov = dict(empty_calls_doc()["overlay"])
+    ov.update(doc.get("overlay") or {})
+    ov["note"] = OVERLAY_NOTE
+    base["overlay"] = ov
+    return base
+
+
+def long_pnl(entry: float, exit_px: float) -> float:
+    if not entry or entry <= 0 or exit_px is None:
+        return float("nan")
+    return exit_px / entry - 1.0
+
+
+def add_trading_days(d: date, n: int) -> date:
+    cur = d
+    left = n
+    while left > 0:
+        cur += timedelta(days=1)
+        if is_trading_day(cur):
+            left -= 1
+    return cur
+
+
+def next_trading_day(d: date) -> date:
+    return add_trading_days(d, 1)
+
+
+def _num(row: dict, key: str) -> float | None:
+    val = row.get(key)
+    if val is None or isinstance(val, bool):
+        return None
+    try:
+        out = float(val)
+    except (TypeError, ValueError):
+        return None
+    if out != out or out in (float("inf"), float("-inf")):
+        return None
+    return out
+
+
+def _clean_text(val, limit: int = 600) -> str:
+    return " ".join(str(val or "").split())[:limit]
+
+
+def validate_call(raw: dict, now: datetime, existing_ids: set[str]) -> tuple[dict | None, str | None]:
+    """Return (normalized call, None) or (None, reason). Long-only, 1-3 day, sourced."""
+    if not isinstance(raw, dict):
+        return None, "not an object"
+    ticker = str(raw.get("ticker") or "").upper().strip()
+    if not ticker or not all(ch.isalnum() or ch in ".-" for ch in ticker) or len(ticker) > 6:
+        return None, f"bad ticker {ticker!r}"
+    if ticker in INVERSE_ETFS:
+        return None, f"{ticker}: inverse/short-style funds are not allowed"
+    side = str(raw.get("side") or "long").lower()
+    if side != "long":
+        return None, f"{ticker}: only long calls are allowed (got side={side})"
+    grade = str(raw.get("grade") or "")
+    grade = {"a": "A", "b": "B", "lottery": "Lottery"}.get(grade.lower(), grade)
+    if grade not in CALLS_GRADES:
+        return None, f"{ticker}: grade must be A, B, or Lottery"
+    catalyst = _clean_text(raw.get("catalyst"), 240)
+    thesis = _clean_text(raw.get("thesis"), 900)
+    if not catalyst or not thesis:
+        return None, f"{ticker}: catalyst and thesis are required"
+    sources = []
+    for src in raw.get("sources") or []:
+        if isinstance(src, str):
+            src = {"title": src, "url": src}
+        if not isinstance(src, dict):
+            continue
+        url = str(src.get("url") or "").strip()
+        if not url.lower().startswith("https://"):
+            continue
+        sources.append({"title": _clean_text(src.get("title") or url, 160), "url": url})
+    if not sources:
+        return None, f"{ticker}: at least one https source link is required"
+    lo, hi = _num(raw, "entryLow"), _num(raw, "entryHigh")
+    stop, target = _num(raw, "stop"), _num(raw, "target")
+    if None in (lo, hi, stop, target) or min(lo, hi, stop, target) <= 0:
+        return None, f"{ticker}: entryLow, entryHigh, stop, target must be positive numbers"
+    if not (stop < lo <= hi < target):
+        return None, f"{ticker}: need stop < entryLow <= entryHigh < target"
+    mid = (lo + hi) / 2
+    if target / hi - 1 < CALLS_MIN_TARGET - 1e-9:
+        return None, f"{ticker}: target must be at least {CALLS_MIN_TARGET:.0%} above entryHigh"
+    if 1 - stop / lo > CALLS_MAX_STOP:
+        return None, f"{ticker}: stop is more than {CALLS_MAX_STOP:.0%} below entryLow"
+    try:
+        hold = int(raw.get("maxHoldDays", 3))
+    except (TypeError, ValueError):
+        return None, f"{ticker}: maxHoldDays must be 1-3"
+    if not 1 <= hold <= CALLS_MAX_HOLD:
+        return None, f"{ticker}: maxHoldDays must be 1-3"
+    entry_type = str(raw.get("entryType") or "zone").lower()
+    if entry_type not in ("zone", "breakout"):
+        return None, f"{ticker}: entryType must be zone or breakout"
+    stamp = now_pt(now)
+    called = stamp.date()
+    valid = raw.get("validThrough")
+    if valid:
+        try:
+            valid_d = date.fromisoformat(str(valid))
+        except ValueError:
+            return None, f"{ticker}: bad validThrough"
+    else:
+        valid_d = called if (is_trading_day(called) and stamp.time() < time(12, 30)) else next_trading_day(called)
+    if valid_d < called:
+        return None, f"{ticker}: validThrough is in the past"
+    instrument = str(raw.get("instrument") or "stock").lower()
+    if instrument not in ("stock", "etf", "adr"):
+        instrument = "stock"
+    tags = [str(t).lower()[:24] for t in (raw.get("tags") or []) if str(t).strip()][:6]
+    cid = f"{called.isoformat()}-{ticker}"
+    base_id, n = cid, 2
+    while cid in existing_ids:
+        cid = f"{base_id}-{n}"
+        n += 1
+    call = {
+        "id": cid,
+        "ticker": ticker,
+        "name": _clean_text(raw.get("name"), 80),
+        "instrument": instrument,
+        "side": "long",
+        "grade": grade,
+        "tags": tags,
+        "catalyst": catalyst,
+        "thesis": thesis,
+        "sources": sources[:6],
+        "calledAt": stamp.isoformat(),
+        "calledSession": called.isoformat(),
+        "validThrough": valid_d.isoformat(),
+        "entryType": entry_type,
+        "entryLow": lo,
+        "entryHigh": hi,
+        "chasePct": _num(raw, "chasePct") if _num(raw, "chasePct") is not None else CALLS_CHASE_DEFAULT,
+        "target": target,
+        "stop": stop,
+        "targetPct": target / mid - 1,
+        "stopPct": stop / mid - 1,
+        "rewardRisk": (target - mid) / (mid - stop),
+        "maxHoldDays": hold,
+        "sizeHintPct": SIZE_HINT[grade],
+        "priceAtCall": _num(raw, "priceAtCall"),
+        "risk": _clean_text(raw.get("risk"), 300),
+        "status": "pending",
+    }
+    return call, None
+
+
+def calls_stats(closed: list[dict]) -> dict:
+    filled = [r for r in closed if isinstance(r.get("pnlPct"), (int, float)) and r.get("pnlPct") == r.get("pnlPct")]
+    wins = [r for r in filled if r["pnlPct"] > 0]
+    losses = [r for r in filled if r["pnlPct"] <= 0]
+    nofill = [r for r in closed if r not in filled]
+    out = {
+        "closedCount": len(filled),
+        "noFillCount": len(nofill),
+        "winCount": len(wins),
+        "winRatePct": (len(wins) / len(filled)) if filled else None,
+        "avgPnlPct": (sum(r["pnlPct"] for r in filled) / len(filled)) if filled else None,
+        "avgWinPct": (sum(r["pnlPct"] for r in wins) / len(wins)) if wins else None,
+        "avgLossPct": (sum(r["pnlPct"] for r in losses) / len(losses)) if losses else None,
+        "sumPnlPct": sum(r["pnlPct"] for r in filled) if filled else 0.0,
+        "avgDaysHeld": (sum(float(r.get("daysHeld") or 1) for r in filled) / len(filled)) if filled else None,
+        "byGrade": {},
+    }
+    for g in CALLS_GRADES:
+        rows = [r for r in filled if r.get("grade") == g]
+        if rows:
+            out["byGrade"][g] = {
+                "n": len(rows),
+                "winRatePct": sum(1 for r in rows if r["pnlPct"] > 0) / len(rows),
+                "avgPnlPct": sum(r["pnlPct"] for r in rows) / len(rows),
+            }
+    return out
+
+
+def finalize_calls_doc(doc: dict, mode: str, now: datetime) -> dict:
+    doc["updated"] = now_pt(now).isoformat()
+    doc["mode"] = mode
+    doc["rules"] = CALLS_RULES_TEXT
+    doc["risks"] = list(CALLS_RISKS)
+    doc["stats"] = calls_stats(doc.get("closed") or [])
+    return doc
+
+
+def _trading_days_between(start: date, end: date) -> int:
+    """Number of trading sessions from start through end, inclusive."""
+    if end < start:
+        return 0
+    n, cur = 0, start
+    while cur <= end:
+        if is_trading_day(cur):
+            n += 1
+        cur += timedelta(days=1)
+    return n
+
+
+class CallsScanner:
+    def __init__(self, data_path: Path, now: datetime | None = None):
+        self.data_path = Path(data_path)
+        self.now = now
+
+    def _now(self) -> datetime:
+        return now_pt(self.now)
+
+    # -- add -------------------------------------------------------------
+    def add(self, slate_doc, force: bool = False) -> tuple[dict, list[dict], list[str]]:  # noqa: ARG002
+        now = self._now()
+        doc = load_calls_doc(self.data_path)
+        if isinstance(slate_doc, dict):
+            rows = slate_doc.get("calls", slate_doc.get("picks", slate_doc.get("open", [])))
+            overlay = slate_doc.get("overlay") if isinstance(slate_doc.get("overlay"), dict) else None
+        else:
+            rows, overlay = slate_doc, None
+        if not isinstance(rows, list):
+            raise SystemExit("slate must be a list of calls or an object with a 'calls' list")
+        existing = {r.get("id") for r in doc["open"] + doc["closed"]}
+        active_tickers = {str(r.get("ticker")).upper() for r in doc["open"]}
+        active = len(doc["open"])
+        added, rejected = [], []
+        for raw in rows:
+            call, err = validate_call(raw, now, existing)
+            if err:
+                rejected.append(err)
+                continue
+            if call["ticker"] in active_tickers:
+                rejected.append(f"{call['ticker']}: already has an active call")
+                continue
+            if active >= CALLS_MAX_ACTIVE:
+                rejected.append(f"{call['ticker']}: more than {CALLS_MAX_ACTIVE} active calls")
+                continue
+            doc["open"].append(call)
+            existing.add(call["id"])
+            active_tickers.add(call["ticker"])
+            active += 1
+            added.append(call)
+        if overlay:
+            ov = doc["overlay"]
+            for key in ("active", "spyGapPct", "sessionDate", "status", "detail"):
+                if key in overlay:
+                    ov[key] = overlay[key]
+        doc["sessionDate"] = now.date().isoformat()
+        finalize_calls_doc(doc, "add", now)
+        atomic_write(self.data_path, doc)
+        return doc, added, rejected
+
+    # -- overlay ---------------------------------------------------------
+    def overlay(self, quotes_doc) -> dict:
+        now = self._now()
+        quotes = parse_quotes(quotes_doc)
+        doc = load_calls_doc(self.data_path)
+        spy = quotes.get("SPY") or {}
+        open_px = quote_open(spy)
+        prev = quote_prev_close(spy)
+        ov = doc["overlay"]
+        if open_px and prev:
+            gap = open_px / prev - 1
+            ov["spyGapPct"] = gap
+            ov["active"] = gap <= OVERLAY_GAP
+            ov["sessionDate"] = now.date().isoformat()
+            ov["detail"] = (
+                f"SPY opened {gap*100:+.2f}% vs the prior close: overlay "
+                + ("FIRED. Tag overlay names with tag 'down-open-overlay'." if ov["active"] else "did not fire (needs -0.30% or lower).")
+            )
+        doc["sessionDate"] = now.date().isoformat()
+        finalize_calls_doc(doc, "overlay", now)
+        atomic_write(self.data_path, doc)
+        return doc
+
+    # -- open / check / close -------------------------------------------
+    def _run(self, quotes_doc, mode: str, force: bool) -> dict:
+        now = self._now()
+        asof = now.date()
+        if not force:
+            stamp = now_pt(now)
+            if mode == "open" and (stamp.time() < OPEN_AFTER or stamp.time() >= COVER_AT):
+                raise SystemExit("open mode is for 6:31 AM to 12:55 PM PT. Pass --force to override.")
+            if mode == "close" and stamp.time() < COVER_AT:
+                raise SystemExit("close mode is for 12:55 PM PT or later. Pass --force to override.")
+        quotes = parse_quotes(quotes_doc)
+        doc = load_calls_doc(self.data_path)
+        still, closed = [], list(doc.get("closed") or [])
+        for row in doc["open"]:
+            row = dict(row)
+            sym = str(row.get("ticker") or "").upper()
+            q = quotes.get(sym) or {}
+            last = quote_last(q)
+            status = row.get("status")
+            if status == "pending":
+                done = self._pending(row, last, now, asof, mode)
+            else:
+                done = self._filled(row, last, now, asof, mode)
+            (closed if done else still).append(row)
+        doc["open"], doc["closed"] = still, closed
+        doc["sessionDate"] = asof.isoformat()
+        finalize_calls_doc(doc, mode, now)
+        atomic_write(self.data_path, doc)
+        return doc
+
+    def _close_row(self, row: dict, status: str, reason: str, px: float | None, now: datetime) -> None:
+        row["status"] = status
+        row["exitReason"] = reason
+        row["exitAt"] = now.isoformat()
+        if px is not None and row.get("entry"):
+            row["exit"] = px
+            row["pnlPct"] = long_pnl(float(row["entry"]), px)
+            row["last"] = px
+            if row.get("entrySession"):
+                row["daysHeld"] = _trading_days_between(date.fromisoformat(row["entrySession"]), now.date())
+        else:
+            row["pnlPct"] = None
+
+    def _pending(self, row: dict, last: float | None, now: datetime, asof: date, mode: str) -> bool:
+        called = date.fromisoformat(row.get("calledSession") or asof.isoformat())
+        valid = date.fromisoformat(row.get("validThrough") or called.isoformat())
+        if last is not None:
+            row["last"] = last
+            row["lastAt"] = now.isoformat()
+        if asof < called:
+            return False
+        stop = float(row["stop"])
+        lo, hi = float(row["entryLow"]), float(row["entryHigh"])
+        if last is not None and mode != "close":
+            if last <= stop:
+                self._close_row(row, "invalidated", "invalidated", None, now)
+                return True
+            if row.get("entryType") == "breakout":
+                cap = hi * (1 + float(row.get("chasePct") or CALLS_CHASE_DEFAULT))
+                trig = hi <= last <= cap
+            else:
+                trig = lo <= last <= hi
+            if trig:
+                row["status"] = "open"
+                row["entry"] = last
+                row["entryAt"] = now.isoformat()
+                row["entrySession"] = asof.isoformat()
+                row["timeStopDate"] = add_trading_days(asof, int(row.get("maxHoldDays") or 1) - 1).isoformat()
+                row["pnlPct"] = 0.0
+                row["stopHit"] = False
+                row["targetHit"] = False
+                return False
+        if asof > valid or (mode == "close" and asof >= valid):
+            self._close_row(row, "expired", "no-fill", None, now)
+            return True
+        return False
+
+    def _filled(self, row: dict, last: float | None, now: datetime, asof: date, mode: str) -> bool:
+        entry = float(row["entry"])
+        stop, target = float(row["stop"]), float(row["target"])
+        tstop = date.fromisoformat(row.get("timeStopDate") or asof.isoformat())
+        if last is None:
+            if asof > tstop and mode != "close":
+                # Overdue time stop with no quote: keep open; the next quote closes it.
+                return False
+            return False
+        row["last"] = last
+        row["lastAt"] = now.isoformat()
+        row["pnlPct"] = long_pnl(entry, last)
+        row["stopHit"] = last <= stop
+        row["targetHit"] = last >= target
+        if last >= target:
+            self._close_row(row, "target", "target", last, now)
+            return True
+        if last <= stop:
+            self._close_row(row, "stopped", "stop", last, now)
+            return True
+        if asof > tstop or (mode == "close" and asof >= tstop):
+            self._close_row(row, "time", "time", last, now)
+            return True
+        return False
+
+    def open(self, quotes_doc, force: bool = False) -> dict:
+        return self._run(quotes_doc, "open", force)
+
+    def check(self, quotes_doc, force: bool = False) -> dict:
+        return self._run(quotes_doc, "check", force)
+
+    def close(self, quotes_doc, force: bool = False) -> dict:
+        return self._run(quotes_doc, "close", force)
+
+
 def _load_quotes_path(path: Path) -> object:
     if not path.exists():
         raise SystemExit(f"Quotes file not found: {path}")
@@ -901,10 +1381,14 @@ def _load_bars_file(path: Path | None):
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="BUZZ-S1 day-trade scanner (read-only, no orders).")
-    parser.add_argument("mode", choices=("open", "check", "close"), help="open | check | close")
-    parser.add_argument("--quotes", required=True, help="Path to quotes JSON from the Robinhood MCP routine")
-    parser.add_argument("--data", default=str(DEFAULT_DATA), help="Path to data/daytrades.json")
+    parser = argparse.ArgumentParser(description="Day-trade scanner (read-only, no orders). Default book: buzz (retired).")
+    parser.add_argument("mode", choices=("open", "check", "close", "add", "overlay"),
+                        help="open | check | close (both books); add | overlay (calls book only)")
+    parser.add_argument("--book", choices=("buzz", "calls"), default="buzz",
+                        help="buzz = retired BUZZ-S1 paper shorts (default, keeps old routines working); calls = buy-only catalyst calls")
+    parser.add_argument("--quotes", default=None, help="Path to quotes JSON from the Robinhood MCP routine")
+    parser.add_argument("--slate", default=None, help="calls book, mode add: path to a JSON slate of new calls")
+    parser.add_argument("--data", default=None, help="Path to the book's JSON (defaults per book)")
     parser.add_argument("--bars", default=None, help="Optional bars JSON (tests / offline).")
     parser.add_argument("--force", action="store_true", help="Ignore the 6:31 AM / 12:55 PM PT time gates.")
     parser.add_argument("--now", default=None, help="ISO timestamp override (tests).")
@@ -913,9 +1397,47 @@ def main(argv: list[str] | None = None) -> int:
     now = datetime.fromisoformat(args.now) if args.now else None
     if now is not None and now.tzinfo is None:
         now = now.replace(tzinfo=PT)
+
+    if args.book == "calls":
+        data = Path(args.data) if args.data else DEFAULT_CALLS
+        scanner = CallsScanner(data, now=now)
+        if args.mode == "add":
+            if not args.slate:
+                raise SystemExit("--slate is required for add")
+            slate = _load_quotes_path(Path(args.slate))
+            doc, added, rejected = scanner.add(slate, force=args.force)
+            for msg in rejected:
+                print(f"rejected: {msg}")
+            print(f"add: added={len(added)} rejected={len(rejected)} active={len(doc['open'])}")
+            return 0
+        if not args.quotes:
+            raise SystemExit("--quotes is required for this mode")
+        quotes = _load_quotes_path(Path(args.quotes))
+        if args.mode == "overlay":
+            doc = scanner.overlay(quotes)
+        elif args.mode == "open":
+            doc = scanner.open(quotes, force=args.force)
+        elif args.mode == "check":
+            doc = scanner.check(quotes, force=args.force)
+        else:
+            doc = scanner.close(quotes, force=args.force)
+        stats = doc.get("stats") or {}
+        wr = stats.get("winRatePct")
+        print(
+            f"{args.mode}: book=calls session={doc.get('sessionDate')} active={len(doc.get('open') or [])} "
+            f"closed={stats.get('closedCount', 0)} noFill={stats.get('noFillCount', 0)} "
+            f"win={'n/a' if wr is None else f'{wr*100:.0f}%'} "
+            f"avg={'n/a' if stats.get('avgPnlPct') is None else f'{stats['avgPnlPct']*100:.2f}%'}"
+        )
+        return 0
+
+    if args.mode in ("add", "overlay"):
+        raise SystemExit("add and overlay are for --book calls")
+    if not args.quotes:
+        raise SystemExit("--quotes is required")
     quotes = _load_quotes_path(Path(args.quotes))
     bars_fn = _load_bars_file(Path(args.bars) if args.bars else None)
-    scanner = Scanner(Path(args.data), bars_fn=bars_fn, now=now)
+    scanner = Scanner(Path(args.data) if args.data else DEFAULT_DATA, bars_fn=bars_fn, now=now)
     if args.mode == "open":
         doc = scanner.open(quotes, force=args.force)
     elif args.mode == "check":

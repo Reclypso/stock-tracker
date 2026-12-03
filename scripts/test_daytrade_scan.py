@@ -396,5 +396,215 @@ class ShortPnlTests(unittest.TestCase):
         self.assertAlmostEqual(dt.short_pnl(100, 115), -0.15)
 
 
+class CallsBookTests(unittest.TestCase):
+    """Long-only catalyst calls book (data/daycalls.json). Dec 2026: Wed 2 / Thu 3 / Fri 4 / Mon 7."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.path = Path(self.tmp.name) / "daycalls.json"
+        self.before = {p: p.read_bytes() if p.exists() else None for p in PROTECTED}
+
+    def tearDown(self):
+        for p, data in self.before.items():
+            now = p.read_bytes() if p.exists() else None
+            self.assertEqual(now, data, f"{p.name} must not change")
+        self.tmp.cleanup()
+
+    @staticmethod
+    def call(**kw):
+        row = {
+            "ticker": "AAA", "name": "Aaa Corp", "grade": "A", "catalyst": "Q3 beat", "thesis": "Beat and raise, volume.",
+            "sources": [{"title": "PR", "url": "https://example.com/a"}],
+            "entryLow": 100, "entryHigh": 102, "stop": 96, "target": 110, "maxHoldDays": 3,
+        }
+        row.update(kw)
+        return row
+
+    def sc(self, now):
+        return dt.CallsScanner(self.path, now=now)
+
+    def add(self, rows, now=datetime(2026, 12, 3, 6, 0, tzinfo=PT)):
+        doc, added, rejected = self.sc(now).add({"calls": rows})
+        return doc, added, rejected
+
+    def test_add_valid_and_derived_fields(self):
+        doc, added, rejected = self.add([self.call()])
+        self.assertEqual(rejected, [])
+        row = doc["open"][0]
+        self.assertEqual(row["id"], "2026-12-03-AAA")
+        self.assertEqual(row["status"], "pending")
+        self.assertEqual(row["validThrough"], "2026-12-03")
+        self.assertAlmostEqual(row["targetPct"], 110 / 101 - 1)
+        self.assertEqual(row["sizeHintPct"], dt.SIZE_HINT["A"])
+
+    def test_add_after_midday_valid_through_next_session(self):
+        doc, _, _ = self.add([self.call()], now=datetime(2026, 12, 3, 12, 40, tzinfo=PT))
+        self.assertEqual(doc["open"][0]["validThrough"], "2026-12-04")
+
+    def test_add_rejects_bad_calls(self):
+        bad = [
+            self.call(ticker="SQQQ"),
+            self.call(ticker="BBB", side="short"),
+            self.call(ticker="CCC", sources=[]),
+            self.call(ticker="DDD", sources=[{"title": "x", "url": "http://insecure.example"}]),
+            self.call(ticker="EEE", stop=101),
+            self.call(ticker="FFF", target=103),
+            self.call(ticker="GGG", maxHoldDays=4),
+            self.call(ticker="HHH", maxHoldDays=0),
+            self.call(ticker="III", grade="C"),
+            self.call(ticker="JJJ", stop=50),
+            self.call(ticker="KKK", catalyst=""),
+        ]
+        doc, added, rejected = self.add(bad)
+        self.assertEqual(added, [])
+        self.assertEqual(len(rejected), len(bad))
+        self.assertEqual(doc["open"], [])
+
+    def test_add_dedupes_active_ticker_and_caps(self):
+        doc, added, rejected = self.add([self.call(), self.call()])
+        self.assertEqual(len(added), 1)
+        self.assertIn("already has an active call", rejected[0])
+        rows = [self.call(ticker=f"T{c}") for c in "ABCDEFGHIJKLMNOPQRST"]
+        doc, added, rejected = self.add(rows)
+        self.assertEqual(len(doc["open"]), dt.CALLS_MAX_ACTIVE)
+
+    def test_zone_fill_then_target(self):
+        self.add([self.call()])
+        doc = self.sc(datetime(2026, 12, 3, 6, 45, tzinfo=PT)).open({"AAA": {"last": 101}})
+        row = doc["open"][0]
+        self.assertEqual((row["status"], row["entry"], row["timeStopDate"]), ("open", 101, "2026-12-07"))
+        doc = self.sc(datetime(2026, 12, 3, 10, 0, tzinfo=PT)).check({"AAA": {"last": 105}})
+        self.assertAlmostEqual(doc["open"][0]["pnlPct"], 105 / 101 - 1)
+        doc = self.sc(datetime(2026, 12, 4, 7, 0, tzinfo=PT)).check({"AAA": {"last": 111}})
+        self.assertEqual(doc["open"], [])
+        c = doc["closed"][0]
+        self.assertEqual((c["exitReason"], c["exit"], c["daysHeld"]), ("target", 111, 2))
+        self.assertAlmostEqual(doc["stats"]["avgPnlPct"], 111 / 101 - 1)
+        self.assertEqual(doc["stats"]["winRatePct"], 1.0)
+
+    def test_zone_above_waits_and_below_stop_invalidates(self):
+        self.add([self.call()])
+        doc = self.sc(datetime(2026, 12, 3, 7, 0, tzinfo=PT)).check({"AAA": {"last": 104}})
+        self.assertEqual(doc["open"][0]["status"], "pending")
+        doc = self.sc(datetime(2026, 12, 3, 8, 0, tzinfo=PT)).check({"AAA": {"last": 95}})
+        self.assertEqual(doc["open"], [])
+        self.assertEqual(doc["closed"][0]["exitReason"], "invalidated")
+        self.assertEqual(doc["stats"]["closedCount"], 0)
+        self.assertEqual(doc["stats"]["noFillCount"], 1)
+
+    def test_breakout_fill_and_chase_cap(self):
+        self.add([self.call(ticker="BRK", entryType="breakout", entryLow=100, entryHigh=100, stop=95, target=106)])
+        doc = self.sc(datetime(2026, 12, 3, 7, 0, tzinfo=PT)).check({"BRK": {"last": 99.5}})
+        self.assertEqual(doc["open"][0]["status"], "pending")
+        doc = self.sc(datetime(2026, 12, 3, 8, 0, tzinfo=PT)).check({"BRK": {"last": 102}})  # past the 1.5% chase cap
+        self.assertEqual(doc["open"][0]["status"], "pending")
+        doc = self.sc(datetime(2026, 12, 3, 9, 0, tzinfo=PT)).check({"BRK": {"last": 100.8}})
+        self.assertEqual(doc["open"][0]["status"], "open")
+
+    def test_stop_exit(self):
+        self.add([self.call()])
+        self.sc(datetime(2026, 12, 3, 7, 0, tzinfo=PT)).open({"AAA": {"last": 100.5}})
+        doc = self.sc(datetime(2026, 12, 3, 9, 0, tzinfo=PT)).check({"AAA": {"last": 95.5}})
+        c = doc["closed"][0]
+        self.assertEqual(c["exitReason"], "stop")
+        self.assertLess(c["pnlPct"], 0)
+        self.assertEqual(doc["stats"]["winRatePct"], 0.0)
+
+    def test_time_stop_on_third_trading_day_and_not_before(self):
+        self.add([self.call()])
+        self.sc(datetime(2026, 12, 3, 7, 0, tzinfo=PT)).open({"AAA": {"last": 100}})  # day 1
+        doc = self.sc(datetime(2026, 12, 3, 12, 55, tzinfo=PT)).close({"AAA": {"last": 101}})
+        self.assertEqual(len(doc["open"]), 1)  # day 1 of 3: hold through the close
+        doc = self.sc(datetime(2026, 12, 4, 12, 55, tzinfo=PT)).close({"AAA": {"last": 102}})
+        self.assertEqual(len(doc["open"]), 1)  # day 2
+        doc = self.sc(datetime(2026, 12, 7, 12, 55, tzinfo=PT)).close({"AAA": {"last": 103}})  # Mon = day 3
+        self.assertEqual(doc["open"], [])
+        c = doc["closed"][0]
+        self.assertEqual((c["exitReason"], c["daysHeld"], c["exit"]), ("time", 3, 103))
+
+    def test_one_day_hold_exits_same_session_close(self):
+        self.add([self.call(maxHoldDays=1)])
+        self.sc(datetime(2026, 12, 3, 7, 0, tzinfo=PT)).open({"AAA": {"last": 100}})
+        doc = self.sc(datetime(2026, 12, 3, 12, 55, tzinfo=PT)).close({"AAA": {"last": 101}})
+        self.assertEqual(doc["closed"][0]["exitReason"], "time")
+        self.assertEqual(doc["closed"][0]["daysHeld"], 1)
+
+    def test_missed_close_catches_up_next_open(self):
+        self.add([self.call(maxHoldDays=1)])
+        self.sc(datetime(2026, 12, 3, 7, 0, tzinfo=PT)).open({"AAA": {"last": 100}})
+        doc = self.sc(datetime(2026, 12, 4, 6, 45, tzinfo=PT)).open({"AAA": {"last": 99}})
+        self.assertEqual(doc["closed"][0]["exitReason"], "time")
+
+    def test_pending_expires_without_fill_and_not_in_stats(self):
+        self.add([self.call()])
+        doc = self.sc(datetime(2026, 12, 3, 12, 55, tzinfo=PT)).close({"AAA": {"last": 110}})
+        self.assertEqual(doc["open"], [])
+        c = doc["closed"][0]
+        self.assertEqual(c["exitReason"], "no-fill")
+        self.assertIsNone(c["pnlPct"])
+        self.assertEqual((doc["stats"]["closedCount"], doc["stats"]["noFillCount"]), (0, 1))
+        self.assertIsNone(doc["stats"]["winRatePct"])
+
+    def test_close_pass_never_fills(self):
+        self.add([self.call(validThrough="2026-12-04")])
+        doc = self.sc(datetime(2026, 12, 3, 12, 56, tzinfo=PT)).close({"AAA": {"last": 101}})
+        self.assertEqual(doc["open"][0]["status"], "pending")
+
+    def test_stats_mixed(self):
+        self.add([self.call(ticker="W", grade="A"), self.call(ticker="L", grade="Lottery", stop=96, entryLow=100, entryHigh=102)])
+        self.sc(datetime(2026, 12, 3, 7, 0, tzinfo=PT)).open({"W": {"last": 100}, "L": {"last": 100}})
+        doc = self.sc(datetime(2026, 12, 3, 9, 0, tzinfo=PT)).check({"W": {"last": 111}, "L": {"last": 95}})
+        st = doc["stats"]
+        self.assertEqual((st["closedCount"], st["winCount"]), (2, 1))
+        self.assertAlmostEqual(st["winRatePct"], 0.5)
+        self.assertAlmostEqual(st["avgPnlPct"], (0.11 - 0.05) / 2)
+        self.assertEqual(st["byGrade"]["A"]["n"], 1)
+
+    def test_open_and_close_gates(self):
+        self.add([self.call()])
+        with self.assertRaises(SystemExit):
+            self.sc(datetime(2026, 12, 3, 6, 15, tzinfo=PT)).open({"AAA": {"last": 100}})
+        with self.assertRaises(SystemExit):
+            self.sc(datetime(2026, 12, 3, 12, 40, tzinfo=PT)).close({"AAA": {"last": 100}})
+
+    def test_add_time_to_trading_days(self):
+        self.assertEqual(dt.add_trading_days(date(2026, 12, 4), 1), date(2026, 12, 7))
+        self.assertEqual(dt.add_trading_days(date(2026, 12, 3), 2), date(2026, 12, 7))
+
+    def test_overlay_fires_on_spy_gap(self):
+        quotes = {"SPY": {"last": 735, "open": 733.1, "previousClose": 738.86}}
+        doc = self.sc(datetime(2026, 12, 3, 6, 40, tzinfo=PT)).overlay(quotes)
+        self.assertTrue(doc["overlay"]["active"])
+        self.assertAlmostEqual(doc["overlay"]["spyGapPct"], 733.1 / 738.86 - 1)
+        flat = {"SPY": {"last": 739, "open": 738.5, "previousClose": 738.86}}
+        doc = self.sc(datetime(2026, 12, 4, 6, 40, tzinfo=PT)).overlay(flat)
+        self.assertFalse(doc["overlay"]["active"])
+
+    def test_parse_robinhood_raw_shape(self):
+        raw = {"data": {"results": [{"symbol": "AAA", "quote": {"symbol": "AAA", "last_trade_price": "101.5", "previous_close": "99"}}]}}
+        q = dt.parse_quotes(raw)
+        self.assertAlmostEqual(dt.quote_last(q["AAA"]), 101.5)
+        self.assertAlmostEqual(dt.quote_prev_close(q["AAA"]), 99)
+
+    def test_cli_default_book_is_legacy_buzz(self):
+        buzz = Path(self.tmp.name) / "daytrades.json"
+        quotes = Path(self.tmp.name) / "q.json"
+        quotes.write_text("{}")
+        rc = dt.main(["close", "--quotes", str(quotes), "--data", str(buzz), "--force",
+                      "--now", "2026-12-03T12:56:00", "--bars", str(quotes)])
+        self.assertEqual(rc, 0)
+        self.assertEqual(json.loads(buzz.read_text()).get("strategy"), "BUZZ-S1")
+        self.assertFalse(self.path.exists())
+
+    def test_cli_calls_add_and_check(self):
+        slate = Path(self.tmp.name) / "slate.json"
+        slate.write_text(json.dumps({"calls": [self.call()]}))
+        quotes = Path(self.tmp.name) / "q.json"
+        quotes.write_text(json.dumps({"AAA": {"last": 101}}))
+        self.assertEqual(dt.main(["add", "--book", "calls", "--slate", str(slate), "--data", str(self.path), "--now", "2026-12-03T06:00:00"]), 0)
+        self.assertEqual(dt.main(["open", "--book", "calls", "--quotes", str(quotes), "--data", str(self.path), "--now", "2026-12-03T06:45:00"]), 0)
+        self.assertEqual(json.loads(self.path.read_text())["open"][0]["status"], "open")
+
+
 if __name__ == "__main__":
     unittest.main()
