@@ -2442,3 +2442,20 @@ button { font: inherit; color: inherit; }
   .topbar-inner { flex-wrap: wrap; }
   .feed-tabs { order: 3; flex: 1 0 100%; justify-content: flex-start; padding-bottom: 6px; }
 }
+
+
+.dt-retired {
+  background: linear-gradient(170deg, rgba(255, 79, 126, 0.12), rgba(11, 14, 30, 0.8));
+  border: 1px solid rgba(var(--down-rgb), 0.35);
+  border-radius: var(--radius);
+  padding: 18px 18px 16px;
+}
+.dt-retired h2 {
+  margin: 0 0 8px;
+  font-family: var(--f-display);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--down);
+}
+.dt-retired p { margin: 0; color: var(--ink-2); font-size: 14px; }

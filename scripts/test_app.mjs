@@ -273,11 +273,15 @@ test("renderDayTradesBoard keeps BUZZ-S1 off the leads markup and shows rules, P
   assert.match(html, /15% stop/);
   assert.match(html, /S1v/);
   assert.match(html, /Running net/);
+  assert.match(html, /BUZZ-S1 is retired/);
+  assert.match(html, /paper-only/);
+  assert.match(html, /Buy-only/);
   assert.match(html, /margin account/);
   assert.match(html, /48%/);
   assert.match(html, /2023 lost money/);
   assert.match(html, /Month-end SPY/);
   assert.match(html, /This window is active/);
+  assert.match(html, /Paper shorts still open/);
   assert.doesNotMatch(html, /data-delete/);
   assert.doesNotMatch(html, /Auto-Sell/);
   assert.doesNotMatch(html, /Completed trades since Nov 27/);

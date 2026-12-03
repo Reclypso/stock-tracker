@@ -137,14 +137,14 @@ export async function loadDataFiles(fetchImpl, loc, now = Date.now()) {
 
 export const DAYTRADE_FILE = "daytrades.json";
 
-export const DAYTRADE_RULES = "BUZZ-S1 shorts the day's 5 biggest gap-ups among liquid non-ETF stocks (prior close at least $20, 20-day average dollar volume at least $20M) when the gap is at least 2%. Enter at the official open (6:31 AM PT, after the print). Cover by 12:55 PM PT (15:55 ET), or earlier if the +15% disaster buy-stop is hit. Recommended sizing is S1v: full size when the market's 20-day open-to-close vol is above its 1-year median, half size otherwise. This is a short book. It needs a Robinhood margin account of at least $2,000 and locates on each name. Borrow fees and locate availability were not in the backtest. Out-of-sample max drawdown was about 48%. 2023 lost money. Never mixed with the main Leads feed.";
+export const DAYTRADE_RULES = "BUZZ-S1 is retired. This tab is a paper log, not a live shorting book, and it is kept off the main Leads feed. No new short entries. Any names still marked open are paper-only and will be covered by 12:55 PM PT (15:55 ET), or earlier if the 15% disaster buy-stop was hit. The closed-trade log is kept. Buy-only day trades — normal buy-then-sell, no options, held under 12 hours — will replace this book if a setup clears the research bar. The retired short rules (top gap-ups, S1v sizing) are not a recommendation to short; that backtest needed margin of at least $2,000, locates and borrow fees were not included, max drawdown was about 48%, and 2023 lost money.";
 
 export const DAYTRADE_RISKS = [
-  "Short book: losses are theoretically unlimited if a name keeps rising.",
-  "Needs a Robinhood margin account with at least $2,000 portfolio value.",
-  "Locates and borrow fees were not in the backtest and can erase the edge.",
-  "Out-of-sample max drawdown was about 48%.",
-  "2023 lost money.",
+  "BUZZ-S1 is retired. Shorts shown here are paper-only; do not place new short trades from this tab.",
+  "Buy-only day-trade setups are being researched and are not live yet.",
+  "The retired short backtest needed a margin account of at least $2,000; locates and borrow fees were not included.",
+  "Out-of-sample max drawdown on the retired short book was about 48%.",
+  "2023 lost money on that short book.",
 ];
 
 export const DAYTRADE_BONUS = "Bonus overlay only (not the daily book, ~14 trades/year): on last-trading-day and late-month pension-rebalancing sessions, the month-end SPY open-to-close rules may apply (buy SH when stocks beat Treasuries month-to-date; buy SPY when the 60/40 mix is badly underweight equities). Do not mix those shares with this short basket. Check SPY, TLT, and IEF closes the evening before.";
@@ -196,8 +196,8 @@ export function parseDaytrades(text) {
     closed: Array.isArray(doc.closed) ? doc.closed.filter((row) => row && typeof row === "object") : [],
     sizing: { ...base.sizing, ...(doc.sizing && typeof doc.sizing === "object" ? doc.sizing : {}) },
     bonus: { ...base.bonus, ...(doc.bonus && typeof doc.bonus === "object" ? doc.bonus : {}) },
-    rules: typeof doc.rules === "string" && doc.rules.trim() ? doc.rules : DAYTRADE_RULES,
-    risks: Array.isArray(doc.risks) && doc.risks.length ? doc.risks : DAYTRADE_RISKS,
+    rules: DAYTRADE_RULES,
+    risks: DAYTRADE_RISKS,
   };
 }
 
@@ -280,8 +280,8 @@ export function renderDayTradesBoard(model) {
   const sizedNet = formatFracPct(doc.runningNetSizeWpct, 2);
   const openRows = Array.isArray(doc.open) ? doc.open : [];
   const closedRows = Array.isArray(doc.closed) ? [...doc.closed].reverse() : [];
-  const rules = doc.rules || DAYTRADE_RULES;
-  const risks = Array.isArray(doc.risks) && doc.risks.length ? doc.risks : DAYTRADE_RISKS;
+  const rules = DAYTRADE_RULES;
+  const risks = DAYTRADE_RISKS;
   const bonus = doc.bonus || { note: DAYTRADE_BONUS };
   const bonusNote = bonus.note || DAYTRADE_BONUS;
   const bonusActive = !!bonus.active;
@@ -311,7 +311,7 @@ export function renderDayTradesBoard(model) {
 
   const openBody = openRows.length
     ? `<div class="dt-cards">${openRows.map(renderDaytradeCard).join("")}</div>`
-    : `<p class="dt-empty">No BUZZ-S1 signals for this session yet. The open scan runs after 6:31 AM PT.</p>`;
+    : `<p class="dt-empty">No new short entries. Open paper names will appear here until they are covered. Buy-only setups are coming.</p>`;
 
   const closedBody = closedRows.length
     ? `<p class="dt-net ${toneClass(doc.runningNetPct)}">Running net ${escapeHtml(running)} equal-weight · ${escapeHtml(sizedNet)} S1v-weighted</p>
@@ -330,9 +330,14 @@ export function renderDayTradesBoard(model) {
       </table></div>`
     : `<p class="dt-empty">No closed day trades yet. Covers log here after 12:55 PM PT, or sooner on a stop.</p>`;
 
-  return `${strip}${rulesBox}${bonusBox}
+  const retired = `<aside class="dt-retired" data-key="dt-retired">
+    <h2>BUZZ-S1 is retired</h2>
+    <p>Shorts on this tab are paper-only. No new short entries. Buy-only day trades (normal buy-then-sell, no options) are being researched and will land here if a setup passes. The closed log is kept.</p>
+  </aside>`;
+
+  return `${retired}${strip}${rulesBox}${bonusBox}
     <section class="dt-open" data-key="dt-open">
-      <h2>Today’s BUZZ-S1 signals <span class="count">${openRows.length}</span></h2>
+      <h2>Paper shorts still open <span class="count">${openRows.length}</span></h2>
       ${openBody}
     </section>
     <section class="dt-closed" data-key="dt-closed">

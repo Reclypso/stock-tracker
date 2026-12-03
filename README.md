@@ -175,9 +175,9 @@ python3 -m pip install -r scripts/requirements.txt
 python3 scripts/fetch_prices.py
 ```
 
-## Day Trades (BUZZ-S1)
+## Day Trades (paper log)
 
-The live site has a separate **Day Trades** tab (`#day-trades`) that is not mixed with the Leads feed. It reads only `data/daytrades.json`. The scanner never reads or writes `picks.json`, `prices.json`, or `stopped.json`, and it never places orders.
+The live site has a separate **Day Trades** tab (`#day-trades`) that is not mixed with the Leads feed. It reads only `data/daytrades.json`. **BUZZ-S1 is retired.** Shorts on that tab are paper-only; no new short entries. Buy-only day-trade setups are being researched. The closed-trade log is kept. The scanner never reads or writes `picks.json`, `prices.json`, or `stopped.json`, and it never places orders. Existing paper names may still be marked and covered by the check/close commands below until that book is flat.
 
 From this directory, after a routine turn has written a quotes JSON file (Robinhood MCP, read-only):
 
