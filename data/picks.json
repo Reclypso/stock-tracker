@@ -287,7 +287,7 @@
       "thesis": "Medium-term: Telos beat and raised on Nov 9 (record profit since IPO, full-year revenue guide lifted to $198-201M, +20-22%) and the gap has held for 4 days near a new 52-week high. Post-earnings drift toward analyst targets of $9-11 is the play; graded C because it already ran about 55% in 4 days and Q3 revenue grew only 7%.",
       "catalyst": "Q3 2026 beat-and-raise (Nov 9) plus $58M of new Xacta/Information Assurance orders and analyst target raises (B. Riley $11, Needham $9)",
       "grade": "C",
-      "stop": 7.8,
+      "stop": 8.18,
       "target": 9,
       "targetBase": 9,
       "targetBull": 11,
@@ -360,6 +360,15 @@
             {
               "title": "Form 4, Nov 10",
               "url": "https://www.sec.gov/Archives/edgar/data/320121/000207504326000006/"
+            }
+          ]
+        },
+        {
+          "text": "Buzz scan 2026-12-03: TLS mentions spiked on ApeWisdom (13 vs 1 the day before, rank 44 from 656) as the stock jumped ~7% to 9.32 on post-quantum/cyber chatter. Crowded flag: stop raised 7.80 -> 8.18 (2.0x ATR 0.57 under the last price, RED-regime trail).",
+          "sources": [
+            {
+              "title": "ApeWisdom all-stocks",
+              "url": "https://apewisdom.io/api/v1.0/filter/all-stocks"
             }
           ]
         }
