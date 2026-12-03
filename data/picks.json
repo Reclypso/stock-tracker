@@ -1416,7 +1416,7 @@
       "thesis": "Macro: US government post-quantum/encryption mandate. On Dec 2 NSA told national-security system owners to 'immediately accelerate' the move to post-quantum cryptography, and NSA/CISA/ONCD said frontier AI firms disclosed discoveries affecting some cryptography in use; OpenAI, Anthropic, Cloudflare and Google urged organizations to migrate 'as soon as possible'. That turns PQC from a slow compliance project into an urgent budget line across government and enterprise, a multi-quarter spending tailwind for cybersecurity vendors. CIBR (Trend Template 7/7, RS 83) is the diversified way in since single-name tech is at the 3-per-sector cap. Buy on a hold above 110.50; half size (RED regime).",
       "catalyst": "NSA PQC advisory + NSA/CISA/ONCD joint statement Dec 2 2026; Big Tech encryption warning Dec 3; follow-on federal guidance/procurement (CNSA 2.0) and Q4 cyber earnings late Jan-Feb 2027",
       "grade": "B",
-      "stop": 101.5,
+      "stop": 102.8,
       "initialStop": 101.5,
       "target": 125,
       "targetBase": 125,
@@ -1464,6 +1464,19 @@
         {
           "text": "Risk check: ETF, no dilution/insider/halt risk; ~1.5-3M shares/day, tight spread; +8.8% over 2 sessions (not a chase); stop 101.50 under the Dec 2 high 102.50 (a full gap fill = thesis fail), 2.45 ATR from trigger; options call-heavy (call/put 26.6, Dec 115/118 calls 10-20x OI) = tell only; event risk Fed Dec 9 / CPI Dec 10.",
           "sources": []
+        },
+        {
+          "text": "Buzz scan 2026-12-03: CIBR's top holdings are the hottest names on Reddit/StockTwits today (PANW 39 vs 1 mentions, CRWD 32 vs 1, NET 20 vs 1 on ApeWisdom), and CIBR gapped ~9% to 111.53 on the NSA post-quantum news. Crowded flag: stop raised 101.50 -> 102.80 (2.0x ATR 4.35 under the last price, RED-regime trail).",
+          "sources": [
+            {
+              "title": "ApeWisdom all-stocks",
+              "url": "https://apewisdom.io/api/v1.0/filter/all-stocks"
+            },
+            {
+              "title": "StockTwits trending",
+              "url": "https://api.stocktwits.com/api/2/trending/symbols.json"
+            }
+          ]
         }
       ],
       "bullTimeframe": "6-12 months",
