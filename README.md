@@ -175,6 +175,25 @@ python3 -m pip install -r scripts/requirements.txt
 python3 scripts/fetch_prices.py
 ```
 
+## Day Trades (BUZZ-S1)
+
+The live site has a separate **Day Trades** tab (`#day-trades`) that is not mixed with the Leads feed. It reads only `data/daytrades.json`. The scanner never reads or writes `picks.json`, `prices.json`, or `stopped.json`, and it never places orders.
+
+From this directory, after a routine turn has written a quotes JSON file (Robinhood MCP, read-only):
+
+```bash
+# After 6:31 AM PT — rank gap-ups and write today's short book
+python3 scripts/daytrade_scan.py open --quotes /tmp/buzz_s1_quotes.json --data data/daytrades.json
+
+# Intraday — mark last prices and close any +15% stop hits
+python3 scripts/daytrade_scan.py check --quotes /tmp/buzz_s1_quotes.json --data data/daytrades.json
+
+# At 12:55 PM PT — cover remaining names and append the closed-trades log
+python3 scripts/daytrade_scan.py close --quotes /tmp/buzz_s1_quotes.json --data data/daytrades.json
+```
+
+`--force` bypasses the 6:31 AM / 12:55 PM PT time gates (tests, or a missed run). Prior closes and 20-day ADV come from Alpaca SIP (credentials loaded silently from a nearby `.env`; values are never printed). Commit `data/daytrades.json` so the live tab updates. Tests: `python3 scripts/test_daytrade_scan.py`.
+
 ## Local preview
 
 From this directory:

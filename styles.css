@@ -2212,3 +2212,224 @@ button { font: inherit; color: inherit; }
   .sound-toggle.is-pending .sound-icon,
   .sound-toggle.is-on .wave { animation: none !important; filter: none; transform: none; }
 }
+
+/* ------------------------------------------------------------------ Feed tabs + Day Trades
+   Isolated short book. Never styled as a lead card; lives under its own tab. */
+
+.feed-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.feed-tab {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: var(--ink-3);
+  text-decoration: none;
+  font-family: var(--f-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 160ms var(--ease), background 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.feed-tab:hover { color: var(--ink); }
+
+.feed-tab.is-active {
+  color: #fff;
+  background: rgba(var(--violet-rgb), 0.2);
+  border-color: rgba(var(--violet-rgb), 0.4);
+}
+
+.feed-panel[hidden] { display: none !important; }
+
+.hero-daytrades .wm-sub { letter-spacing: 0.12em; }
+
+.day-board { margin-top: 28px; display: grid; gap: 22px; }
+
+.dt-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dt-stat {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.dt-stat dt {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.dt-stat dd {
+  margin: 4px 0 0;
+  font-family: var(--f-mono);
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.dt-stat dd.up { color: var(--up); }
+.dt-stat dd.down { color: var(--down); }
+
+.dt-rules, .dt-bonus, .dt-open, .dt-closed {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 18px 16px;
+}
+
+.dt-rules h2, .dt-open h2, .dt-closed h2, .dt-bonus h2 {
+  margin: 0 0 8px;
+  font-family: var(--f-display);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.dt-rules p, .dt-bonus p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+.dt-risks {
+  margin: 12px 0 0;
+  padding: 0 0 0 18px;
+  color: var(--ink-3);
+  font-size: 13px;
+  display: grid;
+  gap: 4px;
+}
+
+.dt-bonus {
+  border-color: rgba(var(--amber-rgb), 0.28);
+  background: linear-gradient(170deg, rgba(255, 181, 71, 0.08), rgba(11, 14, 30, 0.8));
+}
+
+.dt-bonus.is-active {
+  border-color: rgba(var(--amber-rgb), 0.55);
+  box-shadow: 0 0 0 1px rgba(var(--amber-rgb), 0.2);
+}
+
+.dt-bonus .dt-bonus-flag {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.dt-cards { display: grid; gap: 12px; margin-top: 12px; }
+
+.dt-card {
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  padding: 14px 14px 12px;
+  background: rgba(8, 10, 22, 0.55);
+  display: grid;
+  gap: 10px;
+}
+
+.dt-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dt-ticker {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.dt-side {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--down);
+  border: 1px solid rgba(var(--down-rgb), 0.35);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.dt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  font-size: 13px;
+}
+
+.dt-grid .k { display: block; color: var(--ink-4); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+.dt-grid .v { font-family: var(--f-mono); color: var(--ink); }
+.dt-grid .v.up { color: var(--up); }
+.dt-grid .v.down { color: var(--down); }
+
+.dt-empty { color: var(--ink-3); margin: 8px 0 0; font-size: 14px; }
+
+.dt-table-wrap { overflow-x: auto; margin-top: 10px; }
+
+.dt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.dt-table th {
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  font-weight: 600;
+  padding: 6px 8px 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dt-table td {
+  padding: 8px 8px 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--f-mono);
+  white-space: nowrap;
+}
+
+.dt-table td.up { color: var(--up); }
+.dt-table td.down { color: var(--down); }
+.dt-table .ticker { font-family: var(--f-display); font-weight: 700; letter-spacing: 0.04em; }
+
+.dt-net {
+  margin: 0;
+  font-family: var(--f-mono);
+  font-weight: 650;
+}
+
+@media (min-width: 720px) {
+  .dt-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dt-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .topbar-inner { flex-wrap: wrap; }
+  .feed-tabs { order: 3; flex: 1 0 100%; justify-content: flex-start; padding-bottom: 6px; }
+}

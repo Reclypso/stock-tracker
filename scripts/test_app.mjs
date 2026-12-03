@@ -9,6 +9,12 @@ import {
   performanceSummary,
   renderBoard,
   renderStats,
+  renderDayTradesBoard,
+  tabFromHash,
+  loadDataFiles,
+  loadDaytradeFile,
+  DAYTRADE_FILE,
+  parseDaytrades,
 } from "../app.js";
 
 function pick(overrides = {}) {
@@ -190,4 +196,89 @@ test("a later close of a pre-cutover open pick stays out of the list and the cou
   assert.match(html, /No completed trades since Nov 27 yet/);
   assert.doesNotMatch(html, />TLS</);
   assert.match(html, /SN/);
+});
+
+
+test("tabFromHash isolates the Day Trades tab", () => {
+  assert.equal(tabFromHash("#day-trades"), "day-trades");
+  assert.equal(tabFromHash("#/day-trades"), "day-trades");
+  assert.equal(tabFromHash("#leads"), "leads");
+  assert.equal(tabFromHash(""), "leads");
+  assert.equal(tabFromHash("#top"), "leads");
+});
+
+test("loadDataFiles still fetches only the three leads files", async () => {
+  const seen = [];
+  const fetchImpl = async (url) => {
+    seen.push(url);
+    return { ok: true, text: async () => "{}" };
+  };
+  await loadDataFiles(fetchImpl, { hostname: "localhost", search: "" }, 1);
+  assert.equal(seen.length, 3);
+  assert.ok(seen.every((url) => /\/(picks|prices|stopped)\.json/.test(url)));
+  assert.ok(seen.every((url) => !url.includes("daytrades")));
+});
+
+test("loadDaytradeFile reads daytrades.json and never the leads files", async () => {
+  assert.equal(DAYTRADE_FILE, "daytrades.json");
+  const seen = [];
+  const fetchImpl = async (url) => {
+    seen.push(url);
+    return { ok: true, text: async () => "{\"open\":[]}" };
+  };
+  const text = await loadDaytradeFile(fetchImpl, { hostname: "localhost", search: "" }, 1);
+  assert.equal(seen.length, 1);
+  assert.match(seen[0], /daytrades\.json/);
+  assert.ok(seen.every((url) => !/\/(picks|prices|stopped)\.json/.test(url)));
+  assert.equal(text, "{\"open\":[]}");
+});
+
+test("renderDayTradesBoard keeps BUZZ-S1 off the leads markup and shows rules, P/L, and the bonus", () => {
+  const html = renderDayTradesBoard({
+    loaded: true,
+    daytradesLoaded: true,
+    daytrades: parseDaytrades(JSON.stringify({
+      sessionDate: "2026-12-02",
+      sizing: { id: "BUZZ-S1v", regime: "ON", multiplier: 1, detail: "Full size: 20-day open-to-close vol is above its trailing 1-year median." },
+      bonus: { active: true, title: "Month-end SPY overlay", window: "last trading day of the month", note: "Bonus overlay only (not the daily book)." },
+      runningNetPct: 0.02,
+      runningNetSizeWpct: 0.015,
+      open: [{
+        ticker: "NVDA",
+        gapPct: 0.042,
+        entry: 140,
+        stop: 161,
+        coverBy: "12:55 PM PT / 15:55 ET",
+        last: 138,
+        pnlPct: (140 - 138) / 140,
+        sizeMult: 1,
+        status: "open",
+        side: "short",
+      }],
+      closed: [{
+        ticker: "AMD",
+        date: "2026-12-01",
+        gapPct: 0.03,
+        entry: 100,
+        exit: 98,
+        exitReason: "cover",
+        pnlPct: 0.02,
+        runningNetPct: 0.02,
+      }],
+    })),
+  });
+  assert.match(html, /NVDA/);
+  assert.match(html, /AMD/);
+  assert.match(html, /12:55 PM PT/);
+  assert.match(html, /15% stop/);
+  assert.match(html, /S1v/);
+  assert.match(html, /Running net/);
+  assert.match(html, /margin account/);
+  assert.match(html, /48%/);
+  assert.match(html, /2023 lost money/);
+  assert.match(html, /Month-end SPY/);
+  assert.match(html, /This window is active/);
+  assert.doesNotMatch(html, /data-delete/);
+  assert.doesNotMatch(html, /Auto-Sell/);
+  assert.doesNotMatch(html, /Completed trades since Nov 27/);
 });

@@ -39,6 +39,10 @@
         <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="logo-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset="0.55" stop-color="#3ad6ff"/><stop offset="1" stop-color="#29ffb0"/></linearGradient></defs><rect x="0.75" y="0.75" width="30.5" height="30.5" rx="8.5" fill="rgba(10,14,28,0.9)" stroke="url(#logo-g)" stroke-opacity="0.55"/><path class="logo-line" d="M7 21.5 13 15l4 3.5 8-10" fill="none" stroke="url(#logo-g)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 8.5h5.5V14" fill="none" stroke="url(#logo-g)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="brand-name">Stock Bot</span>
       </a>
+      <nav class="feed-tabs" role="tablist" aria-label="Stock Bot feeds">
+        <a class="feed-tab is-active" id="tab-leads" href="#leads" data-tab="leads" role="tab" aria-selected="true" aria-controls="panel-leads">Leads</a>
+        <a class="feed-tab" id="tab-day-trades" href="#day-trades" data-tab="day-trades" role="tab" aria-selected="false" aria-controls="panel-day-trades">Day Trades</a>
+      </nav>
       <div class="topbar-meta">
         <span id="live" class="live ok" role="status"><span class="live-dot" aria-hidden="true"><i></i><i></i></span><span id="live-label">Live</span></span>
         <button type="button" id="sound-toggle" class="sound-toggle is-pending" aria-pressed="false" aria-label="Enable sound">
@@ -61,6 +65,7 @@
   </header>
 
   <div id="top" class="page">
+    <div id="panel-leads" class="feed-panel" role="tabpanel" aria-labelledby="tab-leads">
     <section class="hero" aria-labelledby="wordmark">
       <div class="hero-frame" aria-hidden="true">
         <span class="fl fl-t"></span><span class="fl fl-b"></span><span class="fl fl-l"></span><span class="fl fl-r"></span>
@@ -104,12 +109,41 @@
     <main id="board" class="board">
       <p class="loading">Loading leads…</p>
     </main>
+    </div>
+
+    <div id="panel-day-trades" class="feed-panel" role="tabpanel" aria-labelledby="tab-day-trades" hidden>
+      <section class="hero hero-daytrades" aria-labelledby="daytrade-wordmark">
+        <div class="hero-frame" aria-hidden="true">
+          <span class="fl fl-t"></span><span class="fl fl-b"></span><span class="fl fl-l"></span><span class="fl fl-r"></span>
+          <span class="fc fc-tl"></span><span class="fc fc-tr"></span><span class="fc fc-bl"></span><span class="fc fc-br"></span>
+          <span class="fx fx-a">BUZZ-S1</span><span class="fx fx-b">SHORT · OPEN→12:55 PT</span>
+        </div>
+        <div class="hero-main">
+          <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Day trade book</p>
+          <h1 id="daytrade-wordmark" class="wordmark" aria-label="Stock Bot Day Trades">
+            <span class="wm" aria-hidden="true" data-text="DAY TRADES">DAY TRADES</span>
+            <span class="wm-sub" aria-hidden="true">BUZZ-S1&nbsp;Shorts</span>
+          </h1>
+          <p class="tagline">Today&rsquo;s gap-up fade shorts, kept off the main Leads feed. Each name shows the <strong class="tl-sell">gap</strong>, <strong class="tl-stop">entry at the open</strong>, a <strong class="tl-bull">15% disaster buy-stop</strong>, and a hard cover by <strong>12:55 PM PT / 15:55 ET</strong>. Live P/L is marked to the latest quote. Recommended sizing is S1v vol-sizing.</p>
+        </div>
+        <div class="hero-side">
+          <dl class="meta">
+            <div class="meta-item"><dt>Session</dt><dd id="dt-session" class="mono">—</dd></div>
+            <div class="meta-item"><dt>Sizing</dt><dd id="dt-sizing" class="mono">S1v</dd></div>
+          </dl>
+          <p id="dt-status-note" class="status-note" role="status"></p>
+        </div>
+      </section>
+      <main id="day-board" class="board day-board">
+        <p class="loading">Loading day trades…</p>
+      </main>
+    </div>
 
     <footer class="footer">
       <div class="footer-mark" aria-hidden="true">STOCK BOT</div>
       <div class="footer-body">
-        <p class="footer-main">Not financial advice. Leads can go to zero.</p>
-        <p class="footer-sub">Quotes are delayed. Times shown in Pacific.</p>
+        <p class="footer-main">Not financial advice. Leads can go to zero. Shorts can lose more than you put in.</p>
+        <p class="footer-sub">Quotes are delayed. Times shown in Pacific. Day Trades is a separate short book from the Leads feed.</p>
       </div>
     </footer>
   </div>

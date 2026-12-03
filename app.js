@@ -39,6 +39,7 @@ const GRADE_RANK = { A: 0, B: 1, C: 2, Lottery: 3 };
 const state = {
   sort: "newest",
   filter: "all",
+  tab: "leads",
   openKeys: new Set(),
   expandedKeys: new Set(),
   picks: [],
@@ -47,6 +48,10 @@ const state = {
   picksText: null,
   pricesText: null,
   stoppedText: null,
+  daytrades: null,
+  daytradesText: null,
+  daytradesError: null,
+  daytradesLoaded: false,
   checkedAt: null,
   error: null,
   loading: true,
@@ -128,6 +133,250 @@ export async function loadDataFiles(fetchImpl, loc, now = Date.now()) {
     loadOne("stopped.json").catch(() => '{"stopped":[]}'),
   ]);
   return { picksText, pricesText, stoppedText };
+}
+
+export const DAYTRADE_FILE = "daytrades.json";
+
+export const DAYTRADE_RULES = "BUZZ-S1 shorts the day's 5 biggest gap-ups among liquid non-ETF stocks (prior close at least $20, 20-day average dollar volume at least $20M) when the gap is at least 2%. Enter at the official open (6:31 AM PT, after the print). Cover by 12:55 PM PT (15:55 ET), or earlier if the +15% disaster buy-stop is hit. Recommended sizing is S1v: full size when the market's 20-day open-to-close vol is above its 1-year median, half size otherwise. This is a short book. It needs a Robinhood margin account of at least $2,000 and locates on each name. Borrow fees and locate availability were not in the backtest. Out-of-sample max drawdown was about 48%. 2023 lost money. Never mixed with the main Leads feed.";
+
+export const DAYTRADE_RISKS = [
+  "Short book: losses are theoretically unlimited if a name keeps rising.",
+  "Needs a Robinhood margin account with at least $2,000 portfolio value.",
+  "Locates and borrow fees were not in the backtest and can erase the edge.",
+  "Out-of-sample max drawdown was about 48%.",
+  "2023 lost money.",
+];
+
+export const DAYTRADE_BONUS = "Bonus overlay only (not the daily book, ~14 trades/year): on last-trading-day and late-month pension-rebalancing sessions, the month-end SPY open-to-close rules may apply (buy SH when stocks beat Treasuries month-to-date; buy SPY when the 60/40 mix is badly underweight equities). Do not mix those shares with this short basket. Check SPY, TLT, and IEF closes the evening before.";
+
+export function tabFromHash(hash = "") {
+  const h = String(hash || "").replace(/^#\/?/, "").split(/[?#]/)[0].trim().toLowerCase();
+  if (h === "day-trades" || h === "daytrades" || h === "day_trades") return "day-trades";
+  return "leads";
+}
+
+export function emptyDaytrades() {
+  return {
+    updated: null,
+    sessionDate: null,
+    mode: null,
+    strategy: "BUZZ-S1",
+    sizing: {
+      id: "BUZZ-S1v",
+      label: "S1v vol-sizing (recommended)",
+      regime: null,
+      multiplier: null,
+      detail: "",
+    },
+    bonus: { active: false, title: "Month-end SPY overlay", note: DAYTRADE_BONUS },
+    rules: DAYTRADE_RULES,
+    risks: DAYTRADE_RISKS,
+    open: [],
+    closed: [],
+    runningNetPct: 0,
+    runningNetSizeWpct: 0,
+    closedCount: 0,
+  };
+}
+
+export function parseDaytrades(text) {
+  if (!text) return emptyDaytrades();
+  let doc;
+  try {
+    doc = JSON.parse(text);
+  } catch {
+    return emptyDaytrades();
+  }
+  if (!doc || typeof doc !== "object") return emptyDaytrades();
+  const base = emptyDaytrades();
+  return {
+    ...base,
+    ...doc,
+    open: Array.isArray(doc.open) ? doc.open.filter((row) => row && typeof row === "object") : [],
+    closed: Array.isArray(doc.closed) ? doc.closed.filter((row) => row && typeof row === "object") : [],
+    sizing: { ...base.sizing, ...(doc.sizing && typeof doc.sizing === "object" ? doc.sizing : {}) },
+    bonus: { ...base.bonus, ...(doc.bonus && typeof doc.bonus === "object" ? doc.bonus : {}) },
+    rules: typeof doc.rules === "string" && doc.rules.trim() ? doc.rules : DAYTRADE_RULES,
+    risks: Array.isArray(doc.risks) && doc.risks.length ? doc.risks : DAYTRADE_RISKS,
+  };
+}
+
+export async function loadDaytradeFile(fetchImpl, loc, now = Date.now()) {
+  const demo = isLocalDemo(loc);
+  async function loadOne(file) {
+    if (demo) return fetchText(fetchImpl, `./demo/${file}?t=${now}`);
+    const relative = `./data/${file}?t=${now}`;
+    if (isGithubPages(loc && loc.hostname)) {
+      const raw = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/data/${file}?t=${now}`;
+      try {
+        return await fetchText(fetchImpl, raw);
+      } catch {
+        return fetchText(fetchImpl, relative);
+      }
+    }
+    return fetchText(fetchImpl, relative);
+  }
+  try {
+    return await loadOne(DAYTRADE_FILE);
+  } catch {
+    return null;
+  }
+}
+
+export function formatFracPct(value, digits = 2) {
+  const n = num(value);
+  if (n == null) return "—";
+  return formatPct(n * 100, digits);
+}
+
+function toneClass(value) {
+  const n = num(value);
+  if (n == null || n === 0) return "flat";
+  return n > 0 ? "up" : "down";
+}
+
+function renderDaytradeCard(row) {
+  const ticker = escapeHtml(String(row.ticker || "").toUpperCase());
+  const gap = formatFracPct(row.gapPct, 2);
+  const entry = formatPrice(row.entry);
+  const stop = formatPrice(row.stop);
+  const last = formatPrice(row.last);
+  const pnl = formatFracPct(row.pnlPct, 2);
+  const size = row.sizeMult == null ? "—" : Number(row.sizeMult).toFixed(2) + "×";
+  return `<article class="dt-card" data-key="dt-${ticker}" data-flip="dt-${ticker}">
+    <div class="dt-card-head">
+      <span class="dt-ticker">${ticker}</span>
+      <span class="dt-side">Short</span>
+    </div>
+    <div class="dt-grid">
+      <div><span class="k">Gap</span><span class="v">${escapeHtml(gap)}</span></div>
+      <div><span class="k">Entry at open</span><span class="v">${escapeHtml(entry)}</span></div>
+      <div><span class="k">15% stop</span><span class="v">${escapeHtml(stop)}</span></div>
+      <div><span class="k">Cover by</span><span class="v">${escapeHtml(row.coverBy || "12:55 PM PT / 15:55 ET")}</span></div>
+      <div><span class="k">Last</span><span class="v">${escapeHtml(last)}</span></div>
+      <div><span class="k">Live P/L</span><span class="v ${toneClass(row.pnlPct)}">${escapeHtml(pnl)}</span></div>
+      <div><span class="k">S1v size</span><span class="v">${escapeHtml(size)}</span></div>
+    </div>
+  </article>`;
+}
+
+export function renderDayTradesBoard(model) {
+  const doc = model?.daytrades && typeof model.daytrades === "object"
+    ? { ...emptyDaytrades(), ...model.daytrades, open: model.daytrades.open || [], closed: model.daytrades.closed || [], sizing: { ...emptyDaytrades().sizing, ...(model.daytrades.sizing || {}) }, bonus: { ...emptyDaytrades().bonus, ...(model.daytrades.bonus || {}) } }
+    : emptyDaytrades();
+  const loaded = model?.daytradesLoaded !== false && (model?.loaded || model?.daytradesLoaded);
+  if (!loaded && model?.loading) {
+    return `<p class="loading">Loading day trades…</p>`;
+  }
+  if (!loaded && model?.daytradesError) {
+    return `<section class="empty error" data-key="dt-error"><div class="err-mark" aria-hidden="true">!</div><h2 class="empty-title">Day trades could not be loaded.</h2><p class="empty-text">Retrying automatically. The Leads feed is unaffected.</p></section>`;
+  }
+
+  const sizing = doc.sizing || {};
+  const regime = sizing.regime ? String(sizing.regime) : "—";
+  const mult = sizing.multiplier == null ? "—" : Number(sizing.multiplier).toFixed(2) + "×";
+  const session = doc.sessionDate ? formatDay(doc.sessionDate) : "—";
+  const running = formatFracPct(doc.runningNetPct, 2);
+  const sizedNet = formatFracPct(doc.runningNetSizeWpct, 2);
+  const openRows = Array.isArray(doc.open) ? doc.open : [];
+  const closedRows = Array.isArray(doc.closed) ? [...doc.closed].reverse() : [];
+  const rules = doc.rules || DAYTRADE_RULES;
+  const risks = Array.isArray(doc.risks) && doc.risks.length ? doc.risks : DAYTRADE_RISKS;
+  const bonus = doc.bonus || { note: DAYTRADE_BONUS };
+  const bonusNote = bonus.note || DAYTRADE_BONUS;
+  const bonusActive = !!bonus.active;
+  const bonusFlag = bonusActive
+    ? `<span class="dt-bonus-flag">This window is active${bonus.window ? ` — ${escapeHtml(bonus.window)}` : ""}</span>`
+    : `<span class="dt-bonus-flag">Bonus overlay</span>`;
+
+  const strip = `<section class="dt-strip" data-key="dt-strip">
+    <div class="dt-stat"><dt>Session</dt><dd class="mono">${escapeHtml(session)}</dd></div>
+    <div class="dt-stat"><dt>Open shorts</dt><dd class="mono">${openRows.length}</dd></div>
+    <div class="dt-stat"><dt>Running net</dt><dd class="mono ${toneClass(doc.runningNetPct)}">${escapeHtml(running)}</dd></div>
+    <div class="dt-stat"><dt>S1v sizing</dt><dd class="mono">${escapeHtml(regime)} · ${escapeHtml(mult)}</dd></div>
+  </section>`;
+
+  const rulesBox = `<section class="dt-rules" data-key="dt-rules">
+    <h2>Rules</h2>
+    <p>${escapeHtml(rules)}</p>
+    <ul class="dt-risks">${risks.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+    ${sizing.detail ? `<p class="dt-empty">${escapeHtml(sizing.detail)}</p>` : ""}
+  </section>`;
+
+  const bonusBox = `<aside class="dt-bonus${bonusActive ? " is-active" : ""}" data-key="dt-bonus">
+    <h2>${escapeHtml(bonus.title || "Month-end SPY overlay")}</h2>
+    ${bonusFlag}
+    <p>${escapeHtml(bonusNote)}</p>
+  </aside>`;
+
+  const openBody = openRows.length
+    ? `<div class="dt-cards">${openRows.map(renderDaytradeCard).join("")}</div>`
+    : `<p class="dt-empty">No BUZZ-S1 signals for this session yet. The open scan runs after 6:31 AM PT.</p>`;
+
+  const closedBody = closedRows.length
+    ? `<p class="dt-net ${toneClass(doc.runningNetPct)}">Running net ${escapeHtml(running)} equal-weight · ${escapeHtml(sizedNet)} S1v-weighted</p>
+      <div class="dt-table-wrap"><table class="dt-table">
+        <thead><tr><th>Date</th><th>Ticker</th><th>Gap</th><th>Entry</th><th>Exit</th><th>Reason</th><th>P/L</th><th>Running net</th></tr></thead>
+        <tbody>${closedRows.map((row) => `<tr>
+          <td>${escapeHtml(row.date || "")}</td>
+          <td class="ticker">${escapeHtml(String(row.ticker || "").toUpperCase())}</td>
+          <td>${escapeHtml(formatFracPct(row.gapPct, 2))}</td>
+          <td>${escapeHtml(formatPrice(row.entry))}</td>
+          <td>${escapeHtml(formatPrice(row.exit ?? row.last))}</td>
+          <td>${escapeHtml(row.exitReason || "")}</td>
+          <td class="${toneClass(row.pnlPct)}">${escapeHtml(formatFracPct(row.pnlPct, 2))}</td>
+          <td class="${toneClass(row.runningNetPct)}">${escapeHtml(formatFracPct(row.runningNetPct, 2))}</td>
+        </tr>`).join("")}</tbody>
+      </table></div>`
+    : `<p class="dt-empty">No closed day trades yet. Covers log here after 12:55 PM PT, or sooner on a stop.</p>`;
+
+  return `${strip}${rulesBox}${bonusBox}
+    <section class="dt-open" data-key="dt-open">
+      <h2>Today’s BUZZ-S1 signals <span class="count">${openRows.length}</span></h2>
+      ${openBody}
+    </section>
+    <section class="dt-closed" data-key="dt-closed">
+      <h2>Closed trades <span class="count">${closedRows.length}</span></h2>
+      ${closedBody}
+    </section>`;
+}
+
+function applyDaytradeResult(result) {
+  if (result && result.error) {
+    if (!state.daytrades) state.daytrades = emptyDaytrades();
+    state.daytradesError = "Couldn't refresh day trades.";
+    return true;
+  }
+  const text = result && "text" in result ? result.text : result;
+  const changed = text !== state.daytradesText;
+  state.daytradesText = text;
+  state.daytrades = text ? parseDaytrades(text) : emptyDaytrades();
+  state.daytradesError = null;
+  state.daytradesLoaded = true;
+  return changed;
+}
+
+function applyTab(tab = state.tab) {
+  const next = tab === "day-trades" ? "day-trades" : "leads";
+  state.tab = next;
+  const leads = document.getElementById("panel-leads");
+  const days = document.getElementById("panel-day-trades");
+  const tabLeads = document.getElementById("tab-leads");
+  const tabDays = document.getElementById("tab-day-trades");
+  if (leads) leads.hidden = next !== "leads";
+  if (days) days.hidden = next !== "day-trades";
+  if (tabLeads) {
+    tabLeads.classList.toggle("is-active", next === "leads");
+    tabLeads.setAttribute("aria-selected", next === "leads" ? "true" : "false");
+  }
+  if (tabDays) {
+    tabDays.classList.toggle("is-active", next === "day-trades");
+    tabDays.setAttribute("aria-selected", next === "day-trades" ? "true" : "false");
+  }
+  document.body?.classList.toggle("tab-day-trades", next === "day-trades");
+  if (typeof document !== "undefined") {
+    document.title = next === "day-trades" ? "Stock Bot Day Trades" : "Stock Bot Leads";
+  }
 }
 
 export function todayPT(now = new Date()) {
@@ -1661,6 +1910,7 @@ function model() {
     pricesDoc: state.pricesDoc,
     sort: state.sort,
     filter: state.filter,
+    tab: state.tab,
     checkedAt: state.checkedAt,
     error: state.error,
     loading: state.loading,
@@ -1669,6 +1919,9 @@ function model() {
     expandedKeys: state.expandedKeys,
     pending: state.pending,
     stopped: state.stopped,
+    daytrades: state.daytrades || emptyDaytrades(),
+    daytradesError: state.daytradesError,
+    daytradesLoaded: state.daytradesLoaded,
     now: new Date(),
   };
 }
@@ -1677,6 +1930,7 @@ function render(kind = "data") {
   const board = document.getElementById("board");
   const summary = document.getElementById("summary");
   if (!board || !summary) return;
+  applyTab(state.tab);
   const m = model();
   const first = !seen.ready && state.loaded;
   const motion = canAnimate();
@@ -1689,6 +1943,9 @@ function render(kind = "data") {
   const tape = document.getElementById("tape");
   if (tape) morphHtml(tape, renderTape(m));
   morphHtml(board, renderBoard(m), hooks);
+  const dayBoard = document.getElementById("day-board");
+  if (dayBoard) morphHtml(dayBoard, renderDayTradesBoard(m));
+  patchDaytradeStatus(m);
   const select = document.getElementById("sort");
   if (select && select.value !== state.sort) select.value = state.sort;
   patchStatus();
@@ -1789,6 +2046,31 @@ function patchStatus() {
   if (live) live.className = `live ${mode}`;
   const label = document.getElementById("live-label");
   if (label) label.textContent = LIVE_LABEL[mode];
+  patchDaytradeStatus({ ...state, daytrades: state.daytrades || emptyDaytrades(), now });
+}
+
+function patchDaytradeStatus(m) {
+  const doc = m?.daytrades || emptyDaytrades();
+  const session = document.getElementById("dt-session");
+  if (session) {
+    const text = doc.sessionDate ? formatDay(doc.sessionDate) : "—";
+    if (session.textContent !== text) session.textContent = text;
+  }
+  const sizing = document.getElementById("dt-sizing");
+  if (sizing) {
+    const s = doc.sizing || {};
+    const regime = s.regime || "S1v";
+    const mult = s.multiplier == null ? "" : ` · ${Number(s.multiplier).toFixed(2)}×`;
+    const text = `${regime}${mult}`;
+    if (sizing.textContent !== text) sizing.textContent = text;
+  }
+  const note = document.getElementById("dt-status-note");
+  if (note) {
+    note.textContent = m?.daytradesError
+      ? m.daytradesError
+      : (doc.updated ? `Updated ${formatPT(doc.updated)}` : "");
+    note.className = m?.daytradesError ? "status-note bad" : "status-note";
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -1917,8 +2199,13 @@ async function poll() {
   if (polling) return;
   polling = true;
   clearTimeout(pollTimer);
+  const dayP = loadDaytradeFile(timedFetch, location, Date.now()).then(
+    (text) => ({ text }),
+    (error) => ({ error }),
+  );
   try {
     const { picksText, pricesText, stoppedText } = await loadDataFiles(timedFetch, location, Date.now());
+    const dayChanged = applyDaytradeResult(await dayP);
     const picksDoc = JSON.parse(picksText);
     const pricesDoc = JSON.parse(pricesText);
     let stoppedDoc = { stopped: [] };
@@ -1926,7 +2213,7 @@ async function poll() {
     state.checkedAt = new Date().toISOString();
     state.error = null;
     state.loading = false;
-    const changed = picksText !== state.picksText || pricesText !== state.pricesText || stoppedText !== state.stoppedText || !state.loaded;
+    const changed = picksText !== state.picksText || pricesText !== state.pricesText || stoppedText !== state.stoppedText || !state.loaded || dayChanged;
     state.picksText = picksText;
     state.pricesText = pricesText;
     state.stoppedText = stoppedText;
@@ -1950,6 +2237,7 @@ async function poll() {
     render("data");
     pollLine();
   } catch {
+    try { applyDaytradeResult(await dayP); } catch { /* daytrades stay as last good snapshot */ }
     state.checkedAt = new Date().toISOString();
     state.loading = false;
     state.error = "Couldn't refresh data. Will try again shortly.";
@@ -2262,6 +2550,19 @@ function onChange(event) {
 }
 
 function onClick(event) {
+  const tabButton = event.target.closest?.("[data-tab]");
+  if (tabButton) {
+    const tab = tabFromHash("#" + (tabButton.dataset.tab || ""));
+    if (tab !== state.tab) {
+      state.tab = tab;
+      const hash = tab === "day-trades" ? "#day-trades" : "#leads";
+      if (location.hash !== hash) history.replaceState(null, "", hash);
+      applyTab(tab);
+      render("tab");
+    }
+    event.preventDefault();
+    return;
+  }
   const filterButton = event.target.closest?.("[data-filter]");
   if (filterButton) {
     const value = filterButton.dataset.filter;
@@ -2768,6 +3069,16 @@ function boot() {
   state.sort = loadSort();
   state.filter = loadFilter();
   state.pending = loadPending();
+  state.tab = tabFromHash(location.hash);
+  state.daytrades = emptyDaytrades();
+  applyTab(state.tab);
+  window.addEventListener("hashchange", () => {
+    const tab = tabFromHash(location.hash);
+    if (tab === state.tab) return;
+    state.tab = tab;
+    applyTab(tab);
+    render("tab");
+  });
   document.addEventListener("change", onChange);
   document.addEventListener("click", onClick);
   document.addEventListener("toggle", onToggle, true);

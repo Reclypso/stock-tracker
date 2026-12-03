@@ -1,0 +1,31 @@
+{
+  "updated": null,
+  "sessionDate": null,
+  "mode": null,
+  "strategy": "BUZZ-S1",
+  "sizing": {
+    "id": "BUZZ-S1v",
+    "label": "S1v vol-sizing (recommended)",
+    "regime": null,
+    "multiplier": null,
+    "detail": ""
+  },
+  "bonus": {
+    "active": false,
+    "title": "Month-end SPY overlay",
+    "note": "Bonus overlay only (not the daily book, ~14 trades/year): on last-trading-day and late-month pension-rebalancing sessions, the month-end SPY open-to-close rules may apply (buy SH when stocks beat Treasuries month-to-date; buy SPY when the 60/40 mix is badly underweight equities). Do not mix those shares with this short basket. Check SPY, TLT, and IEF closes the evening before."
+  },
+  "rules": "BUZZ-S1 shorts the day's 5 biggest gap-ups among liquid non-ETF stocks (prior close at least $20, 20-day average dollar volume at least $20M) when the gap is at least 2%. Enter at the official open (6:31 AM PT, after the print). Cover by 12:55 PM PT (15:55 ET), or earlier if the +15% disaster buy-stop is hit. Recommended sizing is S1v: full size when the market's 20-day open-to-close vol is above its 1-year median, half size otherwise. This is a short book. It needs a Robinhood margin account of at least $2,000 and locates on each name. Borrow fees and locate availability were not in the backtest. Out-of-sample max drawdown was about 48%. 2023 lost money. Never mixed with the main Leads feed.",
+  "risks": [
+    "Short book: losses are theoretically unlimited if a name keeps rising.",
+    "Needs a Robinhood margin account with at least $2,000 portfolio value.",
+    "Locates and borrow fees were not in the backtest and can erase the edge.",
+    "Out-of-sample max drawdown was about 48%.",
+    "2023 lost money."
+  ],
+  "open": [],
+  "closed": [],
+  "runningNetPct": 0.0,
+  "runningNetSizeWpct": 0.0,
+  "closedCount": 0
+}
