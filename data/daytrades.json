@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T09:53:54.355467-08:00",
+  "updated": "2026-12-03T11:53:14.617424-08:00",
   "sessionDate": "2026-12-03",
   "mode": "check",
   "strategy": "BUZZ-S1",
@@ -40,9 +40,9 @@
       "coverBy": "12:55 PM PT / 15:55 ET",
       "sizeMult": 1.0,
       "sizingId": "BUZZ-S1v",
-      "last": 145.09,
-      "lastAt": "2026-12-03T09:53:54.355467-08:00",
-      "pnlPct": -0.04674987374648286,
+      "last": 142.755,
+      "lastAt": "2026-12-03T11:53:14.617424-08:00",
+      "pnlPct": -0.029904047327032546,
       "status": "open",
       "stopHit": false
     },
@@ -59,9 +59,9 @@
       "coverBy": "12:55 PM PT / 15:55 ET",
       "sizeMult": 1.0,
       "sizingId": "BUZZ-S1v",
-      "last": 387.34,
-      "lastAt": "2026-12-03T09:53:54.355467-08:00",
-      "pnlPct": -0.05378567347716076,
+      "last": 381.74,
+      "lastAt": "2026-12-03T11:53:14.617424-08:00",
+      "pnlPct": -0.038550480180645906,
       "status": "open",
       "stopHit": false
     },
@@ -78,9 +78,9 @@
       "coverBy": "12:55 PM PT / 15:55 ET",
       "sizeMult": 1.0,
       "sizingId": "BUZZ-S1v",
-      "last": 472.76,
-      "lastAt": "2026-12-03T09:53:54.355467-08:00",
-      "pnlPct": -0.05942990319110788,
+      "last": 466.2148,
+      "lastAt": "2026-12-03T11:53:14.617424-08:00",
+      "pnlPct": -0.04476245966296167,
       "status": "open",
       "stopHit": false
     },
@@ -97,9 +97,9 @@
       "coverBy": "12:55 PM PT / 15:55 ET",
       "sizeMult": 1.0,
       "sizingId": "BUZZ-S1v",
-      "last": 84.14,
-      "lastAt": "2026-12-03T09:53:54.355467-08:00",
-      "pnlPct": 0.020032611227579766,
+      "last": 83.14,
+      "lastAt": "2026-12-03T11:53:14.617424-08:00",
+      "pnlPct": 0.03167947822035871,
       "status": "open",
       "stopHit": false
     }

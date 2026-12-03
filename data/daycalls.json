@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T10:18:38.134745-08:00",
+  "updated": "2026-12-03T11:53:14.515472-08:00",
   "sessionDate": "2026-12-03",
   "mode": "check",
   "book": "calls",
@@ -60,13 +60,13 @@
       "priceAtCall": 170.72,
       "risk": "Post-earnings gaps can fade; day range already ran 157-177, so a drop back under 162 means the gap failed.",
       "status": "open",
-      "last": 170.19,
-      "lastAt": "2026-12-03T10:18:38.134745-08:00",
+      "last": 174.515,
+      "lastAt": "2026-12-03T11:53:14.515472-08:00",
       "entry": 170.72,
       "entryAt": "2026-12-03T10:14:29.797135-08:00",
       "entrySession": "2026-12-03",
       "timeStopDate": "2026-12-07",
-      "pnlPct": -0.0031044985941893755,
+      "pnlPct": 0.022229381443299,
       "stopHit": false,
       "targetHit": false
     },
@@ -110,13 +110,13 @@
       "priceAtCall": 764.11,
       "risk": "High-priced share (about $764): needs fractional shares on a small account. Already up 6% today, so this is a chase of a leader.",
       "status": "open",
-      "last": 762.9186,
-      "lastAt": "2026-12-03T10:18:38.134745-08:00",
+      "last": 755.57,
+      "lastAt": "2026-12-03T11:53:14.515472-08:00",
       "entry": 764.1101,
       "entryAt": "2026-12-03T10:14:29.797135-08:00",
       "entrySession": "2026-12-03",
       "timeStopDate": "2026-12-07",
-      "pnlPct": -0.0015593302588200464,
+      "pnlPct": -0.011176530712000754,
       "stopHit": false,
       "targetHit": false
     },
@@ -156,8 +156,8 @@
       "priceAtCall": 37.86,
       "risk": "May never trigger; a muted reaction can mean the contract was already expected.",
       "status": "pending",
-      "last": 37.8,
-      "lastAt": "2026-12-03T10:18:38.134745-08:00"
+      "last": 37.88,
+      "lastAt": "2026-12-03T11:53:14.515472-08:00"
     },
     {
       "id": "2026-12-03-LAES",
@@ -200,13 +200,13 @@
       "priceAtCall": 3.64,
       "risk": "Up about 170% in a week: a reversal can be violent and stops can slip. Lottery size only.",
       "status": "open",
-      "last": 3.7,
-      "lastAt": "2026-12-03T10:18:38.134745-08:00",
+      "last": 3.74,
+      "lastAt": "2026-12-03T11:53:14.515472-08:00",
       "entry": 3.6401,
       "entryAt": "2026-12-03T10:14:29.797135-08:00",
       "entrySession": "2026-12-03",
       "timeStopDate": "2026-12-04",
-      "pnlPct": 0.01645559187934409,
+      "pnlPct": 0.027444300980742353,
       "stopHit": false,
       "targetHit": false
     }
