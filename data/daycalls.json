@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-03T11:53:14.515472-08:00",
+  "updated": "2026-12-03T13:06:33.485629-08:00",
   "sessionDate": "2026-12-03",
-  "mode": "check",
+  "mode": "close",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -60,13 +60,13 @@
       "priceAtCall": 170.72,
       "risk": "Post-earnings gaps can fade; day range already ran 157-177, so a drop back under 162 means the gap failed.",
       "status": "open",
-      "last": 174.515,
-      "lastAt": "2026-12-03T11:53:14.515472-08:00",
+      "last": 168.875,
+      "lastAt": "2026-12-03T13:06:33.485629-08:00",
       "entry": 170.72,
       "entryAt": "2026-12-03T10:14:29.797135-08:00",
       "entrySession": "2026-12-03",
       "timeStopDate": "2026-12-07",
-      "pnlPct": 0.022229381443299,
+      "pnlPct": -0.010807169634489244,
       "stopHit": false,
       "targetHit": false
     },
@@ -110,13 +110,13 @@
       "priceAtCall": 764.11,
       "risk": "High-priced share (about $764): needs fractional shares on a small account. Already up 6% today, so this is a chase of a leader.",
       "status": "open",
-      "last": 755.57,
-      "lastAt": "2026-12-03T11:53:14.515472-08:00",
+      "last": 760.8,
+      "lastAt": "2026-12-03T13:06:33.485629-08:00",
       "entry": 764.1101,
       "entryAt": "2026-12-03T10:14:29.797135-08:00",
       "entrySession": "2026-12-03",
       "timeStopDate": "2026-12-07",
-      "pnlPct": -0.011176530712000754,
+      "pnlPct": -0.00433196734344965,
       "stopHit": false,
       "targetHit": false
     },
@@ -156,8 +156,8 @@
       "priceAtCall": 37.86,
       "risk": "May never trigger; a muted reaction can mean the contract was already expected.",
       "status": "pending",
-      "last": 37.88,
-      "lastAt": "2026-12-03T11:53:14.515472-08:00"
+      "last": 37.75,
+      "lastAt": "2026-12-03T13:06:33.485629-08:00"
     },
     {
       "id": "2026-12-03-LAES",
@@ -200,13 +200,13 @@
       "priceAtCall": 3.64,
       "risk": "Up about 170% in a week: a reversal can be violent and stops can slip. Lottery size only.",
       "status": "open",
-      "last": 3.74,
-      "lastAt": "2026-12-03T11:53:14.515472-08:00",
+      "last": 3.525,
+      "lastAt": "2026-12-03T13:06:33.485629-08:00",
       "entry": 3.6401,
       "entryAt": "2026-12-03T10:14:29.797135-08:00",
       "entrySession": "2026-12-03",
       "timeStopDate": "2026-12-04",
-      "pnlPct": 0.027444300980742353,
+      "pnlPct": -0.03162001043927365,
       "stopHit": false,
       "targetHit": false
     }
