@@ -1322,6 +1322,77 @@
           "moving averages not stacked 50 > 150 > 200"
         ]
       }
+    },
+    {
+      "id": "2026-12-03-AOUT",
+      "ticker": "AOUT",
+      "company": "American Outdoor Brands",
+      "dateCalled": "2026-12-03",
+      "calledAt": "2026-12-03T15:01:34.767Z",
+      "priceAtCall": 19.96,
+      "entryTrigger": 20.75,
+      "side": "long",
+      "type": "swing",
+      "thesis": "PEAD swing: Q2 FY27 beat-and-raise (EPS $0.51 non-GAAP vs $0.37 est, sales $61.9M +8.3% vs $59.0M est, gross margin 52.2% +660bp, adj. EBITDA +50%) and raised FY27 sales/EBITDA guidance midpoints; stock gapped ~+12% to a 52-week high in Stage 2 (RS 97). Buy only on a break above the gap-day high (20.75); half size (RED regime, small cap).",
+      "catalyst": "Q2 FY27 results + guidance raise Dec 2 2026 (after close); SHOT Show connected-product unveil Jan 2027; next earnings ~Mar 11 2027",
+      "grade": "B",
+      "stop": 18.2,
+      "initialStop": 18.2,
+      "target": 25,
+      "targetBase": 25,
+      "targetBull": 30,
+      "timeframe": "1-3 months",
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Machine rubric B (swing 71/100): Trend Template 7/7, RS 97, clean balance sheet; capped by thin liquidity (ADV ~$3M). Vet PASS (RED, half size, PEAD flag, stop 2.7 ATR).",
+          "sources": []
+        },
+        {
+          "text": "Catalyst: Q2 FY27 non-GAAP EPS $0.51 vs $0.37 est (+38% surprise), revenue $61.9M vs $59.0M; FY27 guidance raised to $205-210M sales and $16-17.5M adj. EBITDA",
+          "sources": [
+            {
+              "title": "AOUT Q2 FY27 release (EDGAR Ex-99.1)",
+              "url": "https://www.sec.gov/Archives/edgar/data/1808997/000180899726000060/aout-20261202xexx991.htm"
+            },
+            {
+              "title": "Investing.com earnings call transcript",
+              "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-american-outdoor-brands-tops-q2-2026-estimates-93CH-5062843"
+            }
+          ]
+        },
+        {
+          "text": "Bear side: management guided gross margin down to mid/high-40s in Q3 and low/mid-40s in Q4 as Section 122/301 tariffs flow through; sales growth only +8%; tiny $250M cap with ~224k shares/day so spreads are wide and the stop can gap; shooting sports demand soft (aiming solutions down).",
+          "sources": [
+            {
+              "title": "Q2 FY27 earnings call transcript",
+              "url": "https://stockanalysis.com/stocks/aout/transcripts/744143-q2-2027/"
+            }
+          ]
+        },
+        {
+          "text": "Risk check: no S-1/S-3/424B/ATM or 8-K 3.02 in 90d (EDGAR: only 10-Q/8-K 2.02 Dec 2, 13D/A, 13G/A); no open-market insider buys or sales in 90d; cash $33M vs ~$32M debt/leases, current ratio 4.9, shares +0.7% y/y; float ~11.8M, short float ~1.7%; +12% over 2 sessions (not a chase); stop 18.20 just above the Dec 2 close 18.14 (full gap fill = thesis fail), 2.7 ATR from trigger; next earnings Mar 11 2027; options flow call-heavy but tiny ($15k).",
+          "sources": []
+        }
+      ],
+      "bullTimeframe": "3-6 months",
+      "bullCase": "Holiday POS stays positive, SHOT Show launch lands and tariff hit is smaller than guided, re-rating toward 1x sales",
+      "horizon": "swing",
+      "sector": "Consumer Cyclical",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-03T15:01:36Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 0.9374,
+        "stopAtr": 2.72,
+        "size": "half"
+      }
     }
   ]
 }
