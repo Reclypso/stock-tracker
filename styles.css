@@ -50,9 +50,12 @@ html {
   scrollbar-width: thin;
   scroll-behavior: smooth;
   scroll-padding-top: var(--snap-pad);
-  scroll-snap-type: y mandatory;
-  overflow-x: hidden;
+  /* Proximity, not mandatory: a mandatory snap on a hero taller than the
+     phone viewport (and on Day Trades, where the hero was the only snap
+     target) trapped the page at the top so the picks never came into view. */
+  scroll-snap-type: y proximity;
   overflow-x: clip;
+  overflow-y: auto;
 }
 
 /* Long expanded trade plans must be readable without snapping back to the card top. */
@@ -72,8 +75,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
-  overflow-x: hidden;
   overflow-x: clip;
+  overflow-y: visible;
 }
 
 ::selection { background: rgba(155, 123, 255, 0.45); color: #fff; }
@@ -407,7 +410,6 @@ button { font: inherit; color: inherit; }
   padding: 34px 20px 28px;
   display: grid;
   gap: 26px;
-  scroll-snap-align: start;
 }
 
 .hero-frame { position: absolute; inset: 0; pointer-events: none; }
@@ -560,7 +562,6 @@ button { font: inherit; color: inherit; }
   padding: 16px 18px 18px;
   display: grid;
   gap: 14px;
-  scroll-snap-align: start;
   border-radius: 16px;
   border: 1px solid var(--line-2);
   background: linear-gradient(170deg, rgba(16, 20, 42, 0.82), rgba(8, 10, 22, 0.86));
@@ -2252,7 +2253,15 @@ button { font: inherit; color: inherit; }
   border-color: rgba(var(--violet-rgb), 0.4);
 }
 
+.feed-panel {
+  overflow: visible;
+  height: auto;
+  min-height: 0;
+}
 .feed-panel[hidden] { display: none !important; }
+/* Hidden tab content must not remain a scroll-snap destination. */
+.feed-panel[hidden],
+.feed-panel[hidden] * { scroll-snap-align: none !important; }
 
 .hero-daytrades .wm-sub { letter-spacing: 0.12em; }
 
