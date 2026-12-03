@@ -1393,6 +1393,85 @@
         "stopAtr": 2.72,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-03-CIBR",
+      "ticker": "CIBR",
+      "company": "First Trust NASDAQ Cybersecurity ETF",
+      "dateCalled": "2026-12-03",
+      "calledAt": "2026-12-03T15:01:56.140Z",
+      "priceAtCall": 110.1,
+      "entryTrigger": 110.5,
+      "side": "long",
+      "type": "macro",
+      "thesis": "Macro: US government post-quantum/encryption mandate. On Dec 2 NSA told national-security system owners to 'immediately accelerate' the move to post-quantum cryptography, and NSA/CISA/ONCD said frontier AI firms disclosed discoveries affecting some cryptography in use; OpenAI, Anthropic, Cloudflare and Google urged organizations to migrate 'as soon as possible'. That turns PQC from a slow compliance project into an urgent budget line across government and enterprise, a multi-quarter spending tailwind for cybersecurity vendors. CIBR (Trend Template 7/7, RS 83) is the diversified way in since single-name tech is at the 3-per-sector cap. Buy on a hold above 110.50; half size (RED regime).",
+      "catalyst": "NSA PQC advisory + NSA/CISA/ONCD joint statement Dec 2 2026; Big Tech encryption warning Dec 3; follow-on federal guidance/procurement (CNSA 2.0) and Q4 cyber earnings late Jan-Feb 2027",
+      "grade": "B",
+      "stop": 101.5,
+      "initialStop": 101.5,
+      "target": 125,
+      "targetBase": 125,
+      "targetBull": 140,
+      "timeframe": "3-6 months",
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Machine rubric B (etf 93/100): Trend Template 7/7, RS 83, 0.5% off 52-week high; ETFs are machine-capped at B. Vet PASS (RED, half size, stop 2.45 ATR).",
+          "sources": []
+        },
+        {
+          "text": "Catalyst: NSA advises immediate transition to post-quantum cryptography (Dec 2); joint NSA/CISA/ONCD statement says AI firms disclosed discoveries affecting some cryptography, no immediate widespread threat but urges expedited upgrades",
+          "sources": [
+            {
+              "title": "NSA press release Dec 2 2026",
+              "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+            },
+            {
+              "title": "CISA joint statement Dec 2 2026",
+              "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+            }
+          ]
+        },
+        {
+          "text": "Confirmation: Reuters reports OpenAI, Anthropic, Cloudflare and Google urged migration 'as soon as possible'; premarket PANW +9%, CRWD +7%, FTNT +6%; bitcoin -13% on the same fears",
+          "sources": [
+            {
+              "title": "Reuters Dec 3 2026",
+              "url": "https://www.reuters.com/5f374b32b07b/business/retail-consumer/us-tech-companies-tell-organizations-migrate-advanced-encryption-as-soon-2026-12-03/"
+            },
+            {
+              "title": "Investing.com premarket movers Dec 3",
+              "url": "https://www.investing.com/news/stock-market-news/premarket-movers-snowflake-five-below-jump-c3ai--american-eagle-fall-5064242"
+            }
+          ]
+        },
+        {
+          "text": "Bear side: day-1 gap (+7.7%, ~+16% since Nov 25), so a 'sell the news' fade back into the gap is plausible; government says no immediate widespread threat; ETF is still technology exposure, stacking on three open Tech picks (FROG, EXLS, TLS) in a RED tape with QQQ below both MAs; Fed hiking cycle pressures software multiples.",
+          "sources": []
+        },
+        {
+          "text": "Risk check: ETF, no dilution/insider/halt risk; ~1.5-3M shares/day, tight spread; +8.8% over 2 sessions (not a chase); stop 101.50 under the Dec 2 high 102.50 (a full gap fill = thesis fail), 2.45 ATR from trigger; options call-heavy (call/put 26.6, Dec 115/118 calls 10-20x OI) = tell only; event risk Fed Dec 9 / CPI Dec 10.",
+          "sources": []
+        }
+      ],
+      "bullTimeframe": "6-12 months",
+      "bullCase": "Formal federal PQC deadlines and emergency funding follow, enterprises pull forward security budgets, and cyber names re-rate like 2020-21",
+      "horizon": "swing",
+      "sector": "ETF: Cybersecurity",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-03T15:01:57Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 3.6769,
+        "stopAtr": 2.45,
+        "size": "half"
+      }
     }
   ]
 }
