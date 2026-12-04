@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T07:53:39.370396-08:00",
+  "updated": "2026-12-04T09:51:40.343099-08:00",
   "sessionDate": "2026-12-04",
   "mode": "check",
   "book": "calls",
@@ -60,13 +60,13 @@
       "priceAtCall": 170.72,
       "risk": "Post-earnings gaps can fade; day range already ran 157-177, so a drop back under 162 means the gap failed.",
       "status": "open",
-      "last": 171.78,
-      "lastAt": "2026-12-04T07:53:39.370396-08:00",
+      "last": 168.695,
+      "lastAt": "2026-12-04T09:51:40.343099-08:00",
       "entry": 170.72,
       "entryAt": "2026-12-03T10:14:29.797135-08:00",
       "entrySession": "2026-12-03",
       "timeStopDate": "2026-12-07",
-      "pnlPct": 0.006208997188378751,
+      "pnlPct": -0.01186152764761017,
       "stopHit": false,
       "targetHit": false
     },
@@ -106,13 +106,13 @@
       "priceAtCall": 37.86,
       "risk": "May never trigger; a muted reaction can mean the contract was already expected.",
       "status": "open",
-      "last": 38.745,
-      "lastAt": "2026-12-04T07:53:39.370396-08:00",
+      "last": 38.715,
+      "lastAt": "2026-12-04T09:51:40.343099-08:00",
       "entry": 38.745,
       "entryAt": "2026-12-04T07:53:39.370396-08:00",
       "entrySession": "2026-12-04",
       "timeStopDate": "2026-12-08",
-      "pnlPct": 0.0,
+      "pnlPct": -0.0007742934572201321,
       "stopHit": false,
       "targetHit": false
     },
@@ -157,13 +157,13 @@
       "priceAtCall": 3.64,
       "risk": "Up about 170% in a week: a reversal can be violent and stops can slip. Lottery size only.",
       "status": "open",
-      "last": 3.3516,
-      "lastAt": "2026-12-04T07:53:39.370396-08:00",
+      "last": 3.5606,
+      "lastAt": "2026-12-04T09:51:40.343099-08:00",
       "entry": 3.6401,
       "entryAt": "2026-12-03T10:14:29.797135-08:00",
       "entrySession": "2026-12-03",
       "timeStopDate": "2026-12-04",
-      "pnlPct": -0.07925606439383537,
+      "pnlPct": -0.021840059339029105,
       "stopHit": false,
       "targetHit": false
     },
@@ -210,8 +210,8 @@
       "priceAtCall": 28.95,
       "risk": "Risk-off tech tape (QQQ about -1.3% premarket on the AI/OpenAI report); CNBC says Q4 guidance only matched consensus, so the gap could fade.",
       "status": "pending",
-      "last": 30.25,
-      "lastAt": "2026-12-04T07:53:39.370396-08:00"
+      "last": 30.935,
+      "lastAt": "2026-12-04T09:51:40.343099-08:00"
     },
     {
       "id": "2026-12-04-PD",
@@ -250,13 +250,13 @@
       "priceAtCall": 16.79,
       "risk": "Revenue is barely growing, so beat-and-raise pops in low-growth software often fade; 17.40 is overhead resistance. Thinner name (about $21M/day).",
       "status": "open",
-      "last": 16.99,
-      "lastAt": "2026-12-04T07:53:39.370396-08:00",
+      "last": 16.53,
+      "lastAt": "2026-12-04T09:51:40.343099-08:00",
       "entry": 16.99,
       "entryAt": "2026-12-04T07:53:39.370396-08:00",
       "entrySession": "2026-12-04",
       "timeStopDate": "2026-12-08",
-      "pnlPct": 0.0,
+      "pnlPct": -0.02707474985285452,
       "stopHit": false,
       "targetHit": false
     },
@@ -298,8 +298,8 @@
       "priceAtCall": 83.91,
       "risk": "Software peers (CRM, NOW, SNOW) are red premarket; the exact beat size is unverified (the source gives no EPS/revenue figures).",
       "status": "pending",
-      "last": 90.44,
-      "lastAt": "2026-12-04T07:53:39.370396-08:00"
+      "last": 89.25,
+      "lastAt": "2026-12-04T09:51:40.343099-08:00"
     },
     {
       "id": "2026-12-04-SNAP",
@@ -336,9 +336,16 @@
       "sizeHintPct": 0.12,
       "priceAtCall": 5.58,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
-      "status": "pending",
-      "last": 5.3799,
-      "lastAt": "2026-12-04T07:53:39.370396-08:00"
+      "status": "open",
+      "last": 5.51,
+      "lastAt": "2026-12-04T09:51:40.343099-08:00",
+      "entry": 5.51,
+      "entryAt": "2026-12-04T09:51:40.343099-08:00",
+      "entrySession": "2026-12-04",
+      "timeStopDate": "2026-12-04",
+      "pnlPct": 0.0,
+      "stopHit": false,
+      "targetHit": false
     },
     {
       "id": "2026-12-04-SOFI",
@@ -376,8 +383,8 @@
       "priceAtCall": 13.295,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 13.0894,
-      "lastAt": "2026-12-04T07:53:39.370396-08:00"
+      "last": 13.035,
+      "lastAt": "2026-12-04T09:51:40.343099-08:00"
     },
     {
       "id": "2026-12-04-VST",
@@ -414,9 +421,16 @@
       "sizeHintPct": 0.12,
       "priceAtCall": 130.14,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
-      "status": "pending",
-      "last": 128.96,
-      "lastAt": "2026-12-04T07:53:39.370396-08:00"
+      "status": "open",
+      "last": 129.82,
+      "lastAt": "2026-12-04T09:51:40.343099-08:00",
+      "entry": 129.82,
+      "entryAt": "2026-12-04T09:51:40.343099-08:00",
+      "entrySession": "2026-12-04",
+      "timeStopDate": "2026-12-04",
+      "pnlPct": 0.0,
+      "stopHit": false,
+      "targetHit": false
     }
   ],
   "closed": [
