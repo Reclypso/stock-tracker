@@ -1,113 +1,113 @@
 {
   "prices": {
     "AAON": {
-      "changePct": -11.11,
+      "changePct": -7.2,
       "prevClose": 84.53,
-      "price": 75.135,
-      "time": "2026-12-04T15:28:08Z"
+      "price": 78.44,
+      "time": "2026-12-04T21:15:00Z"
     },
     "ANF": {
-      "changePct": 2.8,
+      "changePct": 2.92,
       "prevClose": 179.03,
-      "price": 184.0497,
-      "time": "2026-12-04T15:28:08Z"
+      "price": 184.26,
+      "time": "2026-12-04T21:15:00Z"
     },
     "AOUT": {
-      "changePct": -3.23,
+      "changePct": -6.46,
       "prevClose": 20.58,
-      "price": 19.915,
-      "time": "2026-12-04T15:28:08Z"
+      "price": 19.25,
+      "time": "2026-12-04T21:15:00Z"
     },
     "AVNT": {
-      "changePct": 1.17,
+      "changePct": 1.29,
       "prevClose": 46.42,
-      "price": 46.965,
-      "time": "2026-12-04T15:28:08Z"
+      "price": 47.02,
+      "time": "2026-12-04T21:15:00Z"
     },
     "CARL": {
-      "changePct": 1.32,
-      "prevClose": 23.895,
-      "price": 24.21,
-      "time": "2026-12-04T15:28:08Z"
+      "changePct": 7.4,
+      "prevClose": 23.93,
+      "price": 25.7,
+      "time": "2026-12-04T21:15:00Z"
     },
     "CIBR": {
-      "changePct": -0.54,
+      "changePct": 0.32,
       "prevClose": 111.11,
-      "price": 110.505,
-      "time": "2026-12-04T15:28:08Z"
+      "price": 111.47,
+      "time": "2026-12-04T21:15:00Z"
     },
     "CME": {
-      "changePct": 1.91,
+      "changePct": 0.74,
       "prevClose": 317.08,
-      "price": 323.13,
-      "time": "2026-12-04T15:28:08Z"
+      "price": 319.43,
+      "time": "2026-12-04T21:15:00Z"
     },
     "ELF": {
-      "changePct": 2.08,
+      "changePct": -1.08,
       "prevClose": 125.0,
-      "price": 127.595,
-      "time": "2026-12-04T15:28:08Z"
+      "price": 123.655,
+      "time": "2026-12-04T21:15:00Z"
     },
     "EXLS": {
-      "changePct": 2.78,
+      "changePct": 1.7,
       "prevClose": 45.2,
-      "price": 46.455,
-      "time": "2026-12-04T15:28:08Z"
+      "price": 45.97,
+      "time": "2026-12-04T21:15:00Z"
     },
     "FROG": {
-      "changePct": -0.74,
+      "changePct": 2.13,
       "prevClose": 117.6,
-      "price": 116.73,
-      "time": "2026-12-04T15:28:08Z"
+      "price": 120.1,
+      "time": "2026-12-04T21:15:00Z"
     },
     "IBB": {
-      "changePct": 0.48,
+      "changePct": 0.5,
       "prevClose": 227.19,
-      "price": 228.27,
-      "time": "2026-12-04T15:28:08Z"
+      "price": 228.32,
+      "time": "2026-12-04T21:15:00Z"
     },
     "LNG": {
-      "changePct": -1.05,
+      "changePct": 0.36,
       "prevClose": 323.51,
-      "price": 320.105,
-      "time": "2026-12-04T15:28:08Z"
+      "price": 324.665,
+      "time": "2026-12-04T21:15:00Z"
     },
     "SCHD": {
-      "changePct": 1.22,
+      "changePct": 0.45,
       "prevClose": 35.5502,
-      "price": 35.985,
-      "time": "2026-12-04T15:28:08Z"
+      "price": 35.71,
+      "time": "2026-12-04T21:15:00Z"
     },
     "SN": {
-      "changePct": 1.36,
+      "changePct": 1.5,
       "prevClose": 258.72,
-      "price": 262.23,
-      "time": "2026-12-04T15:28:08Z"
+      "price": 262.61,
+      "time": "2026-12-04T21:15:00Z"
     },
     "TLS": {
-      "changePct": 3.59,
+      "changePct": 5.71,
       "prevClose": 9.46,
-      "price": 9.7999,
-      "time": "2026-12-04T15:28:08Z"
+      "price": 10.0,
+      "time": "2026-12-04T21:15:00Z"
     },
     "UPBD": {
-      "changePct": 5.4,
+      "changePct": 4.3,
       "prevClose": 29.06,
-      "price": 30.63,
-      "time": "2026-12-04T15:28:08Z"
+      "price": 30.31,
+      "time": "2026-12-04T21:15:00Z"
     },
     "VNDA": {
-      "changePct": -2.0,
+      "changePct": 2.83,
       "prevClose": 4.24,
-      "price": 4.155,
-      "time": "2026-12-04T15:28:08Z"
+      "price": 4.36,
+      "time": "2026-12-04T21:15:00Z"
     },
     "XERS": {
-      "changePct": 1.23,
+      "changePct": 2.47,
       "prevClose": 18.4827,
-      "price": 18.71,
-      "time": "2026-12-04T15:28:08Z"
+      "price": 18.94,
+      "time": "2026-12-04T21:15:00Z"
     }
   },
-  "updated": "2026-12-04T15:28:08Z"
+  "updated": "2026-12-04T21:15:00Z"
 }
