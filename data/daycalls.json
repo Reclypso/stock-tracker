@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-03T13:06:33.485629-08:00",
-  "sessionDate": "2026-12-03",
-  "mode": "close",
+  "updated": "2026-12-04T05:58:52.437245-08:00",
+  "sessionDate": "2026-12-04",
+  "mode": "add",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -14,7 +14,7 @@
   "overlay": {
     "id": "DOWN-OPEN",
     "title": "Down-open overlay",
-    "active": true,
+    "active": false,
     "threshold": -0.003,
     "spyGapPct": -0.0078,
     "sessionDate": "2026-12-03",
@@ -209,6 +209,127 @@
       "pnlPct": -0.03162001043927365,
       "stopHit": false,
       "targetHit": false
+    },
+    {
+      "id": "2026-12-04-S",
+      "ticker": "S",
+      "name": "SentinelOne",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "A",
+      "tags": [
+        "earnings-beat",
+        "guidance-raise",
+        "gap-and-go",
+        "breakout",
+        "buyback"
+      ],
+      "catalyst": "Q3 FY27 beat (EPS $0.11 vs $0.09, revenue $315M vs $310M), outlook lifted, $300M buyback; Needham PT raised to $35; about +9-13% premarket vs $26.58 close",
+      "thesis": "A beat, a raised outlook and a new buyback push the stock through its 20-day high of 27.66 on a big premarket gap, so post-earnings drift is the play. Buy the 28.40-29.60 zone (premarket range) and give it up to 3 days to reach about 31.8. A move back under 27.30, into the old range below the 27.66 high, means the gap failed.",
+      "sources": [
+        {
+          "title": "CNBC: Stocks making the biggest moves premarket (SentinelOne)",
+          "url": "https://www.cnbc.com/2026/12/04/stocks-moving-the-most-today-live-updates.html"
+        },
+        {
+          "title": "GuruFocus: Why is SentinelOne stock up premarket? Earnings beat and raised outlook",
+          "url": "https://www.gurufocus.com/news/9239886/why-is-sentinelone-s-stock-up-in-premarket-trading-today-earnings-beat-and-raised-outlook"
+        }
+      ],
+      "calledAt": "2026-12-04T05:58:52.437245-08:00",
+      "calledSession": "2026-12-04",
+      "validThrough": "2026-12-04",
+      "entryType": "zone",
+      "entryLow": 28.4,
+      "entryHigh": 29.6,
+      "chasePct": 0.015,
+      "target": 31.8,
+      "stop": 27.3,
+      "targetPct": 0.096551724137931,
+      "stopPct": -0.05862068965517242,
+      "rewardRisk": 1.6470588235294128,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.2,
+      "priceAtCall": 28.95,
+      "risk": "Risk-off tech tape (QQQ about -1.3% premarket on the AI/OpenAI report); CNBC says Q4 guidance only matched consensus, so the gap could fade.",
+      "status": "pending"
+    },
+    {
+      "id": "2026-12-04-PD",
+      "ticker": "PD",
+      "name": "PagerDuty",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "earnings-beat",
+        "guidance-raise",
+        "gap-and-go"
+      ],
+      "catalyst": "Q3 FY27 EPS $0.42 vs $0.36 est, revenue $126M vs $124.2M, record 32% non-GAAP margin; FY27 guide raised to $1.43 EPS / $496.5M revenue midpoints; about +14% premarket vs $14.69 close",
+      "thesis": "Clean beat and raise from a cheap, beaten-down name, with the gap carrying it off the bottom of its 20-day range toward the 17.40 high. Buy the 16.20-17.00 zone and aim for about 17.90 within 3 days. A loss of 15.40 (about half the gap filled) voids it.",
+      "sources": [
+        {
+          "title": "Investing.com: Up +10.6% premarket, this AI-picked software stock crushed Q3 and raised guidance",
+          "url": "https://www.investing.com/news/stock-market-news/up-106-premarket-this-aipicked-software-stock-crushed-q3-and-raised-guidance-5066701"
+        }
+      ],
+      "calledAt": "2026-12-04T05:58:52.437245-08:00",
+      "calledSession": "2026-12-04",
+      "validThrough": "2026-12-04",
+      "entryType": "zone",
+      "entryLow": 16.2,
+      "entryHigh": 17.0,
+      "chasePct": 0.015,
+      "target": 17.9,
+      "stop": 15.4,
+      "targetPct": 0.07831325301204806,
+      "stopPct": -0.07228915662650603,
+      "rewardRisk": 1.08333333333333,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 16.79,
+      "risk": "Revenue is barely growing, so beat-and-raise pops in low-growth software often fade; 17.40 is overhead resistance. Thinner name (about $21M/day).",
+      "status": "pending"
+    },
+    {
+      "id": "2026-12-04-DOCU",
+      "ticker": "DOCU",
+      "name": "Docusign",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "earnings-beat",
+        "guidance-raise",
+        "gap-and-go",
+        "breakout"
+      ],
+      "catalyst": "Q3 beat with 10% revenue growth; full-year revenue and ARR outlook raised; about +7-9% premarket vs $76.72 close",
+      "thesis": "A beat and raise sends the stock gapping above its 20-day high of 83.35, a breakout from the 74-83 range. Buy the 81.50-84.00 zone and give it 3 days to reach about 88.50. A move back under 78.60, deep into the gap, means the breakout failed.",
+      "sources": [
+        {
+          "title": "GuruFocus: Docusign (DOCU) stock jumps 7.3% premarket, Q3 beat and raised outlook",
+          "url": "https://www.gurufocus.com/news/9239908/docusign-docu-stock-jumps-73-premarket-q3-beat-and-raised-outlook"
+        }
+      ],
+      "calledAt": "2026-12-04T05:58:52.437245-08:00",
+      "calledSession": "2026-12-04",
+      "validThrough": "2026-12-04",
+      "entryType": "zone",
+      "entryLow": 81.5,
+      "entryHigh": 84.0,
+      "chasePct": 0.015,
+      "target": 88.5,
+      "stop": 78.6,
+      "targetPct": 0.06948640483383683,
+      "stopPct": -0.050151057401812804,
+      "rewardRisk": 1.385542168674697,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 83.91,
+      "risk": "Software peers (CRM, NOW, SNOW) are red premarket; the exact beat size is unverified (the source gives no EPS/revenue figures).",
+      "status": "pending"
     }
   ],
   "closed": [],
