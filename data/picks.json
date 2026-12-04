@@ -1325,6 +1325,108 @@
         "stopAtr": 2.45,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-04-IBB",
+      "ticker": "IBB",
+      "company": "iShares Biotechnology ETF",
+      "dateCalled": "2026-12-04",
+      "calledAt": "2026-12-04T14:55:39.238Z",
+      "priceAtCall": 227.66,
+      "entryTrigger": 222,
+      "side": "long",
+      "type": "macro",
+      "thesis": "Macro (long-term): rotation out of AI/tech into healthcare with a record biotech M&A floor. With the Fed hiking (Dec 8-9 meeting), the 10-year near 5% and QQQ below both MAs, money has rotated into health care and staples; within that, cap-weighted biotech (Amgen, Vertex, Gilead, Regeneron fund pipelines from earnings) is the strongest lane: IBB is at its highest close since 2021, Trend Template pass, +11.9pp RS vs SPY over 3 months and +35pp over 6 months. Record biopharma M&A ($138.9B in 113 deals through Q3 per J.P. Morgan, then Sanofi-Insmed $41B on Nov 24) and a record FDA approval pace give the group a fundamental bid that does not depend on rate cuts. Don't chase today's new high: buy a pullback to 222 (Dec 2 breakout-gap area / 10-day MA), likely around FOMC (Dec 9) or CPI (Dec 10). Half size (RED regime).",
+      "catalyst": "Ongoing biopharma M&A wave (Sanofi-Insmed Nov 24), FDA approvals pace, defensive rotation; event risk FOMC Dec 8-9 and Nov CPI Dec 10; JPM Healthcare Conference mid-Jan 2027 (deal headlines)",
+      "grade": "B",
+      "stop": 209.5,
+      "initialStop": 209.5,
+      "target": 250,
+      "targetBase": 250,
+      "targetBull": 270,
+      "timeframe": "6-12 months",
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Machine rubric B (etf 93/100); ETFs are machine-capped at B. Trend Template / Stage 2: above rising 50/150/200-day, at 52-week high 229.90 today; ATR(14) 5.69.",
+          "sources": []
+        },
+        {
+          "text": "Macro RS read (swing/scan.py + 100-ETF sweep, Dec 4): leaders are staples (XLP +15pp 3M RS), health care (XLV +12.5pp, IBB +11.9pp, 6M +35pp) and the dollar; laggards are semis (SMH -17pp), gold/silver/miners, uranium, copper and crypto funds (IBIT/ETHA -31pp).",
+          "sources": []
+        },
+        {
+          "text": "Catalyst/confirmation: IBB rose 3.1% to its highest close since at least Oct 2021 on Dec 2, with gains broad across its 242 holdings, not just the top names",
+          "sources": [
+            {
+              "title": "etf.net Dec 2 2026",
+              "url": "https://etf.net/news/ibb-multiyear-high-as-chips-fall-2026-12-02"
+            }
+          ]
+        },
+        {
+          "text": "Record M&A floor: J.P. Morgan counted $138.9B biopharma M&A in 113 deals through Sept (above all of 2025); Sanofi to buy Insmed for $175/share (~$41B) on Nov 24; IBB's cap-weighted large caps are less rate-sensitive than XBI",
+          "sources": [
+            {
+              "title": "Alphio biotech/rates guide",
+              "url": "https://alphio.ai/blog/biotech-stocks-rising-interest-rates-ma-boom-xbi-vs-ibb-guide-2026"
+            },
+            {
+              "title": "The Closing Print biotech outlook",
+              "url": "https://www.theclosingprint.net/2026/10/biotech-sector-outlook/"
+            }
+          ]
+        },
+        {
+          "text": "Macro backdrop: Nov payrolls -6k (vs +86k est), 10-year eased to ~5.03%, dollar fell from a 21-month high; a 25bp hike next week is still priced but 50bp odds faded",
+          "sources": [
+            {
+              "title": "CNBC jobs report Dec 4 2026",
+              "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html"
+            },
+            {
+              "title": "IBD live coverage Dec 4",
+              "url": "https://www.investors.com/news/jobs-report-nov-federal-reserve-dollar-sp-500/"
+            }
+          ]
+        },
+        {
+          "text": "Flow (swing/flow.py, read-only tell): IBB options call-heavy, call/put premium 15.6x ($3.14M calls), no single unusual contract; market DIX 45.4% rising (heavy dark-pool buying), GEX low (19th pct) so wider daily ranges. X mentions for IBB/XBI ~2.6x the 6-day median, no spike/hype.",
+          "sources": []
+        },
+        {
+          "text": "Risk check: liquid 1x ETF (~$450M/day, 1-2c spread on Robinhood), no dilution/insider/halt issues (diversified fund); already ran +14% off the Nov 20 low, so the entry is a pullback trigger at 222 instead of chasing 228-230; stop 209.5 under the Nov 24 breakout gap-day low (209.76) and the 50-day (211.46) = 2.2 ATR from entry; event risk FOMC Dec 9 + CPI Dec 10 (biotech falls ~1.3% per +10bp in the 10-year); BofA flagged health care as crowded in Oct; tracker already has 3 single-name healthcare picks, so this is the fund sleeve, half size.",
+          "sources": [
+            {
+              "title": "BLS CPI schedule",
+              "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+            }
+          ]
+        },
+        {
+          "text": "Why not the others: XLP/VDC Stage 2 at highs but crowded (record staples run, BofA bubble-risk flag) with ~8-13% upside, a downgrade to C is not allowed in RED; UUP reversed on the jobs miss with FOMC binary next week; gold/silver/miners, uranium, copper, crypto funds all below the 200-day; energy and natgas fail Stage 2; leveraged ETFs barred in RED.",
+          "sources": []
+        }
+      ],
+      "baseTimeframe": "6-9 months",
+      "bullTimeframe": "9-15 months",
+      "bullCase": "if the M&A wave continues into JPM Healthcare week and the 10-year falls back below 4.75% as the labor market softens",
+      "horizon": "swing",
+      "sector": "ETF: Biotech",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-04T14:55:41Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 5.59,
+        "stopAtr": 2.24,
+        "size": "half"
+      }
     }
   ]
 }
