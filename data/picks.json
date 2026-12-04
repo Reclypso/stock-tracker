@@ -131,7 +131,7 @@
       "bullTimeframe": "2-3 months",
       "bullCase": "the Q4 report in February beats again and cloud growth stays above 50%",
       "horizon": "swing",
-      "initialStop": 94.0
+      "initialStop": 94
     },
     {
       "id": "2026-11-10-XERS",
@@ -288,7 +288,7 @@
       "thesis": "Medium-term: Telos beat and raised on Nov 9 (record profit since IPO, full-year revenue guide lifted to $198-201M, +20-22%) and the gap has held for 4 days near a new 52-week high. Post-earnings drift toward analyst targets of $9-11 is the play; graded C because it already ran about 55% in 4 days and Q3 revenue grew only 7%.",
       "catalyst": "Q3 2026 beat-and-raise (Nov 9) plus $58M of new Xacta/Information Assurance orders and analyst target raises (B. Riley $11, Needham $9)",
       "grade": "C",
-      "stop": 8.39,
+      "stop": 8.7,
       "target": 9,
       "targetBase": 9,
       "targetBull": 11,
@@ -366,6 +366,15 @@
         },
         {
           "text": "Buzz scan 2026-12-03: TLS mentions spiked on ApeWisdom (13 vs 1 the day before, rank 44 from 656) as the stock jumped ~7% to 9.32 on post-quantum/cyber chatter. Crowded flag: stop raised 7.80 -> 8.18 (2.0x ATR 0.57 under the last price, RED-regime trail).",
+          "sources": [
+            {
+              "title": "ApeWisdom all-stocks",
+              "url": "https://apewisdom.io/api/v1.0/filter/all-stocks"
+            }
+          ]
+        },
+        {
+          "text": "Buzz scan 2026-12-03: TLS mention spike on ApeWisdom (13 mentions vs 1 a day earlier, rank 687 to 40) as it closed .50 (+9%, past the  base target) with no new filing or wire news since Nov 30. Crowded flag: stop tightened from .39 to .70 (about 1.5x ATR --.53, below the Dec 2 close).",
           "sources": [
             {
               "title": "ApeWisdom all-stocks",
