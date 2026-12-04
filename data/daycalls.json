@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-04T05:58:52.437245-08:00",
+  "updated": "2026-12-04T06:43:04.499797-08:00",
   "sessionDate": "2026-12-04",
-  "mode": "add",
+  "mode": "check",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -14,13 +14,13 @@
   "overlay": {
     "id": "DOWN-OPEN",
     "title": "Down-open overlay",
-    "active": false,
+    "active": true,
     "threshold": -0.003,
-    "spyGapPct": -0.0078,
-    "sessionDate": "2026-12-03",
+    "spyGapPct": -0.00675072377499375,
+    "sessionDate": "2026-12-04",
     "note": "Down-open overlay (extra tagged signal, fires on about 1 session in 4): when SPY opens 0.3% or more below its prior close, buy up to 10 liquid stocks that gap 1.5-10% below their own sector ETF and closed down yesterday, and sell at the 12:55 PM PT close. The 0.3% cut was set before the 2022-2026 out-of-sample test and is not retuned. On those days only, the basket averaged +0.35% a trade (confidence range +0.14% to +0.56%). It is not an everyday system, and a random liquid basket on the same days lost.",
     "status": "fired-missed",
-    "detail": "SPY opened 733.10 vs 738.86 prior close (-0.78%): the down-open overlay FIRED today, but this tab launched after the open (about 10:14 AM PT) and SPY had already recovered to 739.37, so no overlay basket was bought. It will be tagged on the next day it fires."
+    "detail": "SPY opened -0.68% vs the prior close: overlay FIRED. Tag overlay names with tag 'down-open-overlay'."
   },
   "open": [
     {
@@ -60,63 +60,13 @@
       "priceAtCall": 170.72,
       "risk": "Post-earnings gaps can fade; day range already ran 157-177, so a drop back under 162 means the gap failed.",
       "status": "open",
-      "last": 168.875,
-      "lastAt": "2026-12-03T13:06:33.485629-08:00",
+      "last": 172.885,
+      "lastAt": "2026-12-04T06:43:04.499797-08:00",
       "entry": 170.72,
       "entryAt": "2026-12-03T10:14:29.797135-08:00",
       "entrySession": "2026-12-03",
       "timeStopDate": "2026-12-07",
-      "pnlPct": -0.010807169634489244,
-      "stopHit": false,
-      "targetHit": false
-    },
-    {
-      "id": "2026-12-03-MU",
-      "ticker": "MU",
-      "name": "Micron Technology",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "B",
-      "tags": [
-        "analyst-upgrade",
-        "momentum"
-      ],
-      "catalyst": "Goldman Sachs upgrades to Buy with a $1,100 target; says DRAM supply stays tight through 2027; stock +6% on the day",
-      "thesis": "Sell-side upgrade plus a memory-shortage thesis on the leading name in the group, trading near the high of day. Buy the 755-768 zone and ride the continuation for up to 3 days. A close back under 731 would void the move.",
-      "sources": [
-        {
-          "title": "CNBC: Micron upgraded to Buy at Goldman Sachs on DRAM tightness",
-          "url": "https://www.cnbc.com/2026/12/03/micron-goldman-sachs-upgrade-buy-dram.html"
-        },
-        {
-          "title": "MarketBeat: Micron upgraded at Goldman Sachs",
-          "url": "https://www.marketbeat.com/instant-alerts/analyst-micron-technology-nasdaq-mu-upgraded-at-the-goldman-sachs-group-2026-12-03/"
-        }
-      ],
-      "calledAt": "2026-12-03T10:14:29.736190-08:00",
-      "calledSession": "2026-12-03",
-      "validThrough": "2026-12-04",
-      "entryType": "zone",
-      "entryLow": 755.0,
-      "entryHigh": 768.0,
-      "chasePct": 0.015,
-      "target": 820.0,
-      "stop": 731.0,
-      "targetPct": 0.07682206172028883,
-      "stopPct": -0.040052527905449775,
-      "rewardRisk": 1.9180327868852458,
-      "maxHoldDays": 3,
-      "sizeHintPct": 0.12,
-      "priceAtCall": 764.11,
-      "risk": "High-priced share (about $764): needs fractional shares on a small account. Already up 6% today, so this is a chase of a leader.",
-      "status": "open",
-      "last": 760.8,
-      "lastAt": "2026-12-03T13:06:33.485629-08:00",
-      "entry": 764.1101,
-      "entryAt": "2026-12-03T10:14:29.797135-08:00",
-      "entrySession": "2026-12-03",
-      "timeStopDate": "2026-12-07",
-      "pnlPct": -0.00433196734344965,
+      "pnlPct": 0.012681583880037373,
       "stopHit": false,
       "targetHit": false
     },
@@ -156,8 +106,8 @@
       "priceAtCall": 37.86,
       "risk": "May never trigger; a muted reaction can mean the contract was already expected.",
       "status": "pending",
-      "last": 37.75,
-      "lastAt": "2026-12-03T13:06:33.485629-08:00"
+      "last": 38.411,
+      "lastAt": "2026-12-04T06:43:04.499797-08:00"
     },
     {
       "id": "2026-12-03-LAES",
@@ -201,7 +151,7 @@
       "risk": "Up about 170% in a week: a reversal can be violent and stops can slip. Lottery size only.",
       "status": "open",
       "last": 3.525,
-      "lastAt": "2026-12-03T13:06:33.485629-08:00",
+      "lastAt": "2026-12-04T06:43:04.499797-08:00",
       "entry": 3.6401,
       "entryAt": "2026-12-03T10:14:29.797135-08:00",
       "entrySession": "2026-12-03",
@@ -252,7 +202,9 @@
       "sizeHintPct": 0.2,
       "priceAtCall": 28.95,
       "risk": "Risk-off tech tape (QQQ about -1.3% premarket on the AI/OpenAI report); CNBC says Q4 guidance only matched consensus, so the gap could fade.",
-      "status": "pending"
+      "status": "pending",
+      "last": 30.63,
+      "lastAt": "2026-12-04T06:43:04.499797-08:00"
     },
     {
       "id": "2026-12-04-PD",
@@ -290,7 +242,9 @@
       "sizeHintPct": 0.12,
       "priceAtCall": 16.79,
       "risk": "Revenue is barely growing, so beat-and-raise pops in low-growth software often fade; 17.40 is overhead resistance. Thinner name (about $21M/day).",
-      "status": "pending"
+      "status": "pending",
+      "last": 17.28,
+      "lastAt": "2026-12-04T06:43:04.499797-08:00"
     },
     {
       "id": "2026-12-04-DOCU",
@@ -329,20 +283,194 @@
       "sizeHintPct": 0.12,
       "priceAtCall": 83.91,
       "risk": "Software peers (CRM, NOW, SNOW) are red premarket; the exact beat size is unverified (the source gives no EPS/revenue figures).",
+      "status": "pending",
+      "last": 91.75,
+      "lastAt": "2026-12-04T06:43:04.499797-08:00"
+    },
+    {
+      "id": "2026-12-04-SNAP",
+      "ticker": "SNAP",
+      "name": "Snap Inc.",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -1.2% (-1.7% below sector ETF XLC) after a down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "SNAP quote page",
+          "url": "https://finance.yahoo.com/quote/SNAP"
+        }
+      ],
+      "calledAt": "2026-12-04T06:43:04.384629-08:00",
+      "calledSession": "2026-12-04",
+      "validThrough": "2026-12-04",
+      "entryType": "zone",
+      "entryLow": 5.51,
+      "entryHigh": 5.57,
+      "chasePct": 0.015,
+      "target": 6.02,
+      "stop": 5.12,
+      "targetPct": 0.08664259927797824,
+      "stopPct": -0.07581227436823101,
+      "rewardRisk": 1.142857142857142,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 5.58,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending"
+    },
+    {
+      "id": "2026-12-04-SOFI",
+      "ticker": "SOFI",
+      "name": "SoFi Technologies",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -1.3% (-2.1% below sector ETF XLF) after a down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "SOFI quote page",
+          "url": "https://finance.yahoo.com/quote/SOFI"
+        }
+      ],
+      "calledAt": "2026-12-04T06:43:04.384629-08:00",
+      "calledSession": "2026-12-04",
+      "validThrough": "2026-12-04",
+      "entryType": "zone",
+      "entryLow": 13.24,
+      "entryHigh": 13.38,
+      "chasePct": 0.015,
+      "target": 14.45,
+      "stop": 12.31,
+      "targetPct": 0.08564988730277978,
+      "stopPct": -0.0751314800901578,
+      "rewardRisk": 1.1399999999999988,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 13.295,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending"
+    },
+    {
+      "id": "2026-12-04-VST",
+      "ticker": "VST",
+      "name": "Vistra Corp.",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -2.5% (-3.0% below sector ETF XLU) after a down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "VST quote page",
+          "url": "https://finance.yahoo.com/quote/VST"
+        }
+      ],
+      "calledAt": "2026-12-04T06:43:04.384629-08:00",
+      "calledSession": "2026-12-04",
+      "validThrough": "2026-12-04",
+      "entryType": "zone",
+      "entryLow": 129.75,
+      "entryHigh": 131.05,
+      "chasePct": 0.015,
+      "target": 141.53,
+      "stop": 120.67,
+      "targetPct": 0.08535276073619635,
+      "stopPct": -0.0746165644171779,
+      "rewardRisk": 1.14388489208633,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 130.14,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending"
     }
   ],
-  "closed": [],
+  "closed": [
+    {
+      "id": "2026-12-03-MU",
+      "ticker": "MU",
+      "name": "Micron Technology",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "analyst-upgrade",
+        "momentum"
+      ],
+      "catalyst": "Goldman Sachs upgrades to Buy with a $1,100 target; says DRAM supply stays tight through 2027; stock +6% on the day",
+      "thesis": "Sell-side upgrade plus a memory-shortage thesis on the leading name in the group, trading near the high of day. Buy the 755-768 zone and ride the continuation for up to 3 days. A close back under 731 would void the move.",
+      "sources": [
+        {
+          "title": "CNBC: Micron upgraded to Buy at Goldman Sachs on DRAM tightness",
+          "url": "https://www.cnbc.com/2026/12/03/micron-goldman-sachs-upgrade-buy-dram.html"
+        },
+        {
+          "title": "MarketBeat: Micron upgraded at Goldman Sachs",
+          "url": "https://www.marketbeat.com/instant-alerts/analyst-micron-technology-nasdaq-mu-upgraded-at-the-goldman-sachs-group-2026-12-03/"
+        }
+      ],
+      "calledAt": "2026-12-03T10:14:29.736190-08:00",
+      "calledSession": "2026-12-03",
+      "validThrough": "2026-12-04",
+      "entryType": "zone",
+      "entryLow": 755.0,
+      "entryHigh": 768.0,
+      "chasePct": 0.015,
+      "target": 820.0,
+      "stop": 731.0,
+      "targetPct": 0.07682206172028883,
+      "stopPct": -0.040052527905449775,
+      "rewardRisk": 1.9180327868852458,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 764.11,
+      "risk": "High-priced share (about $764): needs fractional shares on a small account. Already up 6% today, so this is a chase of a leader.",
+      "status": "stopped",
+      "last": 719.725,
+      "lastAt": "2026-12-04T06:41:26.259272-08:00",
+      "entry": 764.1101,
+      "entryAt": "2026-12-03T10:14:29.797135-08:00",
+      "entrySession": "2026-12-03",
+      "timeStopDate": "2026-12-07",
+      "pnlPct": -0.058087309669117015,
+      "stopHit": true,
+      "targetHit": false,
+      "exitReason": "stop",
+      "exitAt": "2026-12-04T06:41:26.259272-08:00",
+      "exit": 719.725,
+      "daysHeld": 2
+    }
+  ],
   "stats": {
-    "closedCount": 0,
+    "closedCount": 1,
     "noFillCount": 0,
     "winCount": 0,
-    "winRatePct": null,
-    "avgPnlPct": null,
+    "winRatePct": 0.0,
+    "avgPnlPct": -0.058087309669117015,
     "avgWinPct": null,
-    "avgLossPct": null,
-    "sumPnlPct": 0.0,
-    "avgDaysHeld": null,
-    "byGrade": {}
+    "avgLossPct": -0.058087309669117015,
+    "sumPnlPct": -0.058087309669117015,
+    "avgDaysHeld": 2.0,
+    "byGrade": {
+      "B": {
+        "n": 1,
+        "winRatePct": 0.0,
+        "avgPnlPct": -0.058087309669117015
+      }
+    }
   }
 }
