@@ -1,107 +1,113 @@
 {
   "prices": {
     "AAON": {
-      "changePct": -8.56,
+      "changePct": -11.11,
       "prevClose": 84.53,
-      "price": 77.295,
-      "time": "2026-12-04T14:56:10Z"
+      "price": 75.135,
+      "time": "2026-12-04T15:28:08Z"
     },
     "ANF": {
-      "changePct": 1.91,
+      "changePct": 2.8,
       "prevClose": 179.03,
-      "price": 182.45,
-      "time": "2026-12-04T14:56:10Z"
+      "price": 184.0497,
+      "time": "2026-12-04T15:28:08Z"
     },
     "AOUT": {
-      "changePct": 0.32,
+      "changePct": -3.23,
       "prevClose": 20.58,
-      "price": 20.645,
-      "time": "2026-12-04T14:56:10Z"
+      "price": 19.915,
+      "time": "2026-12-04T15:28:08Z"
     },
     "AVNT": {
-      "changePct": 0.17,
+      "changePct": 1.17,
       "prevClose": 46.42,
-      "price": 46.5,
-      "time": "2026-12-04T14:56:10Z"
+      "price": 46.965,
+      "time": "2026-12-04T15:28:08Z"
     },
     "CARL": {
-      "changePct": 1.24,
+      "changePct": 1.32,
       "prevClose": 23.895,
-      "price": 24.1918,
-      "time": "2026-12-04T14:56:10Z"
+      "price": 24.21,
+      "time": "2026-12-04T15:28:08Z"
     },
     "CIBR": {
-      "changePct": 0.16,
+      "changePct": -0.54,
       "prevClose": 111.11,
-      "price": 111.29,
-      "time": "2026-12-04T14:56:10Z"
+      "price": 110.505,
+      "time": "2026-12-04T15:28:08Z"
     },
     "CME": {
-      "changePct": 1.72,
+      "changePct": 1.91,
       "prevClose": 317.08,
-      "price": 322.53,
-      "time": "2026-12-04T14:56:10Z"
+      "price": 323.13,
+      "time": "2026-12-04T15:28:08Z"
+    },
+    "ELF": {
+      "changePct": 2.08,
+      "prevClose": 125.0,
+      "price": 127.595,
+      "time": "2026-12-04T15:28:08Z"
     },
     "EXLS": {
-      "changePct": 2.79,
+      "changePct": 2.78,
       "prevClose": 45.2,
-      "price": 46.46,
-      "time": "2026-12-04T14:56:10Z"
+      "price": 46.455,
+      "time": "2026-12-04T15:28:08Z"
     },
     "FROG": {
-      "changePct": 1.72,
+      "changePct": -0.74,
       "prevClose": 117.6,
-      "price": 119.62,
-      "time": "2026-12-04T14:56:10Z"
+      "price": 116.73,
+      "time": "2026-12-04T15:28:08Z"
     },
     "IBB": {
-      "changePct": 0.27,
+      "changePct": 0.48,
       "prevClose": 227.19,
-      "price": 227.805,
-      "time": "2026-12-04T14:56:10Z"
+      "price": 228.27,
+      "time": "2026-12-04T15:28:08Z"
     },
     "LNG": {
-      "changePct": -1.3,
+      "changePct": -1.05,
       "prevClose": 323.51,
-      "price": 319.295,
-      "time": "2026-12-04T14:56:10Z"
+      "price": 320.105,
+      "time": "2026-12-04T15:28:08Z"
     },
     "SCHD": {
-      "changePct": 1.01,
+      "changePct": 1.22,
       "prevClose": 35.5502,
-      "price": 35.9101,
-      "time": "2026-12-04T14:56:10Z"
+      "price": 35.985,
+      "time": "2026-12-04T15:28:08Z"
     },
     "SN": {
-      "changePct": 1.48,
+      "changePct": 1.36,
       "prevClose": 258.72,
-      "price": 262.56,
-      "time": "2026-12-04T14:56:10Z"
+      "price": 262.23,
+      "time": "2026-12-04T15:28:08Z"
     },
     "TLS": {
-      "changePct": 5.81,
-      "prevClose": 9.4275,
-      "price": 9.975,
-      "time": "2026-12-04T14:56:10Z"
+      "changePct": 3.59,
+      "prevClose": 9.46,
+      "price": 9.7999,
+      "time": "2026-12-04T15:28:08Z"
     },
     "UPBD": {
-      "changePct": 4.09,
+      "changePct": 5.4,
       "prevClose": 29.06,
-      "price": 30.25,
-      "time": "2026-12-04T14:56:10Z"
+      "price": 30.63,
+      "time": "2026-12-04T15:28:08Z"
     },
     "VNDA": {
-      "changePct": -1.65,
+      "changePct": -2.0,
       "prevClose": 4.24,
-      "price": 4.17,
-      "time": "2026-12-04T14:56:10Z"
+      "price": 4.155,
+      "time": "2026-12-04T15:28:08Z"
     },
     "XERS": {
-      "changePct": 0.04,
+      "changePct": 1.23,
       "prevClose": 18.4827,
-      "price": 18.4901,
-      "time": "2026-12-04T14:56:10Z"
+      "price": 18.71,
+      "time": "2026-12-04T15:28:08Z"
     }
   },
-  "updated": "2026-12-04T14:56:10Z"
+  "updated": "2026-12-04T15:28:08Z"
 }
