@@ -1427,6 +1427,83 @@
         "stopAtr": 2.24,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-04-ELF",
+      "ticker": "ELF",
+      "company": "e.l.f. Beauty",
+      "dateCalled": "2026-12-04",
+      "calledAt": "2026-12-04T15:27:42.309Z",
+      "priceAtCall": 127.62,
+      "entryTrigger": 128.5,
+      "side": "long",
+      "type": "long",
+      "thesis": "Long-term compounder/inflection (1-3 yr): e.l.f. Beauty posted its 31st straight quarter of sales growth, Q2 FY27 net sales +51% to $520.8M (organic ~+35%), adj. EBITDA +86% to 24% margin, and raised FY27 guidance to +22-24% sales and adj. EPS $3.82-3.86. The rhode acquisition is beating earnout thresholds and launched in Sephora Europe; international sales +165%. Stock is breaking to a new 52-week high (128.31) in Stage 2 while the tape is RED. Machine rubric B (85). Buy only above 128.50; half size (RED regime).",
+      "catalyst": "Q2 FY27 beat-and-raise (Nov 4 2026); rhode international rollout; Q3 FY27 earnings ~Feb 3 2027 (company guided Q3 growth above the 7-10% 2H range)",
+      "grade": "B",
+      "stop": 114,
+      "initialStop": 114,
+      "target": 165,
+      "targetBase": 165,
+      "targetBull": 255,
+      "timeframe": "6-36 months",
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Machine rubric B (compounder 85/100): Trend Template 7/7, RS 87, revenue and EPS accelerating 2+ quarters, clean balance sheet (net debt/EBITDA 2.1x, current ratio 2.6, shares +0.8% y/y); A blocked by quality (GAAP ROE 7%, op margin 9% after rhode deal costs/earnout charges). 50-day 111.6, 200-day 84.8; at the 52-week high 128.31.",
+          "sources": []
+        },
+        {
+          "text": "Q2 FY27: net sales +51% to $520.8M, gross margin 71% (+160 bp), adj. EBITDA $123.4M (+86%), adj. EPS $1.21; FY27 sales guide raised to $2.003-2.029B (+22-24%) from +18-20%, adj. EPS $3.82-3.86 from $3.50-3.55",
+          "sources": [
+            {
+              "title": "e.l.f. 8-K Ex.99.1 Nov 4 2026",
+              "url": "https://www.sec.gov/Archives/edgar/data/1600033/000160003326000048/q22027er-991.htm"
+            }
+          ]
+        },
+        {
+          "text": "Call: organic sales ~+35%, U.S. +25%, international +165%; rhode record launch in Sephora Europe; organic FY27 guide raised to +9-11% from +6-7%; Q3 growth guided above the 7-10% 2H range, Q4 below",
+          "sources": [
+            {
+              "title": "Digital Commerce 360 Nov 10 2026",
+              "url": "https://www.digitalcommerce360.com/2026/11/10/e-l-f-beauty-q2-sales-grow-51-as-it-embraces-digital-platforms/"
+            }
+          ]
+        },
+        {
+          "text": "Bear side: 2H growth decelerates sharply to +7-10% as rhode laps (Q4 below that range); ~33x the FY27 adj. EPS guide is not cheap; GAAP profit is thin (Q2 GAAP EPS $0.50) because of rhode earnout fair-value charges ($17.7M in Q2); beauty is trend-driven and Ulta/Target shelf space can shift; consumer slowdown in a RED tape.",
+          "sources": []
+        },
+        {
+          "text": "Risk check: no S-1/S-3/424B or equity raise in 90d (EDGAR); insider sales ~$9.6M in 90d, mostly 10b5-1 ($218k discretionary) = soft risk; Nov 12 8-K only names the CAO as principal accounting officer, CFO stays; ~1.4M shares/day, tight spread; ATR ~$5.9, stop 114 sits under the Dec 1 breakout-day low (114.02) ~2.4 ATR below the trigger; up ~23% from the Nov 25 low (100.16) so buy only on the breakout, no chase; next earnings ~Feb 3 2027; flow tell: call-heavy options ($1.1M calls vs $17k puts, no unusual contracts), FINRA short-sale ratio 52%.",
+          "sources": [
+            {
+              "title": "EDGAR filings index ELF",
+              "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001600033&type=&dateb=&owner=include&count=40"
+            }
+          ]
+        }
+      ],
+      "baseTimeframe": "6-12 months",
+      "bullTimeframe": "2-3 years",
+      "bullCase": "if sales keep compounding ~20%/yr with rhode and international, and adj. EBITDA margin climbs from ~21% toward mid-20s, EPS roughly doubles from the FY27 $3.84 guide and the stock retakes and clears its 2024 highs",
+      "horizon": "swing",
+      "sector": "Consumer Defensive",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-04T15:27:44Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 5.9074,
+        "stopAtr": 2.45,
+        "size": "half"
+      }
     }
   ]
 }
