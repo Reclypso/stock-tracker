@@ -552,7 +552,7 @@
       "id": "2026-11-27-ANF",
       "ticker": "ANF",
       "company": "Abercrombie & Fitch",
-      "dateCalled": "2026-11-27",
+      "dateCalled": "2026-12-05",
       "calledAt": "2026-11-27T16:56:38.179Z",
       "priceAtCall": 184.55,
       "entryTrigger": 186,
@@ -561,7 +561,7 @@
       "thesis": "Medium-term: day-3 held earnings gap (+13.1% on 4.5x volume, 11/24) on a Stage 2 / Trend Template retailer now breaking to a 52-week high; record Q3 sales and a raised FY outlook set up post-earnings drift.",
       "catalyst": "Q3 FY26 beat + raised FY guide (11/24/2026), ongoing $500M+ buybacks",
       "grade": "B",
-      "stop": 164.5,
+      "stop": 165.2,
       "initialStop": 164.5,
       "target": 210,
       "targetBase": 210,
@@ -596,6 +596,15 @@
             {
               "title": "EDGAR Form 144 filings 11/27/2026",
               "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001018840&type=144"
+            }
+          ]
+        },
+        {
+          "text": "Buzz scan 12/5: ANF is on StockTwits trending after its post-earnings run (crowded/late flag per GUIDE 5g). X chatter is not spiking (27 posts/day vs 35 median, 0.8x); ApeWisdom shows no Reddit spike. Stop tightened 164.50 -> 165.20 = 2.0x ATR (9.49) under the 12/4 close 184.17, matching the RED-regime trail. Hype check: no coordinated push seen; trending follows real Q3 beat-and-raise news.",
+          "sources": [
+            {
+              "title": "StockTwits trending",
+              "url": "https://stocktwits.com/sentiment/trending"
             }
           ]
         }
