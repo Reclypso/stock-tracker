@@ -1524,6 +1524,83 @@
         "stopAtr": 2.45,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-07-XLV",
+      "ticker": "XLV",
+      "company": "Health Care Select Sector SPDR ETF",
+      "dateCalled": "2026-12-07",
+      "calledAt": "2026-12-07T14:51:35.405Z",
+      "priceAtCall": 185.69,
+      "entryTrigger": 186.6,
+      "side": "long",
+      "type": "macro",
+      "thesis": "Macro (long-term): healthcare is the leading sector of the AI-to-defensives rotation. With the Fed set to hike again Dec 9 (10y ~5%, 10y real yield +30bp in 20 sessions) and SPY/QQQ below both MAs, money keeps leaving long-duration tech for profitable, rate-insensitive growth. XLV (top-RS S&P sector: +11% 3M, +22% 6M, +24pp vs SPY over 6M) now passes the Trend Template 7/7 after clearing the Dec 3 watchlist trigger (184.75), and has built a 180.5-186.5 base after the Nov 18-20 shakeout. Buy a close above 186.60 (base high); half size (RED regime). Distinct from open IBB (biotech) and SCHD (dividend value): XLV is ~37% pharma, ~17% providers, plus devices.",
+      "catalyst": "FOMC Dec 9 + CPI Dec 10 (rate-shock tape favors defensives); 2027 sector EPS growth ~22% (LSEG); five straight months of US healthcare ETP inflows",
+      "grade": "B",
+      "stop": 178.4,
+      "initialStop": 178.4,
+      "target": 198,
+      "targetBase": 198,
+      "targetBull": 212,
+      "timeframe": "3-6 months",
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Healthcare has been the best US and European sector since the June semiconductor peak; S&P healthcare +~20% to records; BlackRock: 5 straight months of US healthcare ETP inflows; 2027 sector EPS growth seen at 22%.",
+          "sources": [
+            {
+              "title": "Reuters via Investing.com, Dec 7 2026",
+              "url": "https://www.investing.com/news/stock-market-news/healthcare-stocks-prove-an-antidote-to-tech-tremors-5069940"
+            }
+          ]
+        },
+        {
+          "text": "Macro: Fed expected to hike 25bp to 4.00-4.25% on Dec 9 despite -6k November payrolls; CPI Dec 10; S&P -1.5%/Nasdaq-100 -2.6% Friday on AI worries (Nvidia filing delay, OpenAI revenue miss reports) while Europe held up on healthcare/staples.",
+          "sources": [
+            {
+              "title": "Saxo Market Quick Take, Dec 7 2026",
+              "url": "https://www.home.saxo/en-mena/content/articles/macro/market-quick-take--markets-begin-week-on-the-defensive--7-december-2026-07122026"
+            }
+          ]
+        },
+        {
+          "text": "Tape: stock-bot swing/scan.py 2026-12-07 - XLV RS vs SPY +16.5pp 3M / +23.6pp 6M (top sector), above 50d (+3.4%) and 200d (+14.5%), 3.6% under the 52w high 192.32; engine.rubric B (83/100, TT 7/7, setup tight; ETFs capped at B). Options flow call-heavy (call/put premium 13x, no unusual contracts).",
+          "sources": []
+        },
+        {
+          "text": "Risk: XLV is concentrated (Lilly ~17%, J&J ~10%, AbbVie ~8%, top 10 ~60%) and the sector trades near 20x forward, a decade high; Medicare/drug-pricing headlines hit it -6% in the week to Nov 20.",
+          "sources": [
+            {
+              "title": "Intellectia: Healthcare stocks in the AI sell-off",
+              "url": "https://intellectia.ai/blog/healthcare-stocks-ai-sell-off-safe-haven-pharma-biotech-2026"
+            }
+          ]
+        },
+        {
+          "text": "Risk check: fund, no dilution/insider issues; ~$2B/day volume, 1c-5c spread; not leveraged; run-up modest (+4.8% off Dec 1 low, 3.6% below high); ATR ~3.5 (1.9%), stop 178.40 sits under the Nov 24 base low (179.27) at ~2.3 ATR from the trigger (meets RED 2xATR trail); event risk FOMC Dec 9 / CPI Dec 10 and drug-pricing headlines (low GEX = wider ranges, so half size); healthcare overlap with open IBB/SCHD noted; X chatter organic, no spike (~50-100 posts/day).",
+          "sources": []
+        }
+      ],
+      "baseTimeframe": "3-6 months",
+      "bullTimeframe": "6-12 months",
+      "bullCase": "AI unwind continues into 2027 while healthcare EPS growth accelerates to ~22% as expected, pushing XLV to new highs well above the Nov 5 peak of 192.32",
+      "horizon": "swing",
+      "sector": "ETF: Health Care",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-07T14:51:36Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 3.5001,
+        "stopAtr": 2.34,
+        "size": "half"
+      }
     }
   ]
 }
