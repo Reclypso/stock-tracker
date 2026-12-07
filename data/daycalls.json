@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-07T05:59:07.073835-08:00",
+  "updated": "2026-12-07T06:40:56.664249-08:00",
   "sessionDate": "2026-12-07",
-  "mode": "add",
+  "mode": "check",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -14,13 +14,13 @@
   "overlay": {
     "id": "DOWN-OPEN",
     "title": "Down-open overlay",
-    "active": false,
+    "active": true,
     "threshold": -0.003,
-    "spyGapPct": -0.00675072377499375,
-    "sessionDate": "2026-12-04",
+    "spyGapPct": -0.004491264696187325,
+    "sessionDate": "2026-12-07",
     "note": "Down-open overlay (extra tagged signal, fires on about 1 session in 4): when SPY opens 0.3% or more below its prior close, buy up to 10 liquid stocks that gap 1.5-10% below their own sector ETF and closed down yesterday, and sell at the 12:55 PM PT close. The 0.3% cut was set before the 2022-2026 out-of-sample test and is not retuned. On those days only, the basket averaged +0.35% a trade (confidence range +0.14% to +0.56%). It is not an everyday system, and a random liquid basket on the same days lost.",
     "status": "fired-missed",
-    "detail": "SPY opened -0.68% vs the prior close: overlay FIRED. Tag overlay names with tag 'down-open-overlay'."
+    "detail": "SPY opened -0.45% vs the prior close: overlay FIRED. Tag overlay names with tag 'down-open-overlay'."
   },
   "open": [
     {
@@ -60,13 +60,13 @@
       "priceAtCall": 170.72,
       "risk": "Post-earnings gaps can fade; day range already ran 157-177, so a drop back under 162 means the gap failed.",
       "status": "open",
-      "last": 169.58,
-      "lastAt": "2026-12-04T13:06:27.698045-08:00",
+      "last": 172.601,
+      "lastAt": "2026-12-07T06:40:56.664249-08:00",
       "entry": 170.72,
       "entryAt": "2026-12-03T10:14:29.797135-08:00",
       "entrySession": "2026-12-03",
       "timeStopDate": "2026-12-07",
-      "pnlPct": -0.006677600749765644,
+      "pnlPct": 0.011018041237113474,
       "stopHit": false,
       "targetHit": false
     },
@@ -106,13 +106,13 @@
       "priceAtCall": 37.86,
       "risk": "May never trigger; a muted reaction can mean the contract was already expected.",
       "status": "open",
-      "last": 38.81,
-      "lastAt": "2026-12-04T13:06:27.698045-08:00",
+      "last": 38.88,
+      "lastAt": "2026-12-07T06:40:56.664249-08:00",
       "entry": 38.745,
       "entryAt": "2026-12-04T07:53:39.370396-08:00",
       "entrySession": "2026-12-04",
       "timeStopDate": "2026-12-08",
-      "pnlPct": 0.001677635823977397,
+      "pnlPct": 0.0034843205574914826,
       "stopHit": false,
       "targetHit": false
     },
@@ -153,13 +153,13 @@
       "priceAtCall": 16.79,
       "risk": "Revenue is barely growing, so beat-and-raise pops in low-growth software often fade; 17.40 is overhead resistance. Thinner name (about $21M/day).",
       "status": "open",
-      "last": 15.55,
-      "lastAt": "2026-12-04T13:06:27.698045-08:00",
+      "last": 16.356,
+      "lastAt": "2026-12-07T06:40:56.664249-08:00",
       "entry": 16.99,
       "entryAt": "2026-12-04T07:53:39.370396-08:00",
       "entrySession": "2026-12-04",
       "timeStopDate": "2026-12-08",
-      "pnlPct": -0.08475573866980568,
+      "pnlPct": -0.03731606827545597,
       "stopHit": false,
       "targetHit": false
     },
@@ -199,57 +199,15 @@
       "priceAtCall": 106.8,
       "risk": "Up about 20% in a week, so it is extended; a broad tech sell-off could drag it under the day's low.",
       "status": "open",
-      "last": 108.81,
-      "lastAt": "2026-12-04T13:06:27.698045-08:00",
+      "last": 107.8,
+      "lastAt": "2026-12-07T06:40:56.664249-08:00",
       "entry": 106.835,
       "entryAt": "2026-12-04T09:52:57.560630-08:00",
       "entrySession": "2026-12-04",
       "timeStopDate": "2026-12-08",
-      "pnlPct": 0.018486451069406273,
+      "pnlPct": 0.009032620395937663,
       "stopHit": false,
       "targetHit": false
-    },
-    {
-      "id": "2026-12-07-LNG",
-      "ticker": "LNG",
-      "name": "Cheniere Energy",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "B",
-      "tags": [
-        "index-add",
-        "gap-and-go",
-        "breakout"
-      ],
-      "catalyst": "S&P Dow Jones Indices (Dec 4, after the close) adds Cheniere to the S&P 500, effective before the open Dec 21; stock +4.7% after hours Friday, about +3.6% premarket at 336.35 vs 324.61 close",
-      "thesis": "Forced index-fund buying into the Dec 18 rebalance close gives a reason for the gap to hold, and premarket (333-339) sits above the Dec 2 high of 329.94, so it is a breakout to new highs. Buy the 332-338 zone and give it up to 3 days. A drop back under 322 (gap fully filled, under Friday's close) voids the setup.",
-      "sources": [
-        {
-          "title": "S&P Dow Jones Indices: Cheniere Energy and Roivant Sciences set to join S&P 500",
-          "url": "https://press.spglobal.com/2026-12-04-Cheniere-Energy-and-Roivant-Sciences-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600"
-        },
-        {
-          "title": "PrimeXBT: Cheniere and Roivant set to join S&P 500 (LNG +4.7% after hours)",
-          "url": "https://primexbt.com/news/cheniere-energy-and-roivant-sciences-set-to-join-sp-500-in-quarterly-rebalance/"
-        }
-      ],
-      "calledAt": "2026-12-07T05:59:07.073835-08:00",
-      "calledSession": "2026-12-07",
-      "validThrough": "2026-12-07",
-      "entryType": "zone",
-      "entryLow": 332.0,
-      "entryHigh": 338.0,
-      "chasePct": 0.015,
-      "target": 349.0,
-      "stop": 322.0,
-      "targetPct": 0.04179104477611939,
-      "stopPct": -0.03880597014925369,
-      "rewardRisk": 1.0769230769230769,
-      "maxHoldDays": 3,
-      "sizeHintPct": 0.12,
-      "priceAtCall": 336.35,
-      "risk": "Index-add pops often fade after day one as arbs sell into the gap; weak tape (Nasdaq futures about -1.1%).",
-      "status": "pending"
     },
     {
       "id": "2026-12-07-LLY",
@@ -291,7 +249,406 @@
       "sizeHintPct": 0.12,
       "priceAtCall": 1439.21,
       "risk": "Sell-the-news on Innovation Day; more GI side effects and dysesthesia were reported; about $1,440 a share needs fractional shares; a mega-cap may not move 3%.",
-      "status": "pending"
+      "status": "pending",
+      "last": 1414.04,
+      "lastAt": "2026-12-07T06:40:56.664249-08:00"
+    },
+    {
+      "id": "2026-12-07-WULF",
+      "ticker": "WULF",
+      "name": "TeraWulf Inc.",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -5.6% (-1.7% below sector ETF SMH) after a -14.5% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "WULF quote page",
+          "url": "https://finance.yahoo.com/quote/WULF"
+        }
+      ],
+      "calledAt": "2026-12-07T06:40:49.015711-08:00",
+      "calledSession": "2026-12-07",
+      "validThrough": "2026-12-07",
+      "entryType": "zone",
+      "entryLow": 10.36,
+      "entryHigh": 10.46,
+      "chasePct": 0.015,
+      "target": 11.24,
+      "stop": 9.681,
+      "targetPct": 0.07973102785782893,
+      "stopPct": -0.07002881844380415,
+      "rewardRisk": 1.1385459533607667,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 10.08,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending",
+      "last": 10.045,
+      "lastAt": "2026-12-07T06:40:56.664249-08:00"
+    },
+    {
+      "id": "2026-12-07-CLS",
+      "ticker": "CLS",
+      "name": "Celestica Inc.",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -5.8% (-3.9% below sector ETF XLK) after a -10.9% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "CLS quote page",
+          "url": "https://finance.yahoo.com/quote/CLS"
+        }
+      ],
+      "calledAt": "2026-12-07T06:40:49.015711-08:00",
+      "calledSession": "2026-12-07",
+      "validThrough": "2026-12-07",
+      "entryType": "zone",
+      "entryLow": 192.32,
+      "entryHigh": 194.25,
+      "chasePct": 0.015,
+      "target": 208.75,
+      "stop": 179.75,
+      "targetPct": 0.08001138215588388,
+      "stopPct": -0.07002612722146051,
+      "rewardRisk": 1.1425932766900633,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 187.7,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending",
+      "last": 186.98,
+      "lastAt": "2026-12-07T06:40:56.664249-08:00"
+    },
+    {
+      "id": "2026-12-07-NBIS",
+      "ticker": "NBIS",
+      "name": "Nebius Group N.V.",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -5.1% (-3.3% below sector ETF XLK) after a -11.5% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "NBIS quote page",
+          "url": "https://finance.yahoo.com/quote/NBIS"
+        }
+      ],
+      "calledAt": "2026-12-07T06:40:49.015711-08:00",
+      "calledSession": "2026-12-07",
+      "validThrough": "2026-12-07",
+      "entryType": "zone",
+      "entryLow": 95.94,
+      "entryHigh": 96.9,
+      "chasePct": 0.015,
+      "target": 104.13,
+      "stop": 89.67,
+      "targetPct": 0.07996266334785318,
+      "stopPct": -0.07000622277535784,
+      "rewardRisk": 1.1422222222222214,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 95.08,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending",
+      "last": 95.605,
+      "lastAt": "2026-12-07T06:40:56.664249-08:00"
+    },
+    {
+      "id": "2026-12-07-AXTI",
+      "ticker": "AXTI",
+      "name": "AXT Inc.",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -7.1% (-3.2% below sector ETF SMH) after a -11.3% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "AXTI quote page",
+          "url": "https://finance.yahoo.com/quote/AXTI"
+        }
+      ],
+      "calledAt": "2026-12-07T06:40:49.015711-08:00",
+      "calledSession": "2026-12-07",
+      "validThrough": "2026-12-07",
+      "entryType": "zone",
+      "entryLow": 33.91,
+      "entryHigh": 34.25,
+      "chasePct": 0.015,
+      "target": 36.81,
+      "stop": 31.69,
+      "targetPct": 0.08010563380281699,
+      "stopPct": -0.07012910798122063,
+      "rewardRisk": 1.1422594142259446,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 32.43,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending",
+      "last": 32.4799,
+      "lastAt": "2026-12-07T06:40:56.664249-08:00"
+    },
+    {
+      "id": "2026-12-07-CRWV",
+      "ticker": "CRWV",
+      "name": "CoreWeave, Inc.",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -3.9% (-2.1% below sector ETF XLK) after a -12.2% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "CRWV quote page",
+          "url": "https://finance.yahoo.com/quote/CRWV"
+        }
+      ],
+      "calledAt": "2026-12-07T06:40:49.015711-08:00",
+      "calledSession": "2026-12-07",
+      "validThrough": "2026-12-07",
+      "entryType": "zone",
+      "entryLow": 45.83,
+      "entryHigh": 46.29,
+      "chasePct": 0.015,
+      "target": 49.74,
+      "stop": 42.84,
+      "targetPct": 0.07989578810247511,
+      "stopPct": -0.06990881458966558,
+      "rewardRisk": 1.1428571428571432,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 45.825,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending",
+      "last": 45.8225,
+      "lastAt": "2026-12-07T06:40:56.664249-08:00"
+    },
+    {
+      "id": "2026-12-07-CRDO",
+      "ticker": "CRDO",
+      "name": "Credo Technology Group",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -5.1% (-3.2% below sector ETF XLK) after a -10.0% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "CRDO quote page",
+          "url": "https://finance.yahoo.com/quote/CRDO"
+        }
+      ],
+      "calledAt": "2026-12-07T06:40:49.015711-08:00",
+      "calledSession": "2026-12-07",
+      "validThrough": "2026-12-07",
+      "entryType": "zone",
+      "entryLow": 96.55,
+      "entryHigh": 97.53,
+      "chasePct": 0.015,
+      "target": 104.8,
+      "stop": 90.25,
+      "targetPct": 0.07996702390766708,
+      "stopPct": -0.0699711459192085,
+      "rewardRisk": 1.142857142857145,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 95.825,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending",
+      "last": 95.54,
+      "lastAt": "2026-12-07T06:40:56.664249-08:00"
+    },
+    {
+      "id": "2026-12-07-COHR",
+      "ticker": "COHR",
+      "name": "Coherent Corp.",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -7.1% (-3.2% below sector ETF SMH) after a -9.5% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "COHR quote page",
+          "url": "https://finance.yahoo.com/quote/COHR"
+        }
+      ],
+      "calledAt": "2026-12-07T06:40:49.015711-08:00",
+      "calledSession": "2026-12-07",
+      "validThrough": "2026-12-07",
+      "entryType": "zone",
+      "entryLow": 225.81,
+      "entryHigh": 228.08,
+      "chasePct": 0.015,
+      "target": 245.1,
+      "stop": 211.06,
+      "targetPct": 0.0799973561876226,
+      "stopPct": -0.06999493269294321,
+      "rewardRisk": 1.1429021089077753,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 223.6601,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending",
+      "last": 224.43,
+      "lastAt": "2026-12-07T06:40:56.664249-08:00"
+    },
+    {
+      "id": "2026-12-07-AEHR",
+      "ticker": "AEHR",
+      "name": "Aehr Test Systems",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -6.6% (-2.7% below sector ETF SMH) after a -10.1% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "AEHR quote page",
+          "url": "https://finance.yahoo.com/quote/AEHR"
+        }
+      ],
+      "calledAt": "2026-12-07T06:40:49.015711-08:00",
+      "calledSession": "2026-12-07",
+      "validThrough": "2026-12-07",
+      "entryType": "zone",
+      "entryLow": 47.81,
+      "entryHigh": 48.29,
+      "chasePct": 0.015,
+      "target": 51.89,
+      "stop": 44.69,
+      "targetPct": 0.07991675338189386,
+      "stopPct": -0.06992715920915715,
+      "rewardRisk": 1.1428571428571441,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 46.88,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending",
+      "last": 46.92,
+      "lastAt": "2026-12-07T06:40:56.664249-08:00"
+    },
+    {
+      "id": "2026-12-07-ALM",
+      "ticker": "ALM",
+      "name": "Almonty Industries Inc.",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -3.9% (-2.8% below sector ETF XME) after a -9.8% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "ALM quote page",
+          "url": "https://finance.yahoo.com/quote/ALM"
+        }
+      ],
+      "calledAt": "2026-12-07T06:40:49.015711-08:00",
+      "calledSession": "2026-12-07",
+      "validThrough": "2026-12-07",
+      "entryType": "zone",
+      "entryLow": 7.028,
+      "entryHigh": 7.099,
+      "chasePct": 0.015,
+      "target": 7.629,
+      "stop": 6.569,
+      "targetPct": 0.0800594606073477,
+      "stopPct": -0.07000778650810502,
+      "rewardRisk": 1.143579373104147,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 7.07,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "open",
+      "last": 7.08,
+      "lastAt": "2026-12-07T06:40:56.664249-08:00",
+      "entry": 7.08,
+      "entryAt": "2026-12-07T06:40:56.664249-08:00",
+      "entrySession": "2026-12-07",
+      "timeStopDate": "2026-12-07",
+      "pnlPct": 0.0,
+      "stopHit": false,
+      "targetHit": false
+    },
+    {
+      "id": "2026-12-07-AAOI",
+      "ticker": "AAOI",
+      "name": "Applied Optoelectronics",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -5.4% (-1.5% below sector ETF SMH) after a -10.2% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "AAOI quote page",
+          "url": "https://finance.yahoo.com/quote/AAOI"
+        }
+      ],
+      "calledAt": "2026-12-07T06:40:49.015711-08:00",
+      "calledSession": "2026-12-07",
+      "validThrough": "2026-12-07",
+      "entryType": "zone",
+      "entryLow": 36.93,
+      "entryHigh": 37.31,
+      "chasePct": 0.015,
+      "target": 40.09,
+      "stop": 34.52,
+      "targetPct": 0.08001077586206895,
+      "stopPct": -0.07004310344827591,
+      "rewardRisk": 1.1423076923076911,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 35.52,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending",
+      "last": 35.52,
+      "lastAt": "2026-12-07T06:40:56.664249-08:00"
     }
   ],
   "closed": [
@@ -685,11 +1042,58 @@
       "exitReason": "no-fill",
       "exitAt": "2026-12-04T13:06:12.281007-08:00",
       "pnlPct": null
+    },
+    {
+      "id": "2026-12-07-LNG",
+      "ticker": "LNG",
+      "name": "Cheniere Energy",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "index-add",
+        "gap-and-go",
+        "breakout"
+      ],
+      "catalyst": "S&P Dow Jones Indices (Dec 4, after the close) adds Cheniere to the S&P 500, effective before the open Dec 21; stock +4.7% after hours Friday, about +3.6% premarket at 336.35 vs 324.61 close",
+      "thesis": "Forced index-fund buying into the Dec 18 rebalance close gives a reason for the gap to hold, and premarket (333-339) sits above the Dec 2 high of 329.94, so it is a breakout to new highs. Buy the 332-338 zone and give it up to 3 days. A drop back under 322 (gap fully filled, under Friday's close) voids the setup.",
+      "sources": [
+        {
+          "title": "S&P Dow Jones Indices: Cheniere Energy and Roivant Sciences set to join S&P 500",
+          "url": "https://press.spglobal.com/2026-12-04-Cheniere-Energy-and-Roivant-Sciences-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600"
+        },
+        {
+          "title": "PrimeXBT: Cheniere and Roivant set to join S&P 500 (LNG +4.7% after hours)",
+          "url": "https://primexbt.com/news/cheniere-energy-and-roivant-sciences-set-to-join-sp-500-in-quarterly-rebalance/"
+        }
+      ],
+      "calledAt": "2026-12-07T05:59:07.073835-08:00",
+      "calledSession": "2026-12-07",
+      "validThrough": "2026-12-07",
+      "entryType": "zone",
+      "entryLow": 332.0,
+      "entryHigh": 338.0,
+      "chasePct": 0.015,
+      "target": 349.0,
+      "stop": 322.0,
+      "targetPct": 0.04179104477611939,
+      "stopPct": -0.03880597014925369,
+      "rewardRisk": 1.0769230769230769,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 336.35,
+      "risk": "Index-add pops often fade after day one as arbs sell into the gap; weak tape (Nasdaq futures about -1.1%).",
+      "status": "invalidated",
+      "last": 318.71,
+      "lastAt": "2026-12-07T06:39:13.388934-08:00",
+      "exitReason": "invalidated",
+      "exitAt": "2026-12-07T06:39:13.388934-08:00",
+      "pnlPct": null
     }
   ],
   "stats": {
     "closedCount": 4,
-    "noFillCount": 4,
+    "noFillCount": 5,
     "winCount": 0,
     "winRatePct": 0.0,
     "avgPnlPct": -0.04034201529081463,
