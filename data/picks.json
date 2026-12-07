@@ -1615,7 +1615,7 @@
       "thesis": "Unconfirmed Tier-1 rumor: Bloomberg (Dec 4) reports Samsung in advanced talks to buy Modexus for ~$15B cash, announcement possibly this week. At ~$199 the stock prices roughly even odds; a signed deal near the reported value would mean ~$280/share (rough estimate from share count, could be lower if $15B includes debt). Denial or collapse = exit.",
       "catalyst": "Samsung/Modexus definitive agreement (Samsung must update the Korea Exchange by Jan 6, 2027)",
       "grade": "Lottery",
-      "stop": 172,
+      "stop": 178.8,
       "initialStop": 172,
       "target": 245,
       "targetBase": 245,
@@ -1663,6 +1663,19 @@
             {
               "title": "SEC EDGAR filings",
               "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000067347&type=&dateb=&owner=include&count=40"
+            }
+          ]
+        },
+        {
+          "text": "Buzz scan 12/7 1:20 PT: MOD is on StockTwits trending (crowded merger-rumor trade, Samsung said 'nothing finalized', update due by Jan 6). Crowded-name rule: stop tightened from 172 to 178.8 (2.0x ATR 10.58 under the 200 trigger, RED trail). Price ~189 at check.",
+          "sources": [
+            {
+              "title": "Investing.com: Modexus jumps on reported Samsung deal",
+              "url": "https://www.investing.com/news/stock-market-news/modexus-shares-jump-53-in-overnight-trading-on-reported-15-billion-samsung-deal-5070047"
+            },
+            {
+              "title": "EDAILY: Samsung says nothing finalized",
+              "url": "https://en.edaily.co.kr/news/eda202612075550/"
             }
           ]
         }
