@@ -1601,6 +1601,87 @@
         "stopAtr": 2.34,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-07-MOD",
+      "ticker": "MOD",
+      "company": "Modexus Solutions (formerly Modine)",
+      "dateCalled": "2026-12-07",
+      "calledAt": "2026-12-07T15:02:59.815Z",
+      "priceAtCall": 199.48,
+      "entryTrigger": 200,
+      "side": "long",
+      "type": "lottery",
+      "thesis": "Unconfirmed Tier-1 rumor: Bloomberg (Dec 4) reports Samsung in advanced talks to buy Modexus for ~$15B cash, announcement possibly this week. At ~$199 the stock prices roughly even odds; a signed deal near the reported value would mean ~$280/share (rough estimate from share count, could be lower if $15B includes debt). Denial or collapse = exit.",
+      "catalyst": "Samsung/Modexus definitive agreement (Samsung must update the Korea Exchange by Jan 6, 2027)",
+      "grade": "Lottery",
+      "stop": 172,
+      "initialStop": 172,
+      "target": 245,
+      "targetBase": 245,
+      "targetBull": 280,
+      "timeframe": "1-5 weeks",
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Bloomberg (Tier 1) says Samsung is finalizing a ~$15B all-cash deal; UNCONFIRMED, no definitive agreement",
+          "sources": [
+            {
+              "title": "Investing.com/Reuters recap of Bloomberg report",
+              "url": "https://www.investing.com/news/stock-market-news/modexus-shares-jump-53-in-overnight-trading-on-reported-15-billion-samsung-deal-5070047"
+            }
+          ]
+        },
+        {
+          "text": "Samsung told the Korea Exchange 'nothing has been finalized' and will disclose again by Jan 6, 2027, so talks are acknowledged, not denied",
+          "sources": [
+            {
+              "title": "Edaily",
+              "url": "https://en.edaily.co.kr/news/eda202612075550/"
+            }
+          ]
+        },
+        {
+          "text": "Data-center cooling revenue +95% y/y to $439.7M last quarter; pure-play after the Gentherm spin",
+          "sources": [
+            {
+              "title": "Investing.com",
+              "url": "https://www.investing.com/news/stock-market-news/why-is-modine-manufacturing-stock-surging-today-93CH-5070302"
+            }
+          ]
+        },
+        {
+          "text": "Call-heavy options flow (Dec 220/230 calls, ~6.9x call/put premium), a share-trade tell only; X mentions spiking 196x (crowded/late)",
+          "sources": []
+        },
+        {
+          "text": "Risk check: no S-3/424B/ATM in 90d (EDGAR), shares +0.2% y/y, one Form 144 (Sep 10) + routine Form 4s; large liquid float; already +39% from $142.59 so LATE, kept as Lottery/half size; stop $172 = 2.65x ATR; if talks fail stock likely falls back toward $140s (gap risk through stop). Machine grade C (Stage 4 trend), downgraded to Lottery as an unconfirmed binary.",
+          "sources": [
+            {
+              "title": "SEC EDGAR filings",
+              "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000067347&type=&dateb=&owner=include&count=40"
+            }
+          ]
+        }
+      ],
+      "bullCase": "a signed all-cash deal near the reported $15B",
+      "horizon": "fast",
+      "sector": "Industrials",
+      "eventDate": "2027-01-06",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-07T15:03:01Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": null,
+        "peadException": false,
+        "atr14": 10.5763,
+        "stopAtr": 2.65,
+        "size": "half"
+      }
     }
   ]
 }
