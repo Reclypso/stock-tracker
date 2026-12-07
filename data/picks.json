@@ -203,7 +203,18 @@
       "bullTimeframe": "2-3 months",
       "bullCase": "Recorlev keeps growing fast and more analysts lift targets toward the new $1B-by-2030 outlook",
       "horizon": "swing",
-      "initialStop": 14
+      "initialStop": 14,
+      "partials": [
+        {
+          "date": "2026-12-04",
+          "fraction": 0.333,
+          "price": 18.94,
+          "returnPct": 21.49,
+          "rule": "base target / +2R",
+          "basis": "close"
+        }
+      ],
+      "trimmed": true
     },
     {
       "id": "2026-11-11-CARL",
@@ -215,7 +226,7 @@
       "thesis": "Medium-term: Q3 beat-and-raise (revenue +65% y/y, FY26 guide raised to $78-80M) gapped the AI-personalized spine surgery company to a new 52-week high above $17.23, holding well above the $15.92 open, with a wave of analyst target raises ($22-26). Graded C, not B, because it still loses money (~$7M/quarter adj. EBITDA burn) and has an effective universal S-3 shelf plus routine insider Form 144 sales, so an offering into strength is possible.",
       "catalyst": "Q3 2026 beat-and-raise (Nov 10 after close) and analyst PT raises; next: Q4/2027 guidance early 2027, new aprevo Lumbar Bi-lateral Posterior launch, higher CMS inpatient reimbursement since Oct 1",
       "grade": "C",
-      "stop": 20.98,
+      "stop": 22.64,
       "target": 21.5,
       "targetBase": 21.5,
       "targetBull": 26,
@@ -288,7 +299,7 @@
       "thesis": "Medium-term: Telos beat and raised on Nov 9 (record profit since IPO, full-year revenue guide lifted to $198-201M, +20-22%) and the gap has held for 4 days near a new 52-week high. Post-earnings drift toward analyst targets of $9-11 is the play; graded C because it already ran about 55% in 4 days and Q3 revenue grew only 7%.",
       "catalyst": "Q3 2026 beat-and-raise (Nov 9) plus $58M of new Xacta/Information Assurance orders and analyst target raises (B. Riley $11, Needham $9)",
       "grade": "C",
-      "stop": 8.7,
+      "stop": 8.86,
       "target": 9,
       "targetBase": 9,
       "targetBull": 11,
