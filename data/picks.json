@@ -1695,6 +1695,91 @@
         "stopAtr": 2.65,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-08-IBN",
+      "ticker": "IBN",
+      "company": "ICICI Bank Ltd (ADR)",
+      "dateCalled": "2026-12-08",
+      "calledAt": "2026-12-08T14:56:45.981Z",
+      "priceAtCall": 37.61,
+      "entryTrigger": 37.85,
+      "side": "long",
+      "type": "macro",
+      "thesis": "Macro (long-term): India rotation + RBI-hike margin tailwind. While US tech breaks down (SPY/QQQ below both MAs, RED regime), India's largest private bank is the top-RS macro leader on the scan (+30% 3M, +34pp vs SPY, TT 7/7). RBI surprised with a 50bp repo hike to 6.00% on Dec 4 and raised FY27 GDP to 7.5%; ~57% of ICICI's domestic loans are externally benchmarked, so yields reprice faster than deposits -> NIM expansion from Q3FY27. Record November FPI inflows went mostly into financials. Buy a close above 37.85 (clears the 2-week 36.3-37.8 base / ATH); half size (RED).",
+      "catalyst": "RBI 50bp hike Dec 4 (NIM expansion from Q3FY27); record Nov FPI inflows; Q3FY27 results ~mid/late Jan 2027",
+      "grade": "B",
+      "stop": 35.9,
+      "initialStop": 35.9,
+      "target": 44,
+      "targetBase": 44,
+      "targetBull": 50,
+      "timeframe": "6-12 months",
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "RBI hiked repo 50bp to 6.00% (vs 25bp expected) on Dec 4 and lifted FY27 GDP to 7.5%; ICICI hit an all-time high of Rs1,681 on Dec 8; analysts see NIM expansion from Q3FY27 as loan yields reprice faster than deposits.",
+          "sources": [
+            {
+              "title": "Business Standard, Dec 8 2026",
+              "url": "https://www.business-standard.com/markets/news/bank-stocks-shine-icici-bank-hits-new-peak-boi-maha-bank-at-52-wk-highs-126120800284_1.html"
+            }
+          ]
+        },
+        {
+          "text": "Q2FY27: NII +18% y/y, PAT +20% y/y; ADR +19.7% Nov 4-Dec 4 on record FPI inflows into Indian financials; ~57% of loans externally benchmarked.",
+          "sources": [
+            {
+              "title": "Tickeron, Dec 5 2026",
+              "url": "https://tickeron.com/blogs/icici-bank-ibn-is-up-19-7-in-a-month-reading-the-flows-the-rbi-and-the-fundamentals-55514/"
+            },
+            {
+              "title": "ET Now, Dec 8 2026",
+              "url": "https://www.etnownews.com/markets/icici-bank-shares-rise-to-fresh-52-week-high-should-investors-buy-sell-hold-this-large-private-banking-stock-experts-decode-article-156633830"
+            }
+          ]
+        },
+        {
+          "text": "Tape: stock-bot macro scan 2026-12-08 - IBN RS vs SPY +34pp 3M (top macro/regional leader; INDA +14pp); engine.rubric B 71/100 (TT 7/7, quality pass, setup tight 0.4% off high; A blocked by RS rank 77 and balance-sheet data); flow.py call-heavy (c/p 6.7, no unusual contracts), FINRA short-sale ratio 39%.",
+          "sources": []
+        },
+        {
+          "text": "Macro backdrop: Fed expected to hike 25bp to 4.00-4.25% on Dec 9 (2027 dots in focus), CPI Dec 10; dollar at a 21-month high - a hawkish surprise is the main risk to EM ADRs.",
+          "sources": [
+            {
+              "title": "Saxo Market Quick Take, Dec 8 2026",
+              "url": "https://www.home.saxo/en-gb/content/articles/macro/market-quick-take--risk-sentiment-trying-to-recover-from-tuesday-dip--8-december-2026-08122026"
+            },
+            {
+              "title": "MarketPulse FOMC playbook",
+              "url": "https://www.marketpulse.com/markets/fomc-december-2026-trading-playbook-fed-rate-hike-and-2027-dot-plot-in-focus/"
+            }
+          ]
+        },
+        {
+          "text": "Risk check: mega-cap bank ADR (~$135B, ~7M ADRs/day, tight spread), no offerings/dilution, foreign issuer so no Form 4 insider data, no halts/reverse splits; already run +20% in a month and ~18% above the 50-day (entry only on a base breakout, half size); stop 35.90 under the Dec 1 low/late-Nov base = ~2.5x ATR; event risk: FOMC Dec 9, CPI Dec 10, rupee/dollar swings, Q3 results mid/late Jan; not a duplicate.",
+          "sources": []
+        }
+      ],
+      "baseTimeframe": "6-12 months",
+      "bullTimeframe": "12-24 months",
+      "bullCase": "Loan growth stays ~30% while NIM widens after the RBI hike and FPI money keeps rotating from US AI/tech into India financials; a re-rating toward the bank's high-teens ROE puts the ADR in the high 40s to 50.",
+      "horizon": "swing",
+      "sector": "Financial",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-08T14:56:47Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 0.7694,
+        "stopAtr": 2.53,
+        "size": "half"
+      }
     }
   ]
 }
