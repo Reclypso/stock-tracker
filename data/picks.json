@@ -1789,6 +1789,93 @@
         "stopAtr": 2.53,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-08-MGNI",
+      "ticker": "MGNI",
+      "company": "Magnite",
+      "dateCalled": "2026-12-08",
+      "calledAt": "2026-12-08T17:01:37.585Z",
+      "priceAtCall": 30.44,
+      "entryTrigger": 31.1,
+      "side": "long",
+      "type": "swing",
+      "thesis": "Medium-term: largest independent sell-side ad platform breaking to new highs out of a 4-week base on 2.5x volume; CTV contribution ex-TAC +39% y/y, guidance raised, Yospace DAI deal adds to the full-stack CTV story. Half size (RED tape).",
+      "catalyst": "Breakout above 52-week high after Q3 beat/raise; Yospace acquisition (closes early Jan 2027); Q4 report ~Feb 24, 2027",
+      "grade": "B",
+      "stop": 28.3,
+      "initialStop": 28.3,
+      "target": 38,
+      "targetBase": 38,
+      "targetBull": 46,
+      "timeframe": "2 weeks to 3 months",
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Q3 2026: revenue $204.2M +14% y/y, contribution ex-TAC $200.6M +20% (above $188-192M guide), CTV $105.4M +39%, adj. EBITDA +46% at 42% margin; FY26 outlook raised on every metric; FY27 top line ex-political seen >15%",
+          "sources": [
+            {
+              "title": "Magnite Q3 2026 release",
+              "url": "https://investor.magnite.com/news-releases/news-release-details/magnite-reports-third-quarter-2026-results"
+            }
+          ]
+        },
+        {
+          "text": "Dec 8, 2026: agreed to buy Yospace (server-side dynamic ad insertion) from RTL Deutschland, terms not disclosed, close early Jan 2027; RTL signs a new multi-year deal",
+          "sources": [
+            {
+              "title": "Magnite press release",
+              "url": "https://www.magnite.com/press/magnite-to-acquire-yospace-adding-leading-dynamic-ad-insertion-technology-to-its-full-stack-ctv-platform/"
+            }
+          ]
+        },
+        {
+          "text": "Tape: Dec 7 close 30.25 (+4.8%) on 6.1M shares (~2.5x the 50-day average of 2.4M), clearing the Nov 13 base high of 29.78; Trend Template 7/7, RS rank 91, rubric swing B 83; Dec 8 intraday high 31.07 is the trigger reference",
+          "sources": [
+            {
+              "title": "Stock price history",
+              "url": "https://stockanalysis.com/stocks/mgni/history/"
+            }
+          ]
+        },
+        {
+          "text": "Analyst: Craig-Hallum kept Buy, raised target to $35 (Dec 3). Options flow is call-heavy (call/put premium about 14.5x), used only as a tell",
+          "sources": [
+            {
+              "title": "Benzinga via Finnhub",
+              "url": "https://www.benzinga.com/m-a/26/12/63947007/magnite-bets-on-global-streaming-advertising-with-yospace-acquisition"
+            }
+          ]
+        },
+        {
+          "text": "Risk check: no S-1/S-3/424B or ATM in 90 days (EDGAR); net debt/EBITDA 0.1x, share count -1.5% y/y; HEAVY insider selling: Form 144s for about $7.5M since Nov 9 (CFO David Day 5 filings, CEO Sean Buckley $0.83M on Dec 7), all option-exercise/RSU stock, so it's a soft risk; no halts or reverse splits; liquid (~2.4M sh/day, $4.4B cap); +241% over 1 yr but only about 2% over the pivot, not a day-0 chase; stop 28.30 under the Dec 2-4 lows = 2.1x ATR(14) of 1.35; next earnings ~Feb 24, 2027 is inside the window; 2027 is lapping a heavy political-ad year (total growth guided ~10%); RED market, so half size and a 2x ATR trail",
+          "sources": [
+            {
+              "title": "SEC EDGAR filings",
+              "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001595974&type=&dateb=&owner=include&count=40"
+            }
+          ]
+        }
+      ],
+      "baseTimeframe": "4-8 weeks",
+      "bullTimeframe": "2-3 months",
+      "bullCase": "Q4 CTV beats the 33-36% growth guide and 2027 outlook (15%+ ex-political) is raised in February; Google ad-tech remedies send more share to independent SSPs",
+      "horizon": "swing",
+      "sector": "Communication Services",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-08T17:01:38Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 1.3124,
+        "stopAtr": 2.13,
+        "size": "half"
+      }
     }
   ]
 }
