@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-08T11:49:13.528899-08:00",
+  "updated": "2026-12-08T13:10:56.510307-08:00",
   "sessionDate": "2026-12-08",
-  "mode": "check",
+  "mode": "close",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -23,99 +23,6 @@
     "detail": "SPY opened +0.23% vs the prior close: overlay did not fire (needs -0.30% or lower)."
   },
   "open": [
-    {
-      "id": "2026-12-03-TTEK",
-      "ticker": "TTEK",
-      "name": "Tetra Tech",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "B",
-      "tags": [
-        "contract-win",
-        "breakout"
-      ],
-      "catalyst": "$1.4B, eight-year NASA logistics contract (BPA) announced",
-      "thesis": "Large multi-year government award for a mid-cap, but the stock is only +0.6% so far, so the news is not yet priced in. Buy only on a break above today's high of 38.45, with a chase limit of 1.5%. Targets a push to the low 40s within 3 days.",
-      "sources": [
-        {
-          "title": "Investing.com: Tetra Tech stock ticks higher on $1.4B NASA logistics contract",
-          "url": "https://www.investing.com/news/stock-market-news/tetra-tech-stock-ticks-higher-on-14b-nasa-logistics-contract-5064982"
-        }
-      ],
-      "calledAt": "2026-12-03T10:14:29.736190-08:00",
-      "calledSession": "2026-12-03",
-      "validThrough": "2026-12-04",
-      "entryType": "breakout",
-      "entryLow": 38.45,
-      "entryHigh": 38.45,
-      "chasePct": 0.015,
-      "target": 40.4,
-      "stop": 36.6,
-      "targetPct": 0.050715214564369226,
-      "stopPct": -0.04811443433029916,
-      "rewardRisk": 1.0540540540540508,
-      "maxHoldDays": 3,
-      "sizeHintPct": 0.12,
-      "priceAtCall": 37.86,
-      "risk": "May never trigger; a muted reaction can mean the contract was already expected.",
-      "status": "open",
-      "last": 37.8,
-      "lastAt": "2026-12-08T11:49:13.528899-08:00",
-      "entry": 38.745,
-      "entryAt": "2026-12-04T07:53:39.370396-08:00",
-      "entrySession": "2026-12-04",
-      "timeStopDate": "2026-12-08",
-      "pnlPct": -0.024390243902439046,
-      "stopHit": false,
-      "targetHit": false
-    },
-    {
-      "id": "2026-12-04-PD",
-      "ticker": "PD",
-      "name": "PagerDuty",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "B",
-      "tags": [
-        "earnings-beat",
-        "guidance-raise",
-        "gap-and-go"
-      ],
-      "catalyst": "Q3 FY27 EPS $0.42 vs $0.36 est, revenue $126M vs $124.2M, record 32% non-GAAP margin; FY27 guide raised to $1.43 EPS / $496.5M revenue midpoints; about +14% premarket vs $14.69 close",
-      "thesis": "Clean beat and raise from a cheap, beaten-down name, with the gap carrying it off the bottom of its 20-day range toward the 17.40 high. Buy the 16.20-17.00 zone and aim for about 17.90 within 3 days. A loss of 15.40 (about half the gap filled) voids it.",
-      "sources": [
-        {
-          "title": "Investing.com: Up +10.6% premarket, this AI-picked software stock crushed Q3 and raised guidance",
-          "url": "https://www.investing.com/news/stock-market-news/up-106-premarket-this-aipicked-software-stock-crushed-q3-and-raised-guidance-5066701"
-        }
-      ],
-      "calledAt": "2026-12-04T05:58:52.437245-08:00",
-      "calledSession": "2026-12-04",
-      "validThrough": "2026-12-04",
-      "entryType": "zone",
-      "entryLow": 16.2,
-      "entryHigh": 17.0,
-      "chasePct": 0.015,
-      "target": 17.9,
-      "stop": 15.4,
-      "targetPct": 0.07831325301204806,
-      "stopPct": -0.07228915662650603,
-      "rewardRisk": 1.08333333333333,
-      "maxHoldDays": 3,
-      "sizeHintPct": 0.12,
-      "priceAtCall": 16.79,
-      "risk": "Revenue is barely growing, so beat-and-raise pops in low-growth software often fade; 17.40 is overhead resistance. Thinner name (about $21M/day).",
-      "status": "open",
-      "last": 17.33,
-      "lastAt": "2026-12-08T11:49:13.528899-08:00",
-      "entry": 16.99,
-      "entryAt": "2026-12-04T07:53:39.370396-08:00",
-      "entrySession": "2026-12-04",
-      "timeStopDate": "2026-12-08",
-      "pnlPct": 0.02001177163037071,
-      "stopHit": false,
-      "targetHit": false
-    },
     {
       "id": "2026-12-07-LLY",
       "ticker": "LLY",
@@ -157,13 +64,13 @@
       "priceAtCall": 1439.21,
       "risk": "Sell-the-news on Innovation Day; more GI side effects and dysesthesia were reported; about $1,440 a share needs fractional shares; a mega-cap may not move 3%.",
       "status": "open",
-      "last": 1428.01,
-      "lastAt": "2026-12-08T11:49:13.528899-08:00",
+      "last": 1423.28,
+      "lastAt": "2026-12-08T13:10:56.510307-08:00",
       "entry": 1426.5023,
       "entryAt": "2026-12-07T09:55:36.313286-08:00",
       "entrySession": "2026-12-07",
       "timeStopDate": "2026-12-09",
-      "pnlPct": 0.0010569208335660107,
+      "pnlPct": -0.002258881741725949,
       "stopHit": false,
       "targetHit": false
     },
@@ -208,64 +115,15 @@
       "priceAtCall": 83.9,
       "risk": "Selling pressure into the 86.7 52-week high; homebuilder weakness (TOL miss) could weigh on construction-linked names.",
       "status": "open",
-      "last": 83.32,
-      "lastAt": "2026-12-08T11:49:13.528899-08:00",
+      "last": 83.79,
+      "lastAt": "2026-12-08T13:10:56.510307-08:00",
       "entry": 83.755,
       "entryAt": "2026-12-08T06:39:43.943771-08:00",
       "entrySession": "2026-12-08",
       "timeStopDate": "2026-12-10",
-      "pnlPct": -0.005193719777923711,
+      "pnlPct": 0.0004178854993732717,
       "stopHit": false,
       "targetHit": false
-    },
-    {
-      "id": "2026-12-08-SAIL",
-      "ticker": "SAIL",
-      "name": "SailPoint",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "B",
-      "tags": [
-        "earnings-beat",
-        "guidance-raise",
-        "analyst-upgrade",
-        "breakout"
-      ],
-      "catalyst": "Fiscal Q3: ARR +25% to $1.30B, SaaS ARR +37%, AI-driven ARR above $120M (beat its $100M FY target early); FY27 ARR guide raised $10M; FBN ($20 to $30), BTIG ($25 to $30) and Baird ($25 to $30) raised price targets",
-      "thesis": "A beat-and-raise with same-day target hikes to $30 from three firms, on about 2.7x normal volume, and the cybersecurity group is up about 6% today. The stock is holding a tight 26.0-26.9 midday range under its 26.93 high of day, with the 27.86 52-week high (Dec 3) just above. Buy a break above 26.95 (chase cap about 27.35), aiming for the 52-week high and then 28.20. A drop under 25.70, below the midday range and the morning's higher lows, invalidates it.",
-      "sources": [
-        {
-          "title": "SailPoint fiscal Q3 2027 results (company press release)",
-          "url": "https://investor.sailpoint.com/static-files/3788f914-efa7-4824-baf8-e326d9d83de7"
-        },
-        {
-          "title": "Investing.com: FBN Securities raises SailPoint target to $30 from $20",
-          "url": "https://www.investing.com/news/analyst-ratings/sailpoint-stock-price-target-raised-to-30-by-fbn-securities-on-strong-arr-beat-93CH-5074337"
-        },
-        {
-          "title": "Investing.com: Why is SailPoint stock surging today? (Baird, Mizuho target hikes)",
-          "url": "https://www.investing.com/news/stock-market-news/why-is-sailpoint-stock-surging-today-93CH-5073573"
-        }
-      ],
-      "calledAt": "2026-12-08T10:02:16.061325-08:00",
-      "calledSession": "2026-12-08",
-      "validThrough": "2026-12-08",
-      "entryType": "breakout",
-      "entryLow": 26.95,
-      "entryHigh": 26.95,
-      "chasePct": 0.015,
-      "target": 28.2,
-      "stop": 25.7,
-      "targetPct": 0.04638218923933213,
-      "stopPct": -0.04638218923933213,
-      "rewardRisk": 1.0,
-      "maxHoldDays": 3,
-      "sizeHintPct": 0.12,
-      "priceAtCall": 26.53,
-      "risk": "May not break 26.93 today; FBN flagged weaker billings and a cut to FY27 free-cash-flow guidance, and a director sold shares Dec 3.",
-      "status": "pending",
-      "last": 26.05,
-      "lastAt": "2026-12-08T11:49:13.528899-08:00"
     },
     {
       "id": "2026-12-08-UNFI",
@@ -307,13 +165,13 @@
       "priceAtCall": 55.38,
       "risk": "Sales fell 0.8% and the outlook was only reaffirmed, not raised; share volume is only about average, and the 57.02 June high is overhead.",
       "status": "open",
-      "last": 55.2389,
-      "lastAt": "2026-12-08T11:49:13.528899-08:00",
+      "last": 55.57,
+      "lastAt": "2026-12-08T13:10:56.510307-08:00",
       "entry": 55.38,
       "entryAt": "2026-12-08T10:02:21.969081-08:00",
       "entrySession": "2026-12-08",
       "timeStopDate": "2026-12-10",
-      "pnlPct": -0.0025478512098230377,
+      "pnlPct": 0.003430841459010514,
       "stopHit": false,
       "targetHit": false
     }
@@ -1349,18 +1207,171 @@
       "exitAt": "2026-12-08T09:48:25.907683-08:00",
       "exit": 17.04,
       "daysHeld": 1
+    },
+    {
+      "id": "2026-12-03-TTEK",
+      "ticker": "TTEK",
+      "name": "Tetra Tech",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "contract-win",
+        "breakout"
+      ],
+      "catalyst": "$1.4B, eight-year NASA logistics contract (BPA) announced",
+      "thesis": "Large multi-year government award for a mid-cap, but the stock is only +0.6% so far, so the news is not yet priced in. Buy only on a break above today's high of 38.45, with a chase limit of 1.5%. Targets a push to the low 40s within 3 days.",
+      "sources": [
+        {
+          "title": "Investing.com: Tetra Tech stock ticks higher on $1.4B NASA logistics contract",
+          "url": "https://www.investing.com/news/stock-market-news/tetra-tech-stock-ticks-higher-on-14b-nasa-logistics-contract-5064982"
+        }
+      ],
+      "calledAt": "2026-12-03T10:14:29.736190-08:00",
+      "calledSession": "2026-12-03",
+      "validThrough": "2026-12-04",
+      "entryType": "breakout",
+      "entryLow": 38.45,
+      "entryHigh": 38.45,
+      "chasePct": 0.015,
+      "target": 40.4,
+      "stop": 36.6,
+      "targetPct": 0.050715214564369226,
+      "stopPct": -0.04811443433029916,
+      "rewardRisk": 1.0540540540540508,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 37.86,
+      "risk": "May never trigger; a muted reaction can mean the contract was already expected.",
+      "status": "time",
+      "last": 37.76,
+      "lastAt": "2026-12-08T13:10:56.510307-08:00",
+      "entry": 38.745,
+      "entryAt": "2026-12-04T07:53:39.370396-08:00",
+      "entrySession": "2026-12-04",
+      "timeStopDate": "2026-12-08",
+      "pnlPct": -0.025422635178732778,
+      "stopHit": false,
+      "targetHit": false,
+      "exitReason": "time",
+      "exitAt": "2026-12-08T13:10:56.510307-08:00",
+      "exit": 37.76,
+      "daysHeld": 3
+    },
+    {
+      "id": "2026-12-04-PD",
+      "ticker": "PD",
+      "name": "PagerDuty",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "earnings-beat",
+        "guidance-raise",
+        "gap-and-go"
+      ],
+      "catalyst": "Q3 FY27 EPS $0.42 vs $0.36 est, revenue $126M vs $124.2M, record 32% non-GAAP margin; FY27 guide raised to $1.43 EPS / $496.5M revenue midpoints; about +14% premarket vs $14.69 close",
+      "thesis": "Clean beat and raise from a cheap, beaten-down name, with the gap carrying it off the bottom of its 20-day range toward the 17.40 high. Buy the 16.20-17.00 zone and aim for about 17.90 within 3 days. A loss of 15.40 (about half the gap filled) voids it.",
+      "sources": [
+        {
+          "title": "Investing.com: Up +10.6% premarket, this AI-picked software stock crushed Q3 and raised guidance",
+          "url": "https://www.investing.com/news/stock-market-news/up-106-premarket-this-aipicked-software-stock-crushed-q3-and-raised-guidance-5066701"
+        }
+      ],
+      "calledAt": "2026-12-04T05:58:52.437245-08:00",
+      "calledSession": "2026-12-04",
+      "validThrough": "2026-12-04",
+      "entryType": "zone",
+      "entryLow": 16.2,
+      "entryHigh": 17.0,
+      "chasePct": 0.015,
+      "target": 17.9,
+      "stop": 15.4,
+      "targetPct": 0.07831325301204806,
+      "stopPct": -0.07228915662650603,
+      "rewardRisk": 1.08333333333333,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 16.79,
+      "risk": "Revenue is barely growing, so beat-and-raise pops in low-growth software often fade; 17.40 is overhead resistance. Thinner name (about $21M/day).",
+      "status": "time",
+      "last": 17.29,
+      "lastAt": "2026-12-08T13:10:56.510307-08:00",
+      "entry": 16.99,
+      "entryAt": "2026-12-04T07:53:39.370396-08:00",
+      "entrySession": "2026-12-04",
+      "timeStopDate": "2026-12-08",
+      "pnlPct": 0.017657445556209517,
+      "stopHit": false,
+      "targetHit": false,
+      "exitReason": "time",
+      "exitAt": "2026-12-08T13:10:56.510307-08:00",
+      "exit": 17.29,
+      "daysHeld": 3
+    },
+    {
+      "id": "2026-12-08-SAIL",
+      "ticker": "SAIL",
+      "name": "SailPoint",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "earnings-beat",
+        "guidance-raise",
+        "analyst-upgrade",
+        "breakout"
+      ],
+      "catalyst": "Fiscal Q3: ARR +25% to $1.30B, SaaS ARR +37%, AI-driven ARR above $120M (beat its $100M FY target early); FY27 ARR guide raised $10M; FBN ($20 to $30), BTIG ($25 to $30) and Baird ($25 to $30) raised price targets",
+      "thesis": "A beat-and-raise with same-day target hikes to $30 from three firms, on about 2.7x normal volume, and the cybersecurity group is up about 6% today. The stock is holding a tight 26.0-26.9 midday range under its 26.93 high of day, with the 27.86 52-week high (Dec 3) just above. Buy a break above 26.95 (chase cap about 27.35), aiming for the 52-week high and then 28.20. A drop under 25.70, below the midday range and the morning's higher lows, invalidates it.",
+      "sources": [
+        {
+          "title": "SailPoint fiscal Q3 2027 results (company press release)",
+          "url": "https://investor.sailpoint.com/static-files/3788f914-efa7-4824-baf8-e326d9d83de7"
+        },
+        {
+          "title": "Investing.com: FBN Securities raises SailPoint target to $30 from $20",
+          "url": "https://www.investing.com/news/analyst-ratings/sailpoint-stock-price-target-raised-to-30-by-fbn-securities-on-strong-arr-beat-93CH-5074337"
+        },
+        {
+          "title": "Investing.com: Why is SailPoint stock surging today? (Baird, Mizuho target hikes)",
+          "url": "https://www.investing.com/news/stock-market-news/why-is-sailpoint-stock-surging-today-93CH-5073573"
+        }
+      ],
+      "calledAt": "2026-12-08T10:02:16.061325-08:00",
+      "calledSession": "2026-12-08",
+      "validThrough": "2026-12-08",
+      "entryType": "breakout",
+      "entryLow": 26.95,
+      "entryHigh": 26.95,
+      "chasePct": 0.015,
+      "target": 28.2,
+      "stop": 25.7,
+      "targetPct": 0.04638218923933213,
+      "stopPct": -0.04638218923933213,
+      "rewardRisk": 1.0,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 26.53,
+      "risk": "May not break 26.93 today; FBN flagged weaker billings and a cut to FY27 free-cash-flow guidance, and a director sold shares Dec 3.",
+      "status": "expired",
+      "last": 26.17,
+      "lastAt": "2026-12-08T13:10:56.510307-08:00",
+      "exitReason": "no-fill",
+      "exitAt": "2026-12-08T13:10:56.510307-08:00",
+      "pnlPct": null
     }
   ],
   "stats": {
-    "closedCount": 9,
-    "noFillCount": 13,
-    "winCount": 2,
-    "winRatePct": 0.2222222222222222,
-    "avgPnlPct": -0.02867423975028427,
-    "avgWinPct": 0.027338163237623614,
-    "avgLossPct": -0.044677783461115096,
-    "sumPnlPct": -0.2580681577525584,
-    "avgDaysHeld": 1.6666666666666667,
+    "closedCount": 11,
+    "noFillCount": 14,
+    "winCount": 3,
+    "winRatePct": 0.2727272727272727,
+    "avgPnlPct": -0.024166667943189245,
+    "avgWinPct": 0.024111257343818915,
+    "avgLossPct": -0.042270889925817304,
+    "sumPnlPct": -0.2658333473750817,
+    "avgDaysHeld": 1.9090909090909092,
     "byGrade": {
       "A": {
         "n": 1,
@@ -1368,9 +1379,9 @@
         "avgPnlPct": -0.02184864104967188
       },
       "B": {
-        "n": 7,
-        "winRatePct": 0.2857142857142857,
-        "avgPnlPct": -0.02314546549938493
+        "n": 9,
+        "winRatePct": 0.3333333333333333,
+        "avgPnlPct": -0.018864827568690862
       },
       "Lottery": {
         "n": 1,
