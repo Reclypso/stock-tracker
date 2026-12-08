@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-07T13:05:04.469618-08:00",
-  "sessionDate": "2026-12-07",
-  "mode": "close",
+  "updated": "2026-12-08T06:00:43.773397-08:00",
+  "sessionDate": "2026-12-08",
+  "mode": "add",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -14,7 +14,7 @@
   "overlay": {
     "id": "DOWN-OPEN",
     "title": "Down-open overlay",
-    "active": true,
+    "active": false,
     "threshold": -0.003,
     "spyGapPct": -0.004491264696187325,
     "sessionDate": "2026-12-07",
@@ -212,6 +212,91 @@
       "pnlPct": 0.0012426898996236169,
       "stopHit": false,
       "targetHit": false
+    },
+    {
+      "id": "2026-12-08-SUNB",
+      "ticker": "SUNB",
+      "name": "Sunbelt Rentals Holdings",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "earnings-beat",
+        "guidance-raise",
+        "gap-and-go"
+      ],
+      "catalyst": "Record fiscal Q2 (revenue +12.8% to $3.34B, adj EPS $1.42, +16.4%) and FY27 guidance raised: revenue growth 10.5-12.5% (was 6-9%), adj EBITDA $5.15-5.27B (was $4.92-5.12B); about +4% premarket",
+      "thesis": "A large raise on the full-year revenue guide at a $33B equipment-rental name usually brings analyst target bumps and post-earnings drift. The stock is gapping toward its 86.68 52-week high, and consensus targets sit around $89. Buy the 82.50-84.50 zone near the premarket price. A drop under 79.90, below Monday's 80.64 close, means the gap filled and the thesis failed.",
+      "sources": [
+        {
+          "title": "Sunbelt Rentals Q2 FY27 press release (SEC 8-K exhibit)",
+          "url": "https://www.sec.gov/Archives/edgar/data/0002083785/000162828026077802/sunbeltpressrelease-q2fy27.htm"
+        },
+        {
+          "title": "Unusual Whales premarket brief, Dec 8 2026",
+          "url": "https://unusualwhales.com/news/premarket-brief-stocks-toll-brothers-autozone-2026-12-08"
+        }
+      ],
+      "calledAt": "2026-12-08T06:00:43.773397-08:00",
+      "calledSession": "2026-12-08",
+      "validThrough": "2026-12-08",
+      "entryType": "zone",
+      "entryLow": 82.5,
+      "entryHigh": 84.5,
+      "chasePct": 0.015,
+      "target": 88.5,
+      "stop": 79.9,
+      "targetPct": 0.05988023952095811,
+      "stopPct": -0.04311377245508974,
+      "rewardRisk": 1.388888888888891,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 83.9,
+      "risk": "Selling pressure into the 86.7 52-week high; homebuilder weakness (TOL miss) could weigh on construction-linked names.",
+      "status": "pending"
+    },
+    {
+      "id": "2026-12-08-USNA",
+      "ticker": "USNA",
+      "name": "USANA Health Sciences",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "asset-sale",
+        "cash-windfall",
+        "gap-and-go",
+        "small-cap"
+      ],
+      "catalyst": "8-K Dec 7: expects about $180M pre-tax (about $159M after tax) for its Built Brands minority stake when Hershey closes its $2.8B Built deal (Q1 2027), plus possible earn-out; stock +25% premarket at 18.94 vs 15.15 close",
+      "thesis": "The net proceeds of about $159M are roughly $8.60 per share on 18.5M shares, more than half of Monday's roughly $280M market cap. That supports a rerating beyond the first gap, and the stock is still far below its 23.59 52-week high. Buy the 18.20-19.20 zone. A drop under 17.20 means the gap is fading toward the old range and voids the call.",
+      "sources": [
+        {
+          "title": "USANA press release on Built Brands sale proceeds (SEC 8-K exhibit)",
+          "url": "https://www.sec.gov/Archives/edgar/data/0000896264/000089626426000080/builtbrandssale.htm"
+        },
+        {
+          "title": "Investing.com: Premarket movers, Nvidia rebounds, Cogent plunges",
+          "url": "https://www.investing.com/news/stock-market-news/premarket-movers-nvidia-rebounds-cogent-plunges-on-fda-safety-requirements-5073374"
+        }
+      ],
+      "calledAt": "2026-12-08T06:00:43.773397-08:00",
+      "calledSession": "2026-12-08",
+      "validThrough": "2026-12-08",
+      "entryType": "zone",
+      "entryLow": 18.2,
+      "entryHigh": 19.2,
+      "chasePct": 0.015,
+      "target": 20.6,
+      "stop": 17.2,
+      "targetPct": 0.1016042780748665,
+      "stopPct": -0.0802139037433155,
+      "rewardRisk": 1.2666666666666682,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 18.94,
+      "risk": "Small cap that already gapped 25%: profit-taking can fill part of the gap fast. The cash arrives only at a Q1 2027 close that needs regulatory approval, and the core business is loss-making.",
+      "status": "pending"
     }
   ],
   "closed": [
