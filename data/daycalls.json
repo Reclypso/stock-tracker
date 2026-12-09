@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T09:53:06.442228-08:00",
+  "updated": "2026-12-09T09:56:21.359978-08:00",
   "sessionDate": "2026-12-09",
   "mode": "check",
   "book": "calls",
@@ -64,13 +64,13 @@
       "priceAtCall": 1439.21,
       "risk": "Sell-the-news on Innovation Day; more GI side effects and dysesthesia were reported; about $1,440 a share needs fractional shares; a mega-cap may not move 3%.",
       "status": "open",
-      "last": 1414.065,
-      "lastAt": "2026-12-09T09:53:06.442228-08:00",
+      "last": 1415.385,
+      "lastAt": "2026-12-09T09:56:21.359978-08:00",
       "entry": 1426.5023,
       "entryAt": "2026-12-07T09:55:36.313286-08:00",
       "entrySession": "2026-12-07",
       "timeStopDate": "2026-12-09",
-      "pnlPct": -0.008718738133124626,
+      "pnlPct": -0.007793397879554798,
       "stopHit": false,
       "targetHit": false
     },
@@ -115,13 +115,13 @@
       "priceAtCall": 83.9,
       "risk": "Selling pressure into the 86.7 52-week high; homebuilder weakness (TOL miss) could weigh on construction-linked names.",
       "status": "open",
-      "last": 85.255,
-      "lastAt": "2026-12-09T09:53:06.442228-08:00",
+      "last": 85.17,
+      "lastAt": "2026-12-09T09:56:21.359978-08:00",
       "entry": 83.755,
       "entryAt": "2026-12-08T06:39:43.943771-08:00",
       "entrySession": "2026-12-08",
       "timeStopDate": "2026-12-10",
-      "pnlPct": 0.017909378544564536,
+      "pnlPct": 0.016894513760372654,
       "stopHit": false,
       "targetHit": false
     },
@@ -165,13 +165,13 @@
       "priceAtCall": 55.38,
       "risk": "Sales fell 0.8% and the outlook was only reaffirmed, not raised; share volume is only about average, and the 57.02 June high is overhead.",
       "status": "open",
-      "last": 54.315,
-      "lastAt": "2026-12-09T09:53:06.442228-08:00",
+      "last": 54.18,
+      "lastAt": "2026-12-09T09:56:21.359978-08:00",
       "entry": 55.38,
       "entryAt": "2026-12-08T10:02:21.969081-08:00",
       "entrySession": "2026-12-08",
       "timeStopDate": "2026-12-10",
-      "pnlPct": -0.019230769230769273,
+      "pnlPct": -0.021668472372697756,
       "stopHit": false,
       "targetHit": false
     },
@@ -217,8 +217,8 @@
       "priceAtCall": 32.88,
       "risk": "Recent IPO with a short trading history; Q4 guide implies a seasonal margin drop (3% non-GAAP), and a 14% gap can fade at the open.",
       "status": "pending",
-      "last": 34.4,
-      "lastAt": "2026-12-09T09:53:06.442228-08:00"
+      "last": 34.31,
+      "lastAt": "2026-12-09T09:56:21.359978-08:00"
     },
     {
       "id": "2026-12-09-AVAV",
@@ -261,8 +261,8 @@
       "priceAtCall": 120.51,
       "risk": "Broken long-term chart (far below the 52-week high) and a volatile defense name; the company's raised guidance numbers were not verified (IR page blocked), only CNBC's summary.",
       "status": "pending",
-      "last": 134.46,
-      "lastAt": "2026-12-09T09:53:06.442228-08:00"
+      "last": 134.821658,
+      "lastAt": "2026-12-09T09:56:21.359978-08:00"
     },
     {
       "id": "2026-12-09-SNPS",
@@ -305,8 +305,8 @@
       "priceAtCall": 438.91,
       "risk": "Already ran +5% into the print on Dec 8, so part of the news is priced; the premarket gain shrank from +8% after hours to about +4.5%. High share price needs fractional shares.",
       "status": "pending",
-      "last": 447.785,
-      "lastAt": "2026-12-09T09:53:06.442228-08:00"
+      "last": 447.455,
+      "lastAt": "2026-12-09T09:56:21.359978-08:00"
     },
     {
       "id": "2026-12-09-CHWY",
@@ -349,8 +349,8 @@
       "priceAtCall": 24.52,
       "risk": "A 19% gap is already a big move for this name; forward guidance was not confirmed (company IR page did not render), and the Investing.com write-up is AI-assisted.",
       "status": "pending",
-      "last": 27.135,
-      "lastAt": "2026-12-09T09:53:06.442228-08:00"
+      "last": 27.075,
+      "lastAt": "2026-12-09T09:56:21.359978-08:00"
     },
     {
       "id": "2026-12-09-NU",
@@ -393,8 +393,8 @@
       "priceAtCall": 13.02,
       "risk": "Fed rate decision this afternoon can hit emerging-market fintechs; buyback is discretionary and does not obligate purchases; 13.10 and 13.52 are overhead resistance from Dec 1 and Nov 27.",
       "status": "pending",
-      "last": 13.03,
-      "lastAt": "2026-12-09T09:53:06.442228-08:00"
+      "last": 13.035,
+      "lastAt": "2026-12-09T09:56:21.359978-08:00"
     }
   ],
   "closed": [
