@@ -1783,6 +1783,95 @@
         "stopAtr": 2.13,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-09-TRGP",
+      "ticker": "TRGP",
+      "company": "Targa Resources",
+      "dateCalled": "2026-12-09",
+      "calledAt": "2026-12-09T15:04:57.008Z",
+      "priceAtCall": 313.43,
+      "entryTrigger": 316.8,
+      "side": "long",
+      "type": "macro",
+      "thesis": "Macro (long-term): fee-based Permian/NGL midstream leader in a RED tape that favors steady, volume-driven cash flow over AI/tech and commodity-price beta. Record Permian inlet (7.54 Bcf/d, +14% y/y), NGL transport and fractionation volumes in Q3, Q3 revenue +35% y/y, adj. EBITDA +18% to $1.5B, FY26 adj. EBITDA guide raised to at least $6.0B (fourth upgrade), 2027 dividend expected +20% to $6.00. The $13.3B Kinetik deal (Nov 30) is called accretive day one (TD Cowen: ~5% accretive to 2027E EBITDA) and drew PT raises to $361-372. Record US LNG feedgas demand supports Permian gas volumes even with warm weather. Buy a close above the 316.71 all-time high; half size (RED).",
+      "catalyst": "Close above 316.71 ATH; Kinetik close Q1 2027; 2027 guidance Feb 2027",
+      "grade": "B",
+      "stop": 290,
+      "initialStop": 290,
+      "target": 361,
+      "targetBase": 361,
+      "targetBull": 400,
+      "timeframe": null,
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Q3 2026: adj. EBITDA $1.5B (+18% y/y), record Permian inlet 7.54 Bcf/d (+14% y/y), FY26 adj. EBITDA now at least $6.0B, 2027 dividend expected +20% to $6.00",
+          "sources": [
+            {
+              "title": "Targa Q3 2026 release (Nov 5)",
+              "url": "https://www.targaresources.com/news-releases/news-release-details/targa-resources-corp-reports-third-quarter-2026-financial"
+            }
+          ]
+        },
+        {
+          "text": "Kinetik acquisition (~$13.3B, cash + ~17.3M TRGP shares, close Q1 2027); TD Cowen PT $365 (5% accretive to 2027E EBITDA), Raymond James PT $372, Truist PT $361; ATH 316.71 on Dec 7",
+          "sources": [
+            {
+              "title": "TD Cowen via TipRanks",
+              "url": "https://www.tipranks.com/news/the-fly/targa-resources-price-target-raised-to-365-from-345-at-td-cowen-thefly-news"
+            },
+            {
+              "title": "Raymond James PT $372 (Dec 4)",
+              "url": "https://www.investing.com/news/analyst-ratings/targa-resources-stock-price-target-raised-to-372-by-raymond-james-on-kinetik-deal-93CH-5067301"
+            },
+            {
+              "title": "Targa/Kinetik deal presentation",
+              "url": "https://www.targaresources.com/static-files/472bd214-0a57-444c-a0d7-35fdd3266cfe"
+            }
+          ]
+        },
+        {
+          "text": "Tape: engine.rubric B 78 (compounder; TT 7/7, revenue accelerating 2 qtrs, quality ok; balance-sheet partial net debt/EBITDA 3.4x); 1% off 52w high; Energy sector 1/3 open; flow.py call-heavy (c/p 21), 0 unusual contracts; FINRA short-sale ratio 63%",
+          "sources": []
+        },
+        {
+          "text": "Macro: regime RED (SPY/QQQ below 50/200d), Fed ~95% priced to hike 25bp Dec 9 with CPI Dec 10; US nat gas supported by record LNG feedgas (~19.8 Bcf/d) though warm weather and storage above normal cap the commodity; midstream is fee-based so less tied to gas price",
+          "sources": [
+            {
+              "title": "Reuters via Business Recorder, Dec 9",
+              "url": "https://www.brecorder.com/news/40452703/us-natural-gas-futures-climb-on-near-record-lng-flows"
+            },
+            {
+              "title": "CNBC Fed live Dec 9",
+              "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+            }
+          ]
+        },
+        {
+          "text": "Risk check: no ATM/shelf in 90d; Kinetik deal issues ~17.3M shares (~8% of ~214M) at Q1 2027 close (deal dilution, not toxic); no open-market insider sales 90d; $379M/day traded; +76% YTD but only +1.3% over 2 sessions; stop 290 under the Nov 30/Dec 1 breakout base (Dec 1 low 294) = 2.83x ATR; event risk FOMC today 2pm ET + CPI Dec 10 (rate-sensitive leveraged midstream, net debt/EBITDA 3.4x) and Kinetik deal/integration; half size per RED",
+          "sources": []
+        }
+      ],
+      "baseTimeframe": "6-12 months",
+      "bullTimeframe": "12-24 months",
+      "bullCase": "Kinetik closes on time and is accretive as guided, Permian volumes keep growing with LNG export demand, and 2027 dividend +20% attracts income buyers in a defensive rotation",
+      "horizon": "swing",
+      "sector": "Energy",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-09T15:04:58Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 9.4707,
+        "stopAtr": 2.83,
+        "size": "half"
+      }
     }
   ]
 }
