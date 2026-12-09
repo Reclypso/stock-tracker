@@ -74,7 +74,7 @@
       "bullTimeframe": "2-3 months",
       "bullCase": "the gap holds, BASX keeps landing hyperscaler data-center orders and the restatement stays contained",
       "horizon": "swing",
-      "initialStop": 66.0
+      "initialStop": 66
     },
     {
       "id": "2026-11-10-FROG",
@@ -1622,10 +1622,10 @@
       "entryTrigger": 200,
       "side": "long",
       "type": "lottery",
-      "thesis": "Unconfirmed Tier-1 rumor: Bloomberg (Dec 4) reports Samsung in advanced talks to buy Modexus for ~$15B cash, announcement possibly this week. At ~$199 the stock prices roughly even odds; a signed deal near the reported value would mean ~$280/share (rough estimate from share count, could be lower if $15B includes debt). Denial or collapse = exit.",
-      "catalyst": "Samsung/Modexus definitive agreement (Samsung must update the Korea Exchange by Jan 6, 2027)",
+      "thesis": "Confirmed definitive agreement (company PR, Dec 8, 2026, 2:56 PM PT): Samsung will acquire Modexus for $267.35 per share in cash, equity value about $14.5B. Subject to a two-thirds shareholder vote, HSR and CFIUS; expected close mid-2027. After-hours about $252.8, above the $245 base target and about 5.7% below the deal price. Remaining risk is a deal break (CFIUS or the vote), which could send the stock back toward the pre-rumor $140s.",
+      "catalyst": "Signed Samsung cash deal at $267.35/share; close expected mid-2027 (shareholder vote, HSR, CFIUS)",
       "grade": "Lottery",
-      "stop": 178.8,
+      "stop": 222,
       "initialStop": 172,
       "target": 245,
       "targetBase": 245,
@@ -1634,7 +1634,7 @@
       "status": "open",
       "exitDate": null,
       "exitPrice": null,
-      "notes": "",
+      "notes": "Dec 8 buzz scan: definitive agreement signed after the close. After-hours ~252.8 vs base target 245. No trim: after-hours is not an official close. Stop raised 178.8 -> 222 (2.0x ATR 15.21 under ~252.8, RED trail) because the name is crowded on StockTwits and Robinhood trending.",
       "reasons": [
         {
           "text": "Bloomberg (Tier 1) says Samsung is finalizing a ~$15B all-cash deal; UNCONFIRMED, no definitive agreement",
@@ -1688,9 +1688,18 @@
               "url": "https://en.edaily.co.kr/news/eda202612075550/"
             }
           ]
+        },
+        {
+          "text": "Buzz scan 12/8 4:15 PT: Modexus PR says Samsung signed a definitive agreement to acquire Modexus for $267.35 per share cash (~$14.5B equity). Closing conditions: two-thirds shareholder vote, HSR, CFIUS; expected mid-2027. After-hours ~$252.8 (Yahoo 5-minute, ~4:19 PM PT), above base target $245, ~5.7% under the deal price. On StockTwits trending and Robinhood Trending stocks. Crowded-name rule: stop raised from 178.8 to 222 = 2.0x ATR 15.21 under the ~252.8 after-hours price. No trim until an official close. Hype check: organic reaction to the company wire, not a no-news pump. Risk check: signed cash deal, but CFIUS and two-thirds vote remain; gap-through-stop risk if the deal breaks.",
+          "sources": [
+            {
+              "title": "Modexus/Samsung definitive agreement PR",
+              "url": "https://www.prnewswire.com/news-releases/modexus-solutions-and-samsung-announce-definitive-agreement-for-samsung-to-acquire-modexus-for-267-35-per-share-in-cash-302961163.html"
+            }
+          ]
         }
       ],
-      "bullCase": "a signed all-cash deal near the reported $15B",
+      "bullCase": "the signed $267.35 cash deal closes in mid-2027",
       "horizon": "fast",
       "sector": "Industrials",
       "eventDate": "2027-01-06",
