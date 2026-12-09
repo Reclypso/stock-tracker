@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-08T13:10:56.510307-08:00",
-  "sessionDate": "2026-12-08",
-  "mode": "close",
+  "updated": "2026-12-09T06:01:35.663566-08:00",
+  "sessionDate": "2026-12-09",
+  "mode": "add",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -174,6 +174,175 @@
       "pnlPct": 0.003430841459010514,
       "stopHit": false,
       "targetHit": false
+    },
+    {
+      "id": "2026-12-09-NAVN",
+      "ticker": "NAVN",
+      "name": "Navan",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "A",
+      "tags": [
+        "earnings-beat",
+        "guidance-raise",
+        "gap-and-go",
+        "breakout"
+      ],
+      "catalyst": "Q3 FY27 revenue $273M (+40% y/y), first GAAP operating profit ($2M), non-GAAP op income $52M; FY27 revenue guide raised to $963-965M; about +14% premarket at 32.88 vs 28.75 close",
+      "thesis": "A beat-and-raise with the first GAAP operating profit, plus an early mid-30s% FY28 growth call, gaps the stock above its 30.88 52-week high into price discovery. Buy the 31.80-33.30 zone near the premarket price for post-earnings drift over up to 3 days. A drop under 30.40, back below the old high, means the breakout failed.",
+      "sources": [
+        {
+          "title": "Navan press release: Strong Q3 FY2027 results and FY2028 outlook",
+          "url": "https://investors.navan.com/news-releases/news-release-details/navan-announces-strong-third-quarter-fiscal-year-2027-results"
+        },
+        {
+          "title": "CNBC: Stocks making the biggest moves after hours (Navan +11%)",
+          "url": "https://www.cnbc.com/2026/12/08/stocks-moving-the-most-today-live-updates.html"
+        }
+      ],
+      "calledAt": "2026-12-09T06:01:35.663566-08:00",
+      "calledSession": "2026-12-09",
+      "validThrough": "2026-12-09",
+      "entryType": "zone",
+      "entryLow": 31.8,
+      "entryHigh": 33.3,
+      "chasePct": 0.015,
+      "target": 35.6,
+      "stop": 30.4,
+      "targetPct": 0.09370199692780345,
+      "stopPct": -0.0660522273425499,
+      "rewardRisk": 1.4186046511627937,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.2,
+      "priceAtCall": 32.88,
+      "risk": "Recent IPO with a short trading history; Q4 guide implies a seasonal margin drop (3% non-GAAP), and a 14% gap can fade at the open.",
+      "status": "pending"
+    },
+    {
+      "id": "2026-12-09-AVAV",
+      "ticker": "AVAV",
+      "name": "AeroVironment",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "earnings-beat",
+        "guidance-raise",
+        "gap-and-go"
+      ],
+      "catalyst": "Fiscal Q2 adj EPS $0.89 vs $0.42 FactSet estimate, revenue beat by about $40M, full-year earnings and revenue outlook raised; about +15% premarket at 120.51 vs 104.64 close",
+      "thesis": "A beat of more than 2x on EPS plus a raised outlook from a drone and defense name that is down about 70% from its 408 52-week high, so short covering and re-rating can carry the gap further. Buy the 116-122 zone around the premarket price for up to 3 days. Losing 110.50, under the Dec 4 high of 111.18, means the gap is filling.",
+      "sources": [
+        {
+          "title": "CNBC: Stocks making the biggest moves after hours (AeroVironment surges 11%)",
+          "url": "https://www.cnbc.com/2026/12/08/stocks-moving-the-most-today-live-updates.html"
+        },
+        {
+          "title": "StockAnalysis premarket gainers, Dec 9 2026 (AVAV +15.17% at 120.51)",
+          "url": "https://stockanalysis.com/markets/premarket/gainers/"
+        }
+      ],
+      "calledAt": "2026-12-09T06:01:35.663566-08:00",
+      "calledSession": "2026-12-09",
+      "validThrough": "2026-12-09",
+      "entryType": "zone",
+      "entryLow": 116.0,
+      "entryHigh": 122.0,
+      "chasePct": 0.015,
+      "target": 130.0,
+      "stop": 110.5,
+      "targetPct": 0.09243697478991586,
+      "stopPct": -0.0714285714285714,
+      "rewardRisk": 1.2941176470588236,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 120.51,
+      "risk": "Broken long-term chart (far below the 52-week high) and a volatile defense name; the company's raised guidance numbers were not verified (IR page blocked), only CNBC's summary.",
+      "status": "pending"
+    },
+    {
+      "id": "2026-12-09-SNPS",
+      "ticker": "SNPS",
+      "name": "Synopsys",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "earnings-beat",
+        "guidance-raise",
+        "gap-and-go"
+      ],
+      "catalyst": "Fiscal Q4 revenue $2.61B vs $2.56B and EPS $4.42 vs $4.12 consensus; current-quarter EPS guide $5.24-5.30 vs $4.50 FactSet; about +4.5% premarket at 438.91",
+      "thesis": "A guide about 17% above consensus is the kind of number that forces estimate and target raises over the next few sessions. The stock is reclaiming its early-December 427-437 range after a 362-539 52-week range. Buy 430-442. A loss of 414 (under Monday's 419.81 close) means the gap failed.",
+      "sources": [
+        {
+          "title": "CNBC: Stocks making the biggest moves Wednesday (Synopsys up as much as 6%)",
+          "url": "https://www.cnbc.com/2026/12/09/stocks-moving-the-most-today-live-updates.html"
+        },
+        {
+          "title": "CNBC: Stocks making the biggest moves after hours (Synopsys +8%, guidance)",
+          "url": "https://www.cnbc.com/2026/12/08/stocks-moving-the-most-today-live-updates.html"
+        }
+      ],
+      "calledAt": "2026-12-09T06:01:35.663566-08:00",
+      "calledSession": "2026-12-09",
+      "validThrough": "2026-12-09",
+      "entryType": "zone",
+      "entryLow": 430.0,
+      "entryHigh": 442.0,
+      "chasePct": 0.015,
+      "target": 462.0,
+      "stop": 414.0,
+      "targetPct": 0.059633027522935755,
+      "stopPct": -0.050458715596330306,
+      "rewardRisk": 1.1818181818181819,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 438.91,
+      "risk": "Already ran +5% into the print on Dec 8, so part of the news is priced; the premarket gain shrank from +8% after hours to about +4.5%. High share price needs fractional shares.",
+      "status": "pending"
+    },
+    {
+      "id": "2026-12-09-CHWY",
+      "ticker": "CHWY",
+      "name": "Chewy",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "earnings-beat",
+        "gap-and-go",
+        "volume"
+      ],
+      "catalyst": "Fiscal Q3 adj EPS $0.39 vs $0.19 consensus, net sales $3.38B vs $3.34B (+8.3% y/y), results above the high end of guidance; about +19% premarket at 24.52 vs 20.57 close",
+      "thesis": "A large EPS beat on a heavily traded name (about 8-13M shares a day) breaks it out of a month-long 19.4-20.9 range, with room toward the 52-week high of 37.34. Buy the 23.40-24.80 zone and hold up to 2 days for continuation. Under 22.30 the gap is fading toward the old range and the call is wrong.",
+      "sources": [
+        {
+          "title": "Investing.com: Why is Chewy stock surging today?",
+          "url": "https://www.investing.com/news/stock-market-news/why-is-chewy-stock-surging-today-93CH-5076232"
+        },
+        {
+          "title": "StockAnalysis premarket gainers, Dec 9 2026 (CHWY +19.2% at 24.52)",
+          "url": "https://stockanalysis.com/markets/premarket/gainers/"
+        }
+      ],
+      "calledAt": "2026-12-09T06:01:35.663566-08:00",
+      "calledSession": "2026-12-09",
+      "validThrough": "2026-12-09",
+      "entryType": "zone",
+      "entryLow": 23.4,
+      "entryHigh": 24.8,
+      "chasePct": 0.015,
+      "target": 26.6,
+      "stop": 22.3,
+      "targetPct": 0.10373443983402497,
+      "stopPct": -0.07468879668049799,
+      "rewardRisk": 1.3888888888888884,
+      "maxHoldDays": 2,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 24.52,
+      "risk": "A 19% gap is already a big move for this name; forward guidance was not confirmed (company IR page did not render), and the Investing.com write-up is AI-assisted.",
+      "status": "pending"
     }
   ],
   "closed": [
