@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-09T06:44:43.127780-08:00",
+  "updated": "2026-12-09T07:48:33.127155-08:00",
   "sessionDate": "2026-12-09",
-  "mode": "open",
+  "mode": "check",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -64,13 +64,13 @@
       "priceAtCall": 1439.21,
       "risk": "Sell-the-news on Innovation Day; more GI side effects and dysesthesia were reported; about $1,440 a share needs fractional shares; a mega-cap may not move 3%.",
       "status": "open",
-      "last": 1417.725,
-      "lastAt": "2026-12-09T06:44:43.127780-08:00",
+      "last": 1412.2,
+      "lastAt": "2026-12-09T07:48:33.127155-08:00",
       "entry": 1426.5023,
       "entryAt": "2026-12-07T09:55:36.313286-08:00",
       "entrySession": "2026-12-07",
       "timeStopDate": "2026-12-09",
-      "pnlPct": -0.006153021975499273,
+      "pnlPct": -0.01002613174896394,
       "stopHit": false,
       "targetHit": false
     },
@@ -115,13 +115,13 @@
       "priceAtCall": 83.9,
       "risk": "Selling pressure into the 86.7 52-week high; homebuilder weakness (TOL miss) could weigh on construction-linked names.",
       "status": "open",
-      "last": 86.08,
-      "lastAt": "2026-12-09T06:44:43.127780-08:00",
+      "last": 85.255,
+      "lastAt": "2026-12-09T07:48:33.127155-08:00",
       "entry": 83.755,
       "entryAt": "2026-12-08T06:39:43.943771-08:00",
       "entrySession": "2026-12-08",
       "timeStopDate": "2026-12-10",
-      "pnlPct": 0.027759536744075053,
+      "pnlPct": 0.017909378544564536,
       "stopHit": false,
       "targetHit": false
     },
@@ -165,13 +165,13 @@
       "priceAtCall": 55.38,
       "risk": "Sales fell 0.8% and the outlook was only reaffirmed, not raised; share volume is only about average, and the 57.02 June high is overhead.",
       "status": "open",
-      "last": 53.45,
-      "lastAt": "2026-12-09T06:44:43.127780-08:00",
+      "last": 53.77,
+      "lastAt": "2026-12-09T07:48:33.127155-08:00",
       "entry": 55.38,
       "entryAt": "2026-12-08T10:02:21.969081-08:00",
       "entrySession": "2026-12-08",
       "timeStopDate": "2026-12-10",
-      "pnlPct": -0.0348501263994222,
+      "pnlPct": -0.029071867100036064,
       "stopHit": false,
       "targetHit": false
     },
@@ -217,8 +217,8 @@
       "priceAtCall": 32.88,
       "risk": "Recent IPO with a short trading history; Q4 guide implies a seasonal margin drop (3% non-GAAP), and a 14% gap can fade at the open.",
       "status": "pending",
-      "last": 33.67,
-      "lastAt": "2026-12-09T06:44:43.127780-08:00"
+      "last": 34.27,
+      "lastAt": "2026-12-09T07:48:33.127155-08:00"
     },
     {
       "id": "2026-12-09-AVAV",
@@ -261,8 +261,8 @@
       "priceAtCall": 120.51,
       "risk": "Broken long-term chart (far below the 52-week high) and a volatile defense name; the company's raised guidance numbers were not verified (IR page blocked), only CNBC's summary.",
       "status": "pending",
-      "last": 130.725606,
-      "lastAt": "2026-12-09T06:44:43.127780-08:00"
+      "last": 134.9504,
+      "lastAt": "2026-12-09T07:48:33.127155-08:00"
     },
     {
       "id": "2026-12-09-SNPS",
@@ -305,8 +305,8 @@
       "priceAtCall": 438.91,
       "risk": "Already ran +5% into the print on Dec 8, so part of the news is priced; the premarket gain shrank from +8% after hours to about +4.5%. High share price needs fractional shares.",
       "status": "pending",
-      "last": 444.8,
-      "lastAt": "2026-12-09T06:44:43.127780-08:00"
+      "last": 447.61,
+      "lastAt": "2026-12-09T07:48:33.127155-08:00"
     },
     {
       "id": "2026-12-09-CHWY",
@@ -349,8 +349,8 @@
       "priceAtCall": 24.52,
       "risk": "A 19% gap is already a big move for this name; forward guidance was not confirmed (company IR page did not render), and the Investing.com write-up is AI-assisted.",
       "status": "pending",
-      "last": 25.45,
-      "lastAt": "2026-12-09T06:44:43.127780-08:00"
+      "last": 26.54,
+      "lastAt": "2026-12-09T07:48:33.127155-08:00"
     }
   ],
   "closed": [
