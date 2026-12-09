@@ -1,6 +1,116 @@
 {
   "stopped": [
     {
+      "stoppedDate": "2026-12-08",
+      "closePrice": 204.57,
+      "returnPct": 2.55,
+      "reason": "stop",
+      "pick": {
+        "id": "2026-12-07-MOD",
+        "ticker": "MOD",
+        "company": "Modexus Solutions (formerly Modine)",
+        "dateCalled": "2026-12-07",
+        "calledAt": "2026-12-07T15:02:59.815Z",
+        "priceAtCall": 199.48,
+        "entryTrigger": 200,
+        "side": "long",
+        "type": "lottery",
+        "thesis": "Confirmed definitive agreement (company PR, Dec 8, 2026, 2:56 PM PT): Samsung will acquire Modexus for $267.35 per share in cash, equity value about $14.5B. Subject to a two-thirds shareholder vote, HSR and CFIUS; expected close mid-2027. After-hours about $252.8, above the $245 base target and about 5.7% below the deal price. Remaining risk is a deal break (CFIUS or the vote), which could send the stock back toward the pre-rumor $140s.",
+        "catalyst": "Signed Samsung cash deal at $267.35/share; close expected mid-2027 (shareholder vote, HSR, CFIUS)",
+        "grade": "Lottery",
+        "stop": 222,
+        "initialStop": 172,
+        "target": 245,
+        "targetBase": 245,
+        "targetBull": 280,
+        "timeframe": "1-5 weeks",
+        "status": "closed",
+        "exitDate": "2026-12-08",
+        "exitPrice": 204.57,
+        "notes": "Dec 8 buzz scan: definitive agreement signed after the close. After-hours ~252.8 vs base target 245. No trim: after-hours is not an official close. Stop raised 178.8 -> 222 (2.0x ATR 15.21 under ~252.8, RED trail) because the name is crowded on StockTwits and Robinhood trending.",
+        "reasons": [
+          {
+            "text": "Bloomberg (Tier 1) says Samsung is finalizing a ~$15B all-cash deal; UNCONFIRMED, no definitive agreement",
+            "sources": [
+              {
+                "title": "Investing.com/Reuters recap of Bloomberg report",
+                "url": "https://www.investing.com/news/stock-market-news/modexus-shares-jump-53-in-overnight-trading-on-reported-15-billion-samsung-deal-5070047"
+              }
+            ]
+          },
+          {
+            "text": "Samsung told the Korea Exchange 'nothing has been finalized' and will disclose again by Jan 6, 2027, so talks are acknowledged, not denied",
+            "sources": [
+              {
+                "title": "Edaily",
+                "url": "https://en.edaily.co.kr/news/eda202612075550/"
+              }
+            ]
+          },
+          {
+            "text": "Data-center cooling revenue +95% y/y to $439.7M last quarter; pure-play after the Gentherm spin",
+            "sources": [
+              {
+                "title": "Investing.com",
+                "url": "https://www.investing.com/news/stock-market-news/why-is-modine-manufacturing-stock-surging-today-93CH-5070302"
+              }
+            ]
+          },
+          {
+            "text": "Call-heavy options flow (Dec 220/230 calls, ~6.9x call/put premium), a share-trade tell only; X mentions spiking 196x (crowded/late)",
+            "sources": []
+          },
+          {
+            "text": "Risk check: no S-3/424B/ATM in 90d (EDGAR), shares +0.2% y/y, one Form 144 (Sep 10) + routine Form 4s; large liquid float; already +39% from $142.59 so LATE, kept as Lottery/half size; stop $172 = 2.65x ATR; if talks fail stock likely falls back toward $140s (gap risk through stop). Machine grade C (Stage 4 trend), downgraded to Lottery as an unconfirmed binary.",
+            "sources": [
+              {
+                "title": "SEC EDGAR filings",
+                "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000067347&type=&dateb=&owner=include&count=40"
+              }
+            ]
+          },
+          {
+            "text": "Buzz scan 12/7 1:20 PT: MOD is on StockTwits trending (crowded merger-rumor trade, Samsung said 'nothing finalized', update due by Jan 6). Crowded-name rule: stop tightened from 172 to 178.8 (2.0x ATR 10.58 under the 200 trigger, RED trail). Price ~189 at check.",
+            "sources": [
+              {
+                "title": "Investing.com: Modexus jumps on reported Samsung deal",
+                "url": "https://www.investing.com/news/stock-market-news/modexus-shares-jump-53-in-overnight-trading-on-reported-15-billion-samsung-deal-5070047"
+              },
+              {
+                "title": "EDAILY: Samsung says nothing finalized",
+                "url": "https://en.edaily.co.kr/news/eda202612075550/"
+              }
+            ]
+          },
+          {
+            "text": "Buzz scan 12/8 4:15 PT: Modexus PR says Samsung signed a definitive agreement to acquire Modexus for $267.35 per share cash (~$14.5B equity). Closing conditions: two-thirds shareholder vote, HSR, CFIUS; expected mid-2027. After-hours ~$252.8 (Yahoo 5-minute, ~4:19 PM PT), above base target $245, ~5.7% under the deal price. On StockTwits trending and Robinhood Trending stocks. Crowded-name rule: stop raised from 178.8 to 222 = 2.0x ATR 15.21 under the ~252.8 after-hours price. No trim until an official close. Hype check: organic reaction to the company wire, not a no-news pump. Risk check: signed cash deal, but CFIUS and two-thirds vote remain; gap-through-stop risk if the deal breaks.",
+            "sources": [
+              {
+                "title": "Modexus/Samsung definitive agreement PR",
+                "url": "https://www.prnewswire.com/news-releases/modexus-solutions-and-samsung-announce-definitive-agreement-for-samsung-to-acquire-modexus-for-267-35-per-share-in-cash-302961163.html"
+              }
+            ]
+          }
+        ],
+        "bullCase": "the signed $267.35 cash deal closes in mid-2027",
+        "horizon": "fast",
+        "sector": "Industrials",
+        "eventDate": "2027-01-06",
+        "vet": {
+          "decision": "PASS",
+          "checkedAt": "2026-12-07T15:03:01Z",
+          "rules": "2026-11-26",
+          "regime": "RED",
+          "stage": null,
+          "peadException": false,
+          "atr14": 10.5763,
+          "stopAtr": 2.65,
+          "size": "half"
+        },
+        "exitReason": "stop"
+      }
+    },
+    {
       "stoppedDate": "2026-12-03",
       "closePrice": 137.51,
       "returnPct": -2.18,
