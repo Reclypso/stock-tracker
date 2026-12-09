@@ -4,11 +4,7 @@
       "stoppedDate": "2026-12-08",
       "closePrice": 204.57,
       "returnPct": 2.55,
-<<<<<<< Updated upstream
-      "reason": "stop",
-=======
       "reason": "stop: close 204.57 <= stop 222.0",
->>>>>>> Stashed changes
       "pick": {
         "id": "2026-12-07-MOD",
         "ticker": "MOD",
@@ -111,12 +107,8 @@
           "stopAtr": 2.65,
           "size": "half"
         },
-<<<<<<< Updated upstream
-        "exitReason": "stop"
-=======
         "exitReason": "stop: close 204.57 <= stop 222.0",
         "resultPct": 2.55
->>>>>>> Stashed changes
       }
     },
     {
