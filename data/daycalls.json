@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T07:48:33.127155-08:00",
+  "updated": "2026-12-09T09:53:06.442228-08:00",
   "sessionDate": "2026-12-09",
   "mode": "check",
   "book": "calls",
@@ -64,13 +64,13 @@
       "priceAtCall": 1439.21,
       "risk": "Sell-the-news on Innovation Day; more GI side effects and dysesthesia were reported; about $1,440 a share needs fractional shares; a mega-cap may not move 3%.",
       "status": "open",
-      "last": 1412.2,
-      "lastAt": "2026-12-09T07:48:33.127155-08:00",
+      "last": 1414.065,
+      "lastAt": "2026-12-09T09:53:06.442228-08:00",
       "entry": 1426.5023,
       "entryAt": "2026-12-07T09:55:36.313286-08:00",
       "entrySession": "2026-12-07",
       "timeStopDate": "2026-12-09",
-      "pnlPct": -0.01002613174896394,
+      "pnlPct": -0.008718738133124626,
       "stopHit": false,
       "targetHit": false
     },
@@ -116,7 +116,7 @@
       "risk": "Selling pressure into the 86.7 52-week high; homebuilder weakness (TOL miss) could weigh on construction-linked names.",
       "status": "open",
       "last": 85.255,
-      "lastAt": "2026-12-09T07:48:33.127155-08:00",
+      "lastAt": "2026-12-09T09:53:06.442228-08:00",
       "entry": 83.755,
       "entryAt": "2026-12-08T06:39:43.943771-08:00",
       "entrySession": "2026-12-08",
@@ -165,13 +165,13 @@
       "priceAtCall": 55.38,
       "risk": "Sales fell 0.8% and the outlook was only reaffirmed, not raised; share volume is only about average, and the 57.02 June high is overhead.",
       "status": "open",
-      "last": 53.77,
-      "lastAt": "2026-12-09T07:48:33.127155-08:00",
+      "last": 54.315,
+      "lastAt": "2026-12-09T09:53:06.442228-08:00",
       "entry": 55.38,
       "entryAt": "2026-12-08T10:02:21.969081-08:00",
       "entrySession": "2026-12-08",
       "timeStopDate": "2026-12-10",
-      "pnlPct": -0.029071867100036064,
+      "pnlPct": -0.019230769230769273,
       "stopHit": false,
       "targetHit": false
     },
@@ -217,8 +217,8 @@
       "priceAtCall": 32.88,
       "risk": "Recent IPO with a short trading history; Q4 guide implies a seasonal margin drop (3% non-GAAP), and a 14% gap can fade at the open.",
       "status": "pending",
-      "last": 34.27,
-      "lastAt": "2026-12-09T07:48:33.127155-08:00"
+      "last": 34.4,
+      "lastAt": "2026-12-09T09:53:06.442228-08:00"
     },
     {
       "id": "2026-12-09-AVAV",
@@ -261,8 +261,8 @@
       "priceAtCall": 120.51,
       "risk": "Broken long-term chart (far below the 52-week high) and a volatile defense name; the company's raised guidance numbers were not verified (IR page blocked), only CNBC's summary.",
       "status": "pending",
-      "last": 134.9504,
-      "lastAt": "2026-12-09T07:48:33.127155-08:00"
+      "last": 134.46,
+      "lastAt": "2026-12-09T09:53:06.442228-08:00"
     },
     {
       "id": "2026-12-09-SNPS",
@@ -305,8 +305,8 @@
       "priceAtCall": 438.91,
       "risk": "Already ran +5% into the print on Dec 8, so part of the news is priced; the premarket gain shrank from +8% after hours to about +4.5%. High share price needs fractional shares.",
       "status": "pending",
-      "last": 447.61,
-      "lastAt": "2026-12-09T07:48:33.127155-08:00"
+      "last": 447.785,
+      "lastAt": "2026-12-09T09:53:06.442228-08:00"
     },
     {
       "id": "2026-12-09-CHWY",
@@ -349,8 +349,52 @@
       "priceAtCall": 24.52,
       "risk": "A 19% gap is already a big move for this name; forward guidance was not confirmed (company IR page did not render), and the Investing.com write-up is AI-assisted.",
       "status": "pending",
-      "last": 26.54,
-      "lastAt": "2026-12-09T07:48:33.127155-08:00"
+      "last": 27.135,
+      "lastAt": "2026-12-09T09:53:06.442228-08:00"
+    },
+    {
+      "id": "2026-12-09-NU",
+      "ticker": "NU",
+      "name": "Nu Holdings",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "buyback",
+        "investor-day",
+        "breakout"
+      ],
+      "catalyst": "Board authorized a new $2.0B buyback (double the prior $1.0B, now fully used), purchases start Dec 9 through Dec 31 2027, announced at its Dec 8 Investor Day with a 2031 ROE target above 40%; stock about +8.4% at 13.02",
+      "thesis": "A buyback that doubles and starts right away, plus long-term ROE targets from Investor Day, gives a steady company-specific bid on one of the day's most active names (about 59M shares traded by midday). The stock has climbed in a tight staircase all morning and is pressing its 13.05 high of day, just under the 13.10 Dec 1 high. Buy a break above 13.10 (chase cap about 13.30), aiming for the 13.52 Nov 27 high. A drop under 12.72, below the morning pullback low of 12.73, means the rally is fading.",
+      "sources": [
+        {
+          "title": "Nu Holdings press release: New share repurchase program of up to US$2.0 billion",
+          "url": "https://www.businesswire.com/news/home/20261208927764/en/Nu-Holdings-Authorizes-New-Share-Repurchase-Program-of-up-to-US%242.0-Billion"
+        },
+        {
+          "title": "Investing.com: Why is Nu Holdings stock surging today?",
+          "url": "https://www.investing.com/news/stock-market-news/why-is-nu-holdings-stock-surging-today-93CH-5076825"
+        }
+      ],
+      "calledAt": "2026-12-09T09:52:57.195373-08:00",
+      "calledSession": "2026-12-09",
+      "validThrough": "2026-12-10",
+      "entryType": "breakout",
+      "entryLow": 13.1,
+      "entryHigh": 13.1,
+      "chasePct": 0.015,
+      "target": 13.52,
+      "stop": 12.72,
+      "targetPct": 0.032061068702289974,
+      "stopPct": -0.02900763358778613,
+      "rewardRisk": 1.1052631578947396,
+      "maxHoldDays": 2,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 13.02,
+      "risk": "Fed rate decision this afternoon can hit emerging-market fintechs; buyback is discretionary and does not obligate purchases; 13.10 and 13.52 are overhead resistance from Dec 1 and Nov 27.",
+      "status": "pending",
+      "last": 13.03,
+      "lastAt": "2026-12-09T09:53:06.442228-08:00"
     }
   ],
   "closed": [
