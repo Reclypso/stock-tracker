@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T07:50:03.032923-08:00",
+  "updated": "2026-12-10T09:47:56.737410-08:00",
   "sessionDate": "2026-12-10",
   "mode": "check",
   "book": "calls",
@@ -64,13 +64,13 @@
       "priceAtCall": 83.9,
       "risk": "Selling pressure into the 86.7 52-week high; homebuilder weakness (TOL miss) could weigh on construction-linked names.",
       "status": "open",
-      "last": 82.7,
-      "lastAt": "2026-12-10T07:50:03.032923-08:00",
+      "last": 81.28,
+      "lastAt": "2026-12-10T09:47:56.737410-08:00",
       "entry": 83.755,
       "entryAt": "2026-12-08T06:39:43.943771-08:00",
       "entrySession": "2026-12-08",
       "timeStopDate": "2026-12-10",
-      "pnlPct": -0.01259626290967697,
+      "pnlPct": -0.02955047459853133,
       "stopHit": false,
       "targetHit": false
     },
@@ -114,13 +114,13 @@
       "priceAtCall": 55.38,
       "risk": "Sales fell 0.8% and the outlook was only reaffirmed, not raised; share volume is only about average, and the 57.02 June high is overhead.",
       "status": "open",
-      "last": 56.41,
-      "lastAt": "2026-12-10T07:50:03.032923-08:00",
+      "last": 57.0,
+      "lastAt": "2026-12-10T09:47:56.737410-08:00",
       "entry": 55.38,
       "entryAt": "2026-12-08T10:02:21.969081-08:00",
       "entrySession": "2026-12-08",
       "timeStopDate": "2026-12-10",
-      "pnlPct": 0.0185987721198988,
+      "pnlPct": 0.029252437703141787,
       "stopHit": false,
       "targetHit": false
     },
@@ -165,13 +165,13 @@
       "priceAtCall": 75.98,
       "risk": "Thin name (~300K avg shares, light premarket volume) gapping +25% into a weak tape (SPY -0.6 to -1% premarket); gap could fade hard at the open.",
       "status": "open",
-      "last": 76.43,
-      "lastAt": "2026-12-10T07:50:03.032923-08:00",
+      "last": 78.3865,
+      "lastAt": "2026-12-10T09:47:56.737410-08:00",
       "entry": 76.43,
       "entryAt": "2026-12-10T07:50:03.032923-08:00",
       "entrySession": "2026-12-10",
       "timeStopDate": "2026-12-14",
-      "pnlPct": 0.0,
+      "pnlPct": 0.025598586942300106,
       "stopHit": false,
       "targetHit": false
     },
@@ -213,13 +213,13 @@
       "priceAtCall": 3.64,
       "risk": "No disclosed deal size and the agreements grant TI unspecified rights (6-K); a sub-$5 momentum name that has history of sell-the-news fades and possible dilution.",
       "status": "open",
-      "last": 3.71,
-      "lastAt": "2026-12-10T07:50:03.032923-08:00",
+      "last": 3.575,
+      "lastAt": "2026-12-10T09:47:56.737410-08:00",
       "entry": 3.6514,
       "entryAt": "2026-12-10T06:45:42.112851-08:00",
       "entrySession": "2026-12-10",
       "timeStopDate": "2026-12-11",
-      "pnlPct": 0.016048638878238375,
+      "pnlPct": -0.02092348140439282,
       "stopHit": false,
       "targetHit": false
     },
@@ -259,8 +259,8 @@
       "priceAtCall": 8.025,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 7.545,
-      "lastAt": "2026-12-10T07:50:03.032923-08:00"
+      "last": 7.63,
+      "lastAt": "2026-12-10T09:47:56.737410-08:00"
     },
     {
       "id": "2026-12-10-CAMT",
@@ -298,8 +298,8 @@
       "priceAtCall": 86.65,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 86.495,
-      "lastAt": "2026-12-10T07:50:03.032923-08:00"
+      "last": 85.24,
+      "lastAt": "2026-12-10T09:47:56.737410-08:00"
     },
     {
       "id": "2026-12-10-ADBE",
@@ -337,47 +337,8 @@
       "priceAtCall": 203.14,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 203.9,
-      "lastAt": "2026-12-10T07:50:03.032923-08:00"
-    },
-    {
-      "id": "2026-12-10-NUAI",
-      "ticker": "NUAI",
-      "name": "New Era Energy & Digital",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "B",
-      "tags": [
-        "down-open-overlay",
-        "gap-down"
-      ],
-      "catalyst": "SPY gap-down overlay: stock gapped -4.4% (-2.8% below sector ETF SMH) after a -5.2% down day",
-      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
-      "sources": [
-        {
-          "title": "NUAI quote page",
-          "url": "https://finance.yahoo.com/quote/NUAI"
-        }
-      ],
-      "calledAt": "2026-12-10T06:48:57.738603-08:00",
-      "calledSession": "2026-12-10",
-      "validThrough": "2026-12-10",
-      "entryType": "zone",
-      "entryLow": 5.079,
-      "entryHigh": 5.131,
-      "chasePct": 0.015,
-      "target": 5.513,
-      "stop": 4.748,
-      "targetPct": 0.07992164544564151,
-      "stopPct": -0.06993143976493632,
-      "rewardRisk": 1.1428571428571408,
-      "maxHoldDays": 1,
-      "sizeHintPct": 0.12,
-      "priceAtCall": 5.005,
-      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
-      "status": "pending",
-      "last": 4.7878,
-      "lastAt": "2026-12-10T07:50:03.032923-08:00"
+      "last": 200.19,
+      "lastAt": "2026-12-10T09:47:56.737410-08:00"
     },
     {
       "id": "2026-12-10-FIG",
@@ -415,13 +376,13 @@
       "priceAtCall": 16.2399,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "open",
-      "last": 16.175,
-      "lastAt": "2026-12-10T07:50:03.032923-08:00",
+      "last": 15.895,
+      "lastAt": "2026-12-10T09:47:56.737410-08:00",
       "entry": 16.175,
       "entryAt": "2026-12-10T07:50:03.032923-08:00",
       "entrySession": "2026-12-10",
       "timeStopDate": "2026-12-10",
-      "pnlPct": 0.0,
+      "pnlPct": -0.017310664605873383,
       "stopHit": false,
       "targetHit": false
     },
@@ -461,13 +422,13 @@
       "priceAtCall": 33.345,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "open",
-      "last": 33.125,
-      "lastAt": "2026-12-10T07:50:03.032923-08:00",
+      "last": 32.89,
+      "lastAt": "2026-12-10T09:47:56.737410-08:00",
       "entry": 33.24,
       "entryAt": "2026-12-10T06:49:21.327338-08:00",
       "entrySession": "2026-12-10",
       "timeStopDate": "2026-12-10",
-      "pnlPct": -0.003459687123947064,
+      "pnlPct": -0.010529482551143277,
       "stopHit": false,
       "targetHit": false
     },
@@ -506,9 +467,16 @@
       "sizeHintPct": 0.12,
       "priceAtCall": 134.17,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
-      "status": "pending",
-      "last": 133.885,
-      "lastAt": "2026-12-10T07:50:03.032923-08:00"
+      "status": "open",
+      "last": 132.865,
+      "lastAt": "2026-12-10T09:47:56.737410-08:00",
+      "entry": 132.865,
+      "entryAt": "2026-12-10T09:47:56.737410-08:00",
+      "entrySession": "2026-12-10",
+      "timeStopDate": "2026-12-10",
+      "pnlPct": 0.0,
+      "stopHit": false,
+      "targetHit": false
     },
     {
       "id": "2026-12-10-APPN",
@@ -546,8 +514,8 @@
       "priceAtCall": 54.985,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 54.64,
-      "lastAt": "2026-12-10T07:50:03.032923-08:00"
+      "last": 54.93,
+      "lastAt": "2026-12-10T09:47:56.737410-08:00"
     },
     {
       "id": "2026-12-10-OCTV",
@@ -585,8 +553,8 @@
       "priceAtCall": 21.12,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 20.99,
-      "lastAt": "2026-12-10T07:50:03.032923-08:00"
+      "last": 20.685,
+      "lastAt": "2026-12-10T09:47:56.737410-08:00"
     },
     {
       "id": "2026-12-10-TGT",
@@ -624,13 +592,13 @@
       "priceAtCall": 166.245,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "open",
-      "last": 166.1501,
-      "lastAt": "2026-12-10T07:50:03.032923-08:00",
+      "last": 165.445,
+      "lastAt": "2026-12-10T09:47:56.737410-08:00",
       "entry": 166.54,
       "entryAt": "2026-12-10T06:49:21.327338-08:00",
       "entrySession": "2026-12-10",
       "timeStopDate": "2026-12-10",
-      "pnlPct": -0.0023411792962650946,
+      "pnlPct": -0.006574996997718241,
       "stopHit": false,
       "targetHit": false
     }
@@ -2110,11 +2078,53 @@
       "exitReason": "invalidated",
       "exitAt": "2026-12-10T06:49:21.327338-08:00",
       "pnlPct": null
+    },
+    {
+      "id": "2026-12-10-NUAI",
+      "ticker": "NUAI",
+      "name": "New Era Energy & Digital",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -4.4% (-2.8% below sector ETF SMH) after a -5.2% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "NUAI quote page",
+          "url": "https://finance.yahoo.com/quote/NUAI"
+        }
+      ],
+      "calledAt": "2026-12-10T06:48:57.738603-08:00",
+      "calledSession": "2026-12-10",
+      "validThrough": "2026-12-10",
+      "entryType": "zone",
+      "entryLow": 5.079,
+      "entryHigh": 5.131,
+      "chasePct": 0.015,
+      "target": 5.513,
+      "stop": 4.748,
+      "targetPct": 0.07992164544564151,
+      "stopPct": -0.06993143976493632,
+      "rewardRisk": 1.1428571428571408,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 5.005,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "invalidated",
+      "last": 4.37,
+      "lastAt": "2026-12-10T09:47:56.737410-08:00",
+      "exitReason": "invalidated",
+      "exitAt": "2026-12-10T09:47:56.737410-08:00",
+      "pnlPct": null
     }
   ],
   "stats": {
     "closedCount": 12,
-    "noFillCount": 19,
+    "noFillCount": 20,
     "winCount": 3,
     "winRatePct": 0.25,
     "avgPnlPct": -0.023243144055174508,
