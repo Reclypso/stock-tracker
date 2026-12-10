@@ -503,7 +503,7 @@
       "thesis": "Lottery: FDA decides Vanda's Quimilza (imsidolimab, an IL-36 antibody for generalized pustular psoriasis, a rare severe skin disease) by Dec 12. Phase 3 hit its goal (published in NEJM Evidence). The stock is near its 52-week low ($3.42, about $210M value) after an October anxiety-drug failure and a HETLIOZ patent loss, while the company still books about $70M a quarter in sales. Approval could re-rate it; a rejection or delay likely takes it down another 20-30%. Small bet only.",
       "catalyst": "FDA PDUFA date Dec 12, 2026 for Quimilza (imsidolimab) in GPP; BYSANTI launch expected Q4 2026",
       "grade": "Lottery",
-      "stop": 3.88,
+      "stop": 5,
       "target": 4.4,
       "targetBase": 4.4,
       "targetBull": 6,
@@ -571,6 +571,19 @@
             {
               "title": "Seeking Alpha",
               "url": "https://seekingalpha.com/news/4681152-vanda-pharmaceuticals-jumps-on-report-of-hostile-bid-from-bausch-health"
+            }
+          ]
+        },
+        {
+          "text": "Dec 10 buzz scan: Vanda's board unanimously rejected Bausch Health's unsolicited non-binding .00/share all-cash proposal (received Nov 30) and adopted a limited-duration poison pill. Stock closed .62 (+31% vs .28), still below the  offer. X mentions spiked (recent about 119 vs prior median 17/day, 7.0x) and VNDA is the #4 StockTwits trending symbol, so the buzz is crowded/late. FDA PDUFA for Quimilza is still Dec 12. Hype check: organic, posts cite the Bloomberg/company rejection rather than paid promotion. Risk check: bid rejected plus poison pill means the  floor is not locked; stop raised 3.88 to 5.00, under today's gap low 5.42 and about 2x the pre-gap 14-day ATR (0.28).",
+          "sources": [
+            {
+              "title": "Vanda rejection PR (Dec 10, 10:51 ET)",
+              "url": "https://www.prnewswire.com/news-releases/vanda-pharmaceuticals-rejects-unsolicited-acquisition-proposal-from-bausch-health-302963597.html"
+            },
+            {
+              "title": "Reuters via Investing.com",
+              "url": "https://www.investing.com/news/stock-market-news/vanda-rejects-bausch-health-takeover-bid-adopts-poison-pill-5080212"
             }
           ]
         }
