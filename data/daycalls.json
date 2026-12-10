@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-09T13:01:34.881143-08:00",
-  "sessionDate": "2026-12-09",
-  "mode": "close",
+  "updated": "2026-12-10T05:58:23.437797-08:00",
+  "sessionDate": "2026-12-10",
+  "mode": "add",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -167,6 +167,87 @@
       "status": "pending",
       "last": 13.03,
       "lastAt": "2026-12-09T13:01:34.881143-08:00"
+    },
+    {
+      "id": "2026-12-10-FEIM",
+      "ticker": "FEIM",
+      "name": "Frequency Electronics",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "earnings-beat",
+        "gap-and-go",
+        "defense-space"
+      ],
+      "catalyst": "Q2 FY27 (Dec 9 after close): revenue $23.1M (+35% y/y), EPS $0.46 vs $0.18, record 27% operating margin and 56% gross margin, funded backlog ~$123M (+50% y/y); premarket ~+25% at 75.98 vs 60.74 close",
+      "thesis": "A large margin step-up with backlog growth and a reaffirmed $150M+ FY2029 revenue target gives a fresh post-earnings re-rate, and small-cap earnings gaps like this often drift for a few days. Buy the 72-77 zone (around the premarket print) for up to 3 days, aiming at about 82.5. Losing 68.4 (giving back roughly half of the gap) means the gap is failing; that invalidates the call.",
+      "sources": [
+        {
+          "title": "SEC 8-K Ex. 99.1: FEIM Q2 fiscal 2027 results",
+          "url": "https://www.sec.gov/Archives/edgar/data/0000039020/000118518526005898/feimex99-1.htm"
+        },
+        {
+          "title": "GlobeNewswire via Finviz: Frequency Electronics announces Q2 FY2027 results",
+          "url": "https://finviz.com/news/431911/frequency-electronics-inc-announces-second-quarter-of-fiscal-year-2027-financial-results"
+        }
+      ],
+      "calledAt": "2026-12-10T05:58:23.437797-08:00",
+      "calledSession": "2026-12-10",
+      "validThrough": "2026-12-10",
+      "entryType": "zone",
+      "entryLow": 72.0,
+      "entryHigh": 77.0,
+      "chasePct": 0.015,
+      "target": 82.5,
+      "stop": 68.4,
+      "targetPct": 0.10738255033557054,
+      "stopPct": -0.08187919463087245,
+      "rewardRisk": 1.3114754098360668,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 75.98,
+      "risk": "Thin name (~300K avg shares, light premarket volume) gapping +25% into a weak tape (SPY -0.6 to -1% premarket); gap could fade hard at the open.",
+      "status": "pending"
+    },
+    {
+      "id": "2026-12-10-LAES",
+      "ticker": "LAES",
+      "name": "SEALSQ Corp",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "Lottery",
+      "tags": [
+        "contract-win",
+        "gap-and-go",
+        "volume",
+        "penny"
+      ],
+      "catalyst": "Dec 9 after close: SEALSQ signed long-term purchase, license and development agreements with Texas Instruments (no dollar values disclosed); ~+19% premarket at 3.64 vs 3.06 close on ~11M premarket shares",
+      "thesis": "A Tier-1 chipmaker partnership is a credibility catalyst for a heavily traded post-quantum security momentum name, and premarket volume is already near a full day's average. Buy 3.40-3.70 for up to 2 days, aiming at 4.00. Losing 3.15 (back toward the prior close) means the news is being sold and invalidates the call.",
+      "sources": [
+        {
+          "title": "GlobeNewswire via Finviz: SEALSQ signs long-term purchase, license and development agreements with Texas Instruments",
+          "url": "https://finviz.com/news/432003/sealsq-signs-long-term-purchase-license-and-development-agreements-with-texas-instruments"
+        }
+      ],
+      "calledAt": "2026-12-10T05:58:23.437797-08:00",
+      "calledSession": "2026-12-10",
+      "validThrough": "2026-12-10",
+      "entryType": "zone",
+      "entryLow": 3.4,
+      "entryHigh": 3.7,
+      "chasePct": 0.015,
+      "target": 4.0,
+      "stop": 3.15,
+      "targetPct": 0.12676056338028174,
+      "stopPct": -0.11267605633802813,
+      "rewardRisk": 1.1250000000000007,
+      "maxHoldDays": 2,
+      "sizeHintPct": 0.04,
+      "priceAtCall": 3.64,
+      "risk": "No disclosed deal size and the agreements grant TI unspecified rights (6-K); a sub-$5 momentum name that has history of sell-the-news fades and possible dilution.",
+      "status": "pending"
     }
   ],
   "closed": [
