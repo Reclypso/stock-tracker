@@ -1362,9 +1362,9 @@
       "targetBase": 198,
       "targetBull": 212,
       "timeframe": "3-6 months",
-      "status": "open",
-      "exitDate": null,
-      "exitPrice": null,
+      "status": "closed",
+      "exitDate": "2026-12-10",
+      "exitPrice": 179.64,
       "notes": "",
       "reasons": [
         {
@@ -1418,7 +1418,9 @@
         "atr14": 3.5001,
         "stopAtr": 2.34,
         "size": "half"
-      }
+      },
+      "exitReason": "50-day: close 179.64 below the 50-day 180.16",
+      "resultPct": -3.26
     },
     {
       "id": "2026-12-08-IBN",
