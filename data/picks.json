@@ -575,7 +575,7 @@
           ]
         },
         {
-          "text": "Dec 10 buzz scan: Vanda's board unanimously rejected Bausch Health's unsolicited non-binding .00/share all-cash proposal (received Nov 30) and adopted a limited-duration poison pill. Stock closed .62 (+31% vs .28), still below the  offer. X mentions spiked (recent about 119 vs prior median 17/day, 7.0x) and VNDA is the #4 StockTwits trending symbol, so the buzz is crowded/late. FDA PDUFA for Quimilza is still Dec 12. Hype check: organic, posts cite the Bloomberg/company rejection rather than paid promotion. Risk check: bid rejected plus poison pill means the  floor is not locked; stop raised 3.88 to 5.00, under today's gap low 5.42 and about 2x the pre-gap 14-day ATR (0.28).",
+          "text": "Dec 10 buzz scan: Vanda's board unanimously rejected Bausch Health's unsolicited non-binding $7.00/share all-cash proposal (received Nov 30) and adopted a limited-duration poison pill. Stock closed $5.62 (+31% vs $4.28), still below the $7 offer. X mentions spiked (recent about 119 vs prior median 17/day, 7.0x) and VNDA is the #4 StockTwits trending symbol, so the buzz is crowded/late. FDA PDUFA for Quimilza is still Dec 12. Hype check: organic, posts cite the Bloomberg report and the company's rejection rather than paid promotion. Risk check: the rejected bid plus poison pill means the $7 floor is not locked; stop raised from $3.88 to $5.00, under today's gap low of $5.42 and about 2x the pre-gap 14-day ATR (0.28).",
           "sources": [
             {
               "title": "Vanda rejection PR (Dec 10, 10:51 ET)",
@@ -584,15 +584,6 @@
             {
               "title": "Reuters via Investing.com",
               "url": "https://www.investing.com/news/stock-market-news/vanda-rejects-bausch-health-takeover-bid-adopts-poison-pill-5080212"
-            }
-          ]
-        },
-        {
-          "text": "Correction to the Dec 10 buzz-scan line above: the dollar amounts were dropped by a shell escape. Vanda rejected Bausch Health's unsolicited non-binding $7.00/share all-cash proposal and adopted a limited-duration poison pill. VNDA closed $5.62 (+31% vs $4.28 prior close), still below the $7 offer. Stop raised from $3.88 to $5.00, under today's gap low of $5.42.",
-          "sources": [
-            {
-              "title": "Vanda rejection PR (Dec 10, 10:51 ET)",
-              "url": "https://www.prnewswire.com/news-releases/vanda-pharmaceuticals-rejects-unsolicited-acquisition-proposal-from-bausch-health-302963597.html"
             }
           ]
         }
