@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-11T06:35:45.757631-08:00",
+  "updated": "2026-12-11T07:54:13.101487-08:00",
   "sessionDate": "2026-12-11",
-  "mode": "open",
+  "mode": "check",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -64,13 +64,13 @@
       "priceAtCall": 75.98,
       "risk": "Thin name (~300K avg shares, light premarket volume) gapping +25% into a weak tape (SPY -0.6 to -1% premarket); gap could fade hard at the open.",
       "status": "open",
-      "last": 79.4894,
-      "lastAt": "2026-12-11T06:35:45.757631-08:00",
+      "last": 78.72,
+      "lastAt": "2026-12-11T07:54:13.101487-08:00",
       "entry": 76.43,
       "entryAt": "2026-12-10T07:50:03.032923-08:00",
       "entrySession": "2026-12-10",
       "timeStopDate": "2026-12-14",
-      "pnlPct": 0.04002878450870062,
+      "pnlPct": 0.029962056783985336,
       "stopHit": false,
       "targetHit": false
     },
@@ -112,13 +112,13 @@
       "priceAtCall": 3.64,
       "risk": "No disclosed deal size and the agreements grant TI unspecified rights (6-K); a sub-$5 momentum name that has history of sell-the-news fades and possible dilution.",
       "status": "open",
-      "last": 3.35,
-      "lastAt": "2026-12-11T06:35:45.757631-08:00",
+      "last": 3.29,
+      "lastAt": "2026-12-11T07:54:13.101487-08:00",
       "entry": 3.6514,
       "entryAt": "2026-12-10T06:45:42.112851-08:00",
       "entrySession": "2026-12-10",
       "timeStopDate": "2026-12-11",
-      "pnlPct": -0.08254368187544503,
+      "pnlPct": -0.0989757353343923,
       "stopHit": false,
       "targetHit": false
     },
@@ -163,8 +163,8 @@
       "priceAtCall": 107.03,
       "risk": "Macro-driven move: an oil rebound or new Middle East headlines can reverse it fast; airline gaps on oil often fade by the close.",
       "status": "pending",
-      "last": 108.945,
-      "lastAt": "2026-12-11T06:35:45.757631-08:00"
+      "last": 112.96,
+      "lastAt": "2026-12-11T07:54:13.101487-08:00"
     },
     {
       "id": "2026-12-11-CORT",
@@ -208,13 +208,13 @@
       "priceAtCall": 79.9,
       "risk": "A review extension is a delay, not an approval; the gap was already fading premarket (84 -> 80) and could fill. Biotech regulatory risk; small size.",
       "status": "open",
-      "last": 79.08,
-      "lastAt": "2026-12-11T06:35:45.757631-08:00",
+      "last": 75.61,
+      "lastAt": "2026-12-11T07:54:13.101487-08:00",
       "entry": 79.08,
       "entryAt": "2026-12-11T06:35:45.757631-08:00",
       "entrySession": "2026-12-11",
       "timeStopDate": "2026-12-15",
-      "pnlPct": 0.0,
+      "pnlPct": -0.043879615579160314,
       "stopHit": false,
       "targetHit": false
     }
