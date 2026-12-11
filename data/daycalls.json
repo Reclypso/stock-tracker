@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-10T13:00:59.273131-08:00",
-  "sessionDate": "2026-12-10",
-  "mode": "close",
+  "updated": "2026-12-11T05:55:30.714862-08:00",
+  "sessionDate": "2026-12-11",
+  "mode": "add",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -121,6 +121,91 @@
       "pnlPct": -0.07701155721093278,
       "stopHit": false,
       "targetHit": false
+    },
+    {
+      "id": "2026-12-11-UAL",
+      "ticker": "UAL",
+      "name": "United Airlines Holdings",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "sector-read-through",
+        "gap-and-go",
+        "oil-drop"
+      ],
+      "catalyst": "Brent fell more than 5% and WTI nearly 6% after a US House resolution on Iran military action and a change of Israeli PM eased strike risk; US airlines up ~5% premarket (UAL 107.03 vs 102.15 close at 8:52 ET)",
+      "thesis": "Fuel is the biggest variable cost for airlines, and a 5-6% oil drop on a geopolitical de-escalation is a sector re-rating catalyst that often carries for a few sessions. UAL sits right at its 20/50/200-day averages (all within 1%), so the gap lifts it out of a flat base with room toward 112. Buy 105.5-107.5 for up to 2 days. Losing 101.8 (a full gap fill below the 102.15 prior close) invalidates it.",
+      "sources": [
+        {
+          "title": "Investing.com via Yahoo: Airline stocks rise as oil prices slide on easing Middle East tensions",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/airline-stocks-rise-oil-prices-125524544.html"
+        },
+        {
+          "title": "InvestorsHub via Finviz: US airline shares rise as Brent and WTI fall more than 5%",
+          "url": "https://finviz.com/news/432722/us-airline-shares-rise-as-brent-and-wti-crude-prices-fall-more-than-5-amid-middle-east-developments"
+        }
+      ],
+      "calledAt": "2026-12-11T05:55:30.714862-08:00",
+      "calledSession": "2026-12-11",
+      "validThrough": "2026-12-11",
+      "entryType": "zone",
+      "entryLow": 105.5,
+      "entryHigh": 107.5,
+      "chasePct": 0.015,
+      "target": 112.0,
+      "stop": 101.8,
+      "targetPct": 0.05164319248826299,
+      "stopPct": -0.04413145539906105,
+      "rewardRisk": 1.1702127659574462,
+      "maxHoldDays": 2,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 107.03,
+      "risk": "Macro-driven move: an oil rebound or new Middle East headlines can reverse it fast; airline gaps on oil often fade by the close.",
+      "status": "pending"
+    },
+    {
+      "id": "2026-12-11-CORT",
+      "ticker": "CORT",
+      "name": "Corcept Therapeutics",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "Lottery",
+      "tags": [
+        "fda",
+        "gap-and-go",
+        "biotech",
+        "volume"
+      ],
+      "catalyst": "FDA extended the relacorilant (hypercortisolism) NDA review by 90 days to a March 17, 2027 PDUFA date rather than issuing a decision; stock +15.7% premarket at 79.90 vs 69.05 close (touched ~84 earlier), on top of a Dec 7 EC approval of Lif",
+      "thesis": "Investors are treating the extension (after a Dec 2025 CRL) as a sign that the resubmission is being worked through rather than rejected, and a $7.5B name with 2.4x relative volume can keep re-rating toward its 50-day average (~87). Buy 77-80.5 for up to 3 days, aiming at 86. It already faded from ~84 to ~80 premarket, so losing 73.5 (about half the gap) means the relief rally failed.",
+      "sources": [
+        {
+          "title": "Investing.com: Corcept stock surges 30% following FDA review extension for relacorilant",
+          "url": "https://www.investing.com/news/stock-market-news/corcept-stock-surges-30-following-fda-review-extension-for-relacorilant-5082018"
+        },
+        {
+          "title": "Business Wire via Finviz: Corcept receives extension of FDA review period for relacorilant NDA",
+          "url": "https://finviz.com/news/432705/corcept-receives-extension-of-fda-review-period-for-its-new-drug-application-for-relacorilant-to-treat-patients-with-hypercortisolism"
+        }
+      ],
+      "calledAt": "2026-12-11T05:55:30.714862-08:00",
+      "calledSession": "2026-12-11",
+      "validThrough": "2026-12-11",
+      "entryType": "zone",
+      "entryLow": 77.0,
+      "entryHigh": 80.5,
+      "chasePct": 0.015,
+      "target": 86.0,
+      "stop": 73.5,
+      "targetPct": 0.09206349206349196,
+      "stopPct": -0.06666666666666665,
+      "rewardRisk": 1.380952380952381,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.04,
+      "priceAtCall": 79.9,
+      "risk": "A review extension is a delay, not an approval; the gap was already fading premarket (84 -> 80) and could fill. Biotech regulatory risk; small size.",
+      "status": "pending"
     }
   ],
   "closed": [
