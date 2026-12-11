@@ -503,7 +503,7 @@
       "thesis": "Lottery: FDA decides Vanda's Quimilza (imsidolimab, an IL-36 antibody for generalized pustular psoriasis, a rare severe skin disease) by Dec 12. Phase 3 hit its goal (published in NEJM Evidence). The stock is near its 52-week low ($3.42, about $210M value) after an October anxiety-drug failure and a HETLIOZ patent loss, while the company still books about $70M a quarter in sales. Approval could re-rate it; a rejection or delay likely takes it down another 20-30%. Small bet only.",
       "catalyst": "FDA PDUFA date Dec 12, 2026 for Quimilza (imsidolimab) in GPP; BYSANTI launch expected Q4 2026",
       "grade": "Lottery",
-      "stop": 5,
+      "stop": 5.4,
       "target": 4.4,
       "targetBase": 4.4,
       "targetBull": 6,
@@ -584,6 +584,15 @@
             {
               "title": "Reuters via Investing.com",
               "url": "https://www.investing.com/news/stock-market-news/vanda-rejects-bausch-health-takeover-bid-adopts-poison-pill-5080212"
+            }
+          ]
+        },
+        {
+          "text": "Dec 11 buzz scan: VNDA is on StockTwits trending after Bausch Health's unsolicited buyout bid (Dec 10, +40% day) that Vanda's board rejected, with call-heavy options and 62% short-sale volume. Crowded into the Dec 12 FDA decision, so stop tightened 5.00 -> 5.40, just under the bid-day low 5.42 and today's low 5.43. Hype check: organic, tied to the 8-K and the Bausch proposal. Risk check: binary FDA decision Saturday plus bid could be withdrawn; gap-through risk with GEX negative.",
+          "sources": [
+            {
+              "title": "Vanda 8-K (Dec 10)",
+              "url": "https://www.sec.gov/Archives/edgar/data/1347178/000119312526493922/0001193125-26-493922-index.htm"
             }
           ]
         }
