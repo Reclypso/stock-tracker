@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-11T11:52:10.864949-08:00",
+  "updated": "2026-12-11T13:02:42.933266-08:00",
   "sessionDate": "2026-12-11",
-  "mode": "check",
+  "mode": "close",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -64,107 +64,15 @@
       "priceAtCall": 75.98,
       "risk": "Thin name (~300K avg shares, light premarket volume) gapping +25% into a weak tape (SPY -0.6 to -1% premarket); gap could fade hard at the open.",
       "status": "open",
-      "last": 78.75,
-      "lastAt": "2026-12-11T11:52:10.864949-08:00",
+      "last": 80.34,
+      "lastAt": "2026-12-11T13:02:42.933266-08:00",
       "entry": 76.43,
       "entryAt": "2026-12-10T07:50:03.032923-08:00",
       "entrySession": "2026-12-10",
       "timeStopDate": "2026-12-14",
-      "pnlPct": 0.030354572811723157,
+      "pnlPct": 0.05115792228182636,
       "stopHit": false,
       "targetHit": false
-    },
-    {
-      "id": "2026-12-10-LAES",
-      "ticker": "LAES",
-      "name": "SEALSQ Corp",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "Lottery",
-      "tags": [
-        "contract-win",
-        "gap-and-go",
-        "volume",
-        "penny"
-      ],
-      "catalyst": "Dec 9 after close: SEALSQ signed long-term purchase, license and development agreements with Texas Instruments (no dollar values disclosed); ~+19% premarket at 3.64 vs 3.06 close on ~11M premarket shares",
-      "thesis": "A Tier-1 chipmaker partnership is a credibility catalyst for a heavily traded post-quantum security momentum name, and premarket volume is already near a full day's average. Buy 3.40-3.70 for up to 2 days, aiming at 4.00. Losing 3.15 (back toward the prior close) means the news is being sold and invalidates the call.",
-      "sources": [
-        {
-          "title": "GlobeNewswire via Finviz: SEALSQ signs long-term purchase, license and development agreements with Texas Instruments",
-          "url": "https://finviz.com/news/432003/sealsq-signs-long-term-purchase-license-and-development-agreements-with-texas-instruments"
-        }
-      ],
-      "calledAt": "2026-12-10T05:58:23.437797-08:00",
-      "calledSession": "2026-12-10",
-      "validThrough": "2026-12-10",
-      "entryType": "zone",
-      "entryLow": 3.4,
-      "entryHigh": 3.7,
-      "chasePct": 0.015,
-      "target": 4.0,
-      "stop": 3.15,
-      "targetPct": 0.12676056338028174,
-      "stopPct": -0.11267605633802813,
-      "rewardRisk": 1.1250000000000007,
-      "maxHoldDays": 2,
-      "sizeHintPct": 0.04,
-      "priceAtCall": 3.64,
-      "risk": "No disclosed deal size and the agreements grant TI unspecified rights (6-K); a sub-$5 momentum name that has history of sell-the-news fades and possible dilution.",
-      "status": "open",
-      "last": 3.3456,
-      "lastAt": "2026-12-11T11:52:10.864949-08:00",
-      "entry": 3.6514,
-      "entryAt": "2026-12-10T06:45:42.112851-08:00",
-      "entrySession": "2026-12-10",
-      "timeStopDate": "2026-12-11",
-      "pnlPct": -0.08374869912910121,
-      "stopHit": false,
-      "targetHit": false
-    },
-    {
-      "id": "2026-12-11-UAL",
-      "ticker": "UAL",
-      "name": "United Airlines Holdings",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "B",
-      "tags": [
-        "sector-read-through",
-        "gap-and-go",
-        "oil-drop"
-      ],
-      "catalyst": "Brent fell more than 5% and WTI nearly 6% after a US House resolution on Iran military action and a change of Israeli PM eased strike risk; US airlines up ~5% premarket (UAL 107.03 vs 102.15 close at 8:52 ET)",
-      "thesis": "Fuel is the biggest variable cost for airlines, and a 5-6% oil drop on a geopolitical de-escalation is a sector re-rating catalyst that often carries for a few sessions. UAL sits right at its 20/50/200-day averages (all within 1%), so the gap lifts it out of a flat base with room toward 112. Buy 105.5-107.5 for up to 2 days. Losing 101.8 (a full gap fill below the 102.15 prior close) invalidates it.",
-      "sources": [
-        {
-          "title": "Investing.com via Yahoo: Airline stocks rise as oil prices slide on easing Middle East tensions",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/airline-stocks-rise-oil-prices-125524544.html"
-        },
-        {
-          "title": "InvestorsHub via Finviz: US airline shares rise as Brent and WTI fall more than 5%",
-          "url": "https://finviz.com/news/432722/us-airline-shares-rise-as-brent-and-wti-crude-prices-fall-more-than-5-amid-middle-east-developments"
-        }
-      ],
-      "calledAt": "2026-12-11T05:55:30.714862-08:00",
-      "calledSession": "2026-12-11",
-      "validThrough": "2026-12-11",
-      "entryType": "zone",
-      "entryLow": 105.5,
-      "entryHigh": 107.5,
-      "chasePct": 0.015,
-      "target": 112.0,
-      "stop": 101.8,
-      "targetPct": 0.05164319248826299,
-      "stopPct": -0.04413145539906105,
-      "rewardRisk": 1.1702127659574462,
-      "maxHoldDays": 2,
-      "sizeHintPct": 0.12,
-      "priceAtCall": 107.03,
-      "risk": "Macro-driven move: an oil rebound or new Middle East headlines can reverse it fast; airline gaps on oil often fade by the close.",
-      "status": "pending",
-      "last": 112.12,
-      "lastAt": "2026-12-11T11:52:10.864949-08:00"
     },
     {
       "id": "2026-12-11-HWM",
@@ -210,8 +118,8 @@
       "priceAtCall": 235.44,
       "risk": "Already +6% on the day in a large cap whose typical daily move is ~1.3%; intraday volume is running light versus its 20-day average, and the Sept 9 high near 238.6 is overhead. May never trigger.",
       "status": "pending",
-      "last": 233.875,
-      "lastAt": "2026-12-11T11:52:10.864949-08:00"
+      "last": 234.2,
+      "lastAt": "2026-12-11T13:02:42.933266-08:00"
     }
   ],
   "closed": [
@@ -2314,18 +2222,117 @@
       "exitAt": "2026-12-11T11:52:10.864949-08:00",
       "exit": 73.23,
       "daysHeld": 1
+    },
+    {
+      "id": "2026-12-10-LAES",
+      "ticker": "LAES",
+      "name": "SEALSQ Corp",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "Lottery",
+      "tags": [
+        "contract-win",
+        "gap-and-go",
+        "volume",
+        "penny"
+      ],
+      "catalyst": "Dec 9 after close: SEALSQ signed long-term purchase, license and development agreements with Texas Instruments (no dollar values disclosed); ~+19% premarket at 3.64 vs 3.06 close on ~11M premarket shares",
+      "thesis": "A Tier-1 chipmaker partnership is a credibility catalyst for a heavily traded post-quantum security momentum name, and premarket volume is already near a full day's average. Buy 3.40-3.70 for up to 2 days, aiming at 4.00. Losing 3.15 (back toward the prior close) means the news is being sold and invalidates the call.",
+      "sources": [
+        {
+          "title": "GlobeNewswire via Finviz: SEALSQ signs long-term purchase, license and development agreements with Texas Instruments",
+          "url": "https://finviz.com/news/432003/sealsq-signs-long-term-purchase-license-and-development-agreements-with-texas-instruments"
+        }
+      ],
+      "calledAt": "2026-12-10T05:58:23.437797-08:00",
+      "calledSession": "2026-12-10",
+      "validThrough": "2026-12-10",
+      "entryType": "zone",
+      "entryLow": 3.4,
+      "entryHigh": 3.7,
+      "chasePct": 0.015,
+      "target": 4.0,
+      "stop": 3.15,
+      "targetPct": 0.12676056338028174,
+      "stopPct": -0.11267605633802813,
+      "rewardRisk": 1.1250000000000007,
+      "maxHoldDays": 2,
+      "sizeHintPct": 0.04,
+      "priceAtCall": 3.64,
+      "risk": "No disclosed deal size and the agreements grant TI unspecified rights (6-K); a sub-$5 momentum name that has history of sell-the-news fades and possible dilution.",
+      "status": "time",
+      "last": 3.38,
+      "lastAt": "2026-12-11T13:02:42.933266-08:00",
+      "entry": 3.6514,
+      "entryAt": "2026-12-10T06:45:42.112851-08:00",
+      "entrySession": "2026-12-10",
+      "timeStopDate": "2026-12-11",
+      "pnlPct": -0.0743276551459715,
+      "stopHit": false,
+      "targetHit": false,
+      "exitReason": "time",
+      "exitAt": "2026-12-11T13:02:42.933266-08:00",
+      "exit": 3.38,
+      "daysHeld": 2
+    },
+    {
+      "id": "2026-12-11-UAL",
+      "ticker": "UAL",
+      "name": "United Airlines Holdings",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "sector-read-through",
+        "gap-and-go",
+        "oil-drop"
+      ],
+      "catalyst": "Brent fell more than 5% and WTI nearly 6% after a US House resolution on Iran military action and a change of Israeli PM eased strike risk; US airlines up ~5% premarket (UAL 107.03 vs 102.15 close at 8:52 ET)",
+      "thesis": "Fuel is the biggest variable cost for airlines, and a 5-6% oil drop on a geopolitical de-escalation is a sector re-rating catalyst that often carries for a few sessions. UAL sits right at its 20/50/200-day averages (all within 1%), so the gap lifts it out of a flat base with room toward 112. Buy 105.5-107.5 for up to 2 days. Losing 101.8 (a full gap fill below the 102.15 prior close) invalidates it.",
+      "sources": [
+        {
+          "title": "Investing.com via Yahoo: Airline stocks rise as oil prices slide on easing Middle East tensions",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/airline-stocks-rise-oil-prices-125524544.html"
+        },
+        {
+          "title": "InvestorsHub via Finviz: US airline shares rise as Brent and WTI fall more than 5%",
+          "url": "https://finviz.com/news/432722/us-airline-shares-rise-as-brent-and-wti-crude-prices-fall-more-than-5-amid-middle-east-developments"
+        }
+      ],
+      "calledAt": "2026-12-11T05:55:30.714862-08:00",
+      "calledSession": "2026-12-11",
+      "validThrough": "2026-12-11",
+      "entryType": "zone",
+      "entryLow": 105.5,
+      "entryHigh": 107.5,
+      "chasePct": 0.015,
+      "target": 112.0,
+      "stop": 101.8,
+      "targetPct": 0.05164319248826299,
+      "stopPct": -0.04413145539906105,
+      "rewardRisk": 1.1702127659574462,
+      "maxHoldDays": 2,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 107.03,
+      "risk": "Macro-driven move: an oil rebound or new Middle East headlines can reverse it fast; airline gaps on oil often fade by the close.",
+      "status": "expired",
+      "last": 113.21,
+      "lastAt": "2026-12-11T13:02:42.933266-08:00",
+      "exitReason": "no-fill",
+      "exitAt": "2026-12-11T13:02:42.933266-08:00",
+      "pnlPct": null
     }
   ],
   "stats": {
-    "closedCount": 20,
-    "noFillCount": 24,
+    "closedCount": 21,
+    "noFillCount": 25,
     "winCount": 4,
-    "winRatePct": 0.2,
-    "avgPnlPct": -0.025522361184975178,
+    "winRatePct": 0.19047619047619047,
+    "avgPnlPct": -0.02784642280216548,
     "avgWinPct": 0.022529994109344864,
-    "avgLossPct": -0.03753545000855519,
-    "sumPnlPct": -0.5104472236995036,
-    "avgDaysHeld": 1.8,
+    "avgLossPct": -0.03969969736957968,
+    "sumPnlPct": -0.5847748788454751,
+    "avgDaysHeld": 1.8095238095238095,
     "byGrade": {
       "A": {
         "n": 1,
@@ -2338,9 +2345,9 @@
         "avgPnlPct": -0.02002480021491561
       },
       "Lottery": {
-        "n": 2,
+        "n": 3,
         "winRatePct": 0.0,
-        "avgPnlPct": -0.07408848949813318
+        "avgPnlPct": -0.07416821138074596
       }
     }
   }
