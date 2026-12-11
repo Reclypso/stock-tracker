@@ -1685,6 +1685,100 @@
         "stopAtr": 2.52,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-11-CHD",
+      "ticker": "CHD",
+      "company": "Church & Dwight",
+      "dateCalled": "2026-12-11",
+      "calledAt": "2026-12-11T21:57:10.462Z",
+      "priceAtCall": 111.59,
+      "entryTrigger": 115.6,
+      "side": "long",
+      "type": "macro",
+      "thesis": "Macro (long-term): defensive rotation under a hiking Fed. The Fed hiked to 4.00-4.25% on Dec 9 and projects two more hikes in 2027, Nov core CPI rose to 2.9%, the dollar is at a 21-month high and SPY/QQQ are below both MAs (RED regime). Consumer staples (XLP) is the only S&P sector still in Stage 2; within it, Church & Dwight is the machine-A name (TT 7/7, accelerating EPS): Q3 organic sales +5.1% on 4.6% volume, gross margin +170bp, adj. EPS +13.6%, FY organic guide raised to ~5% and Q4 adj. EPS guided +17-19%. Cheaper oil (Brent < $85, lowest since August) eases its resin/transport cost pressure. Buy only on a close above 115.60 (clears the 115.50 Dec 7 all-time high); half size (RED). Grade B, not A, because of heavy discretionary insider selling.",
+      "catalyst": "Breakout above 115.50 ATH; Q4 2026 results + 2027 outlook ~late Jan/early Feb 2027 (Q4 adj. EPS guided +17-19%); Fed/CPI risk-off rotation into staples",
+      "grade": "B",
+      "stop": 109.5,
+      "initialStop": 109.5,
+      "target": 128,
+      "targetBase": 128,
+      "targetBull": 138,
+      "timeframe": "6-12 months",
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Machine rubric A (compounder 83/100): TT 7/7, accelerating EPS 2q+, quality and clean balance sheet; RS 67; soft risk heavy discretionary insider selling. Graded down to B. 50-day 107.7, 3.4% below the 115.50 high, 3-month +18%.",
+          "sources": []
+        },
+        {
+          "text": "Q3 2026: organic sales +5.1% (volume +4.6%), gross margin 46.8% (+170bp), adj. EPS $0.92 (+13.6%) beat; FY organic guide raised to ~5%; Q4 adj. EPS guided +17-19%.",
+          "sources": [
+            {
+              "title": "Church & Dwight Q3 2026 release (Oct 30)",
+              "url": "https://investor.churchdwight.com/Investors/news/news-details/2026/Church--Dwight-Delivers-Strong-Third-Quarter-Results/default.aspx"
+            },
+            {
+              "title": "8-K Exhibit 99.1",
+              "url": "https://www.sec.gov/Archives/edgar/data/313927/000119312526439864/chd-ex99_1.htm"
+            }
+          ]
+        },
+        {
+          "text": "Macro: Fed hiked 25bp to 4.00-4.25% Dec 9 with two more 2027 hikes projected; Nov CPI 3.7%, core 2.9%; dollar at a 21-month high; S&P -3.2% on the week. Staples (XLP) is the only S&P sector ETF still in Stage 2 (+13pp RS vs SPY over 3 months).",
+          "sources": [
+            {
+              "title": "Edward Jones daily recap Dec 11 2026",
+              "url": "https://www.edwardjones.com/us-en/market-news-insights/stock-market-news/daily-market-recap"
+            },
+            {
+              "title": "CNBC markets Dec 11 2026",
+              "url": "https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html"
+            }
+          ]
+        },
+        {
+          "text": "Oil at a 4-month low (Brent ~$84.8, WTI ~$77.2) on Iran de-escalation hopes eases the Middle East commodity/transport cost pressure CHD flagged in Q3.",
+          "sources": [
+            {
+              "title": "Reuters via Investing.com Dec 11 2026",
+              "url": "https://www.investing.com/news/commodities-news/oil-falls-after-us-house-vote-to-curb-iran-war-netanyahu-ouster-5080882"
+            }
+          ]
+        },
+        {
+          "text": "Risk check: large cap ($26B), $250M/day traded, tight spread; no offerings; heavy discretionary insider selling (~$18M by 8 insiders in 90d, incl. a director $1.3M on Dec 4 and EVP sale Dec 9) = soft risk, grade cut to B; NAD told CHD to drop '#1 liquid detergent' claims Dec 9 (P&G challenge, minor); not extended (3% under high, 3.6% above 50-day); stop 109.50 under the Dec 1 low 109.73 = 3.1 ATR (ATR 1.98) below the trigger; event risk Q4 earnings late Jan/early Feb 2027 and PPI Dec 15/Jan FOMC; GEX negative so gap risk is higher. X: no mention spike (84 posts peak/day). XLP options put-heavy today (hedging).",
+          "sources": [
+            {
+              "title": "NAD decision Dec 9 2026",
+              "url": "https://www.globenewswire.com/news-release/2026/12/09/3418340/0/en/national-advertising-division-recommends-church-dwight-discontinue-1-liquid-detergent-brand-claims.html"
+            },
+            {
+              "title": "Insider sale report Dec 10 2026",
+              "url": "https://transcriptdaily.com/2026/12/10/insider-selling-church-dwight-nysechd-director-sells-1312567-50-in-stock.html"
+            }
+          ]
+        }
+      ],
+      "baseTimeframe": "6-9 months",
+      "bullTimeframe": "9-15 months",
+      "bullCase": "2027 guide shows organic growth >=4% with continued gross-margin expansion while the Fed keeps hiking and tech stays in Stage 4, so staples get a higher multiple",
+      "horizon": "swing",
+      "sector": "Consumer Defensive",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-11T21:57:12Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 2.0872,
+        "stopAtr": 2.92,
+        "size": "half"
+      }
     }
   ]
 }
