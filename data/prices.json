@@ -49,10 +49,10 @@
       "time": "2026-12-10T21:22:25Z"
     },
     "IBB": {
-      "changePct": -2.64,
-      "prevClose": 225.0,
+      "changePct": -3.08,
+      "prevClose": 226.0,
       "price": 219.05,
-      "time": "2026-12-10T21:50:03Z"
+      "time": "2026-12-11T06:14:51Z"
     },
     "IBN": {
       "changePct": -1.28,
@@ -61,10 +61,10 @@
       "time": "2026-12-10T21:22:25Z"
     },
     "LNG": {
-      "changePct": -0.79,
-      "prevClose": 323.4,
+      "changePct": -0.82,
+      "prevClose": 323.5,
       "price": 320.84,
-      "time": "2026-12-10T21:50:03Z"
+      "time": "2026-12-11T06:14:51Z"
     },
     "MGNI": {
       "changePct": -1.65,
@@ -73,10 +73,10 @@
       "time": "2026-12-10T21:22:25Z"
     },
     "QNST": {
-      "changePct": -4.54,
-      "prevClose": 22.46,
+      "changePct": -4.67,
+      "prevClose": 22.49,
       "price": 21.44,
-      "time": "2026-12-10T21:50:03Z"
+      "time": "2026-12-11T06:14:51Z"
     },
     "SN": {
       "changePct": -0.84,
@@ -103,17 +103,17 @@
       "time": "2026-12-10T21:22:25Z"
     },
     "VNDA": {
-      "changePct": 29.68,
+      "changePct": 29.79,
       "prevClose": 4.33,
-      "price": 5.615,
-      "time": "2026-12-10T21:22:25Z"
+      "price": 5.62,
+      "time": "2026-12-11T06:14:51Z"
     },
     "XERS": {
-      "changePct": -2.47,
-      "prevClose": 19.0,
+      "changePct": -2.22,
+      "prevClose": 18.95,
       "price": 18.53,
-      "time": "2026-12-10T21:50:03Z"
+      "time": "2026-12-11T06:14:51Z"
     }
   },
-  "updated": "2026-12-10T21:50:03Z"
+  "updated": "2026-12-11T06:14:51Z"
 }
