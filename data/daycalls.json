@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T09:48:43.152163-08:00",
+  "updated": "2026-12-11T09:57:33.359756-08:00",
   "sessionDate": "2026-12-11",
   "mode": "check",
   "book": "calls",
@@ -64,13 +64,13 @@
       "priceAtCall": 75.98,
       "risk": "Thin name (~300K avg shares, light premarket volume) gapping +25% into a weak tape (SPY -0.6 to -1% premarket); gap could fade hard at the open.",
       "status": "open",
-      "last": 79.25,
-      "lastAt": "2026-12-11T09:48:43.152163-08:00",
+      "last": 79.24,
+      "lastAt": "2026-12-11T09:57:33.359756-08:00",
       "entry": 76.43,
       "entryAt": "2026-12-10T07:50:03.032923-08:00",
       "entrySession": "2026-12-10",
       "timeStopDate": "2026-12-14",
-      "pnlPct": 0.036896506607353,
+      "pnlPct": 0.036765667931440316,
       "stopHit": false,
       "targetHit": false
     },
@@ -112,13 +112,13 @@
       "priceAtCall": 3.64,
       "risk": "No disclosed deal size and the agreements grant TI unspecified rights (6-K); a sub-$5 momentum name that has history of sell-the-news fades and possible dilution.",
       "status": "open",
-      "last": 3.31,
-      "lastAt": "2026-12-11T09:48:43.152163-08:00",
+      "last": 3.3274,
+      "lastAt": "2026-12-11T09:57:33.359756-08:00",
       "entry": 3.6514,
       "entryAt": "2026-12-10T06:45:42.112851-08:00",
       "entrySession": "2026-12-10",
       "timeStopDate": "2026-12-11",
-      "pnlPct": -0.09349838418140988,
+      "pnlPct": -0.0887330886783152,
       "stopHit": false,
       "targetHit": false
     },
@@ -163,8 +163,8 @@
       "priceAtCall": 107.03,
       "risk": "Macro-driven move: an oil rebound or new Middle East headlines can reverse it fast; airline gaps on oil often fade by the close.",
       "status": "pending",
-      "last": 112.7675,
-      "lastAt": "2026-12-11T09:48:43.152163-08:00"
+      "last": 112.97,
+      "lastAt": "2026-12-11T09:57:33.359756-08:00"
     },
     {
       "id": "2026-12-11-CORT",
@@ -208,15 +208,62 @@
       "priceAtCall": 79.9,
       "risk": "A review extension is a delay, not an approval; the gap was already fading premarket (84 -> 80) and could fill. Biotech regulatory risk; small size.",
       "status": "open",
-      "last": 74.185,
-      "lastAt": "2026-12-11T09:48:43.152163-08:00",
+      "last": 74.195,
+      "lastAt": "2026-12-11T09:57:33.359756-08:00",
       "entry": 79.08,
       "entryAt": "2026-12-11T06:35:45.757631-08:00",
       "entrySession": "2026-12-11",
       "timeStopDate": "2026-12-15",
-      "pnlPct": -0.06189934243803741,
+      "pnlPct": -0.06177288821446647,
       "stopHit": false,
       "targetHit": false
+    },
+    {
+      "id": "2026-12-11-HWM",
+      "ticker": "HWM",
+      "name": "Howmet Aerospace",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "analyst-upgrade",
+        "breakout"
+      ],
+      "catalyst": "Wells Fargo upgraded Howmet to Overweight from Equal-Weight and raised its price target to $275 from $255 (Dec 11); stock +6.1% at 235.44 vs 222.01 close, pressing the high of day (235.98) and above the Dec 9 high of 234.51",
+      "thesis": "A fresh upgrade from a neutral to a positive rating, with a $275 target (~17% above here), is landing on a stock that has climbed all session in a steady staircase and is now clearing its early-December highs (233-234.5). A break of today's 235.98 high opens the Sept 9 gap area near 238.6 and then the 243-246 zone from early September. Buy a break above 236.00 (chase cap about 239.54), hold up to 2 trading days, target 243.50 (+3.2%). Losing 230.80, under the late-morning shelf around 231.2-231.7, means the upgrade pop is fading.",
+      "sources": [
+        {
+          "title": "GuruFocus: HWM upgraded by Wells Fargo to Overweight, target raised to $275",
+          "url": "https://www.gurufocus.com/news/9252471/hwm-upgraded-by-wells-fargo-to-overweight-target-raised-to-275"
+        },
+        {
+          "title": "CNBC: Friday's biggest analyst calls (Wells Fargo upgrades Howmet to Overweight)",
+          "url": "https://www.cnbc.com/2026/12/11/fridays-biggest-analyst-calls.html"
+        },
+        {
+          "title": "MarketBeat: Howmet Aerospace stock rating upgraded by Wells Fargo",
+          "url": "https://www.marketbeat.com/instant-alerts/analyst-howmet-aerospace-nyse-hwm-stock-rating-upgraded-by-wells-fargo-company-2026-12-11/"
+        }
+      ],
+      "calledAt": "2026-12-11T09:57:29.068950-08:00",
+      "calledSession": "2026-12-11",
+      "validThrough": "2026-12-14",
+      "entryType": "breakout",
+      "entryLow": 236.0,
+      "entryHigh": 236.0,
+      "chasePct": 0.015,
+      "target": 243.5,
+      "stop": 230.8,
+      "targetPct": 0.03177966101694918,
+      "stopPct": -0.02203389830508473,
+      "rewardRisk": 1.4423076923076954,
+      "maxHoldDays": 2,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 235.44,
+      "risk": "Already +6% on the day in a large cap whose typical daily move is ~1.3%; intraday volume is running light versus its 20-day average, and the Sept 9 high near 238.6 is overhead. May never trigger.",
+      "status": "pending",
+      "last": 235.44,
+      "lastAt": "2026-12-11T09:57:33.359756-08:00"
     }
   ],
   "closed": [
