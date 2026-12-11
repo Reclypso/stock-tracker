@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T07:54:13.101487-08:00",
+  "updated": "2026-12-11T09:48:43.152163-08:00",
   "sessionDate": "2026-12-11",
   "mode": "check",
   "book": "calls",
@@ -64,13 +64,13 @@
       "priceAtCall": 75.98,
       "risk": "Thin name (~300K avg shares, light premarket volume) gapping +25% into a weak tape (SPY -0.6 to -1% premarket); gap could fade hard at the open.",
       "status": "open",
-      "last": 78.72,
-      "lastAt": "2026-12-11T07:54:13.101487-08:00",
+      "last": 79.25,
+      "lastAt": "2026-12-11T09:48:43.152163-08:00",
       "entry": 76.43,
       "entryAt": "2026-12-10T07:50:03.032923-08:00",
       "entrySession": "2026-12-10",
       "timeStopDate": "2026-12-14",
-      "pnlPct": 0.029962056783985336,
+      "pnlPct": 0.036896506607353,
       "stopHit": false,
       "targetHit": false
     },
@@ -112,13 +112,13 @@
       "priceAtCall": 3.64,
       "risk": "No disclosed deal size and the agreements grant TI unspecified rights (6-K); a sub-$5 momentum name that has history of sell-the-news fades and possible dilution.",
       "status": "open",
-      "last": 3.29,
-      "lastAt": "2026-12-11T07:54:13.101487-08:00",
+      "last": 3.31,
+      "lastAt": "2026-12-11T09:48:43.152163-08:00",
       "entry": 3.6514,
       "entryAt": "2026-12-10T06:45:42.112851-08:00",
       "entrySession": "2026-12-10",
       "timeStopDate": "2026-12-11",
-      "pnlPct": -0.0989757353343923,
+      "pnlPct": -0.09349838418140988,
       "stopHit": false,
       "targetHit": false
     },
@@ -163,8 +163,8 @@
       "priceAtCall": 107.03,
       "risk": "Macro-driven move: an oil rebound or new Middle East headlines can reverse it fast; airline gaps on oil often fade by the close.",
       "status": "pending",
-      "last": 112.96,
-      "lastAt": "2026-12-11T07:54:13.101487-08:00"
+      "last": 112.7675,
+      "lastAt": "2026-12-11T09:48:43.152163-08:00"
     },
     {
       "id": "2026-12-11-CORT",
@@ -208,13 +208,13 @@
       "priceAtCall": 79.9,
       "risk": "A review extension is a delay, not an approval; the gap was already fading premarket (84 -> 80) and could fill. Biotech regulatory risk; small size.",
       "status": "open",
-      "last": 75.61,
-      "lastAt": "2026-12-11T07:54:13.101487-08:00",
+      "last": 74.185,
+      "lastAt": "2026-12-11T09:48:43.152163-08:00",
       "entry": 79.08,
       "entryAt": "2026-12-11T06:35:45.757631-08:00",
       "entrySession": "2026-12-11",
       "timeStopDate": "2026-12-15",
-      "pnlPct": -0.043879615579160314,
+      "pnlPct": -0.06189934243803741,
       "stopHit": false,
       "targetHit": false
     }
