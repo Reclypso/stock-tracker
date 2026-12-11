@@ -1779,6 +1779,105 @@
         "stopAtr": 2.92,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-11-CHWY",
+      "ticker": "CHWY",
+      "company": "Chewy, Inc.",
+      "dateCalled": "2026-12-11",
+      "calledAt": "2026-12-11T23:05:59.647Z",
+      "priceAtCall": 26.72,
+      "entryTrigger": 27.3,
+      "side": "long",
+      "type": "swing",
+      "thesis": "Medium-term: held earnings-gap drift (PEAD v2 #6). Q3 FY26 beat-and-raise on Dec 9 gapped CHWY +20% on 6.7x volume; the gap held 3 closes and on Dec 11 the stock absorbed a BC Partners $24 block sale plus a $200M company buyback, reversing from $24.28 premarket to close $26.72 near the gap-day high. Buy a close/break above $27.30 (over the $27.25 gap-day high); half size (RED regime, pivot exception caps at B).",
+      "catalyst": "Q3 FY26 beat + raised FY26 outlook (Dec 9); new $1.25B buyback; $200M repurchase of BC Partners shares closing Dec 14",
+      "grade": "B",
+      "stop": 24.4,
+      "initialStop": 24.4,
+      "target": 33,
+      "targetBase": 33,
+      "targetBull": 36,
+      "timeframe": null,
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Q3 FY26: net sales $3.38B (+8.3%, organic +6.4%), both above the high end of guidance; adj. EBITDA margin 6.8% (+100 bp); adj. EPS $0.39 (+$0.07); Autoship 84.7% of sales, +9.4%",
+          "sources": [
+            {
+              "title": "Chewy Q3 2026 release",
+              "url": "https://investor.chewy.com/news-and-events/news/news-details/2026/Chewy-Announces-Third-Quarter-2026-Financial-Results/default.aspx"
+            }
+          ]
+        },
+        {
+          "text": "Raised FY26 net sales outlook to $13.56-13.59B (from $13.46-13.57B) and adj. EBITDA margin to 6.75-6.80%; Q4 sales guide $3.50-3.53B",
+          "sources": [
+            {
+              "title": "StockAnalysis: Chewy raises outlook",
+              "url": "https://stockanalysis.com/news/chwy-q3-fy2026-earnings-raises-outlook/"
+            }
+          ]
+        },
+        {
+          "text": "Gap-and-hold: Dec 9 opened $24.70 (prior close $20.57), high $27.25, low $24.40 on 48.9M shares vs ~8.7M 50-day avg; closed $26.38, $25.78, $26.72 (all above gap low). PEAD v2 flags held gap, guidance RAISE, pivot exception (B max).",
+          "sources": [
+            {
+              "title": "Earnings call transcript (Investing.com)",
+              "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-chewy-q3-2026-beats-estimates-shares-jump-193-93CH-5076700"
+            }
+          ]
+        },
+        {
+          "text": "Dec 11 8-K: Chewy buys 8,333,333 shares (~$200M) from BC Partners at $24, alongside a BC Partners Rule 144 block at $24; shares retired, separate from the $1.25B buyback. Stock reversed from -5.8% premarket to close +3.6%, so buyers absorbed the block.",
+          "sources": [
+            {
+              "title": "Chewy 8-K (Dec 11, 2026)",
+              "url": "https://www.sec.gov/Archives/edgar/data/1766502/000119312526493836/d192336d8k.htm"
+            }
+          ]
+        },
+        {
+          "text": "Machine rubric (swing): B 65/100 (quality pass, clean balance sheet: net debt/EBITDA 1.1x, FCF $515M TTM, shares -5.5% y/y; capped B by earnings-gap exception, RS rank 60). Flow: call-heavy (call/put premium 7.5x). X chatter rose with the earnings news (511 posts Dec 9 vs ~110/day before), not ahead of it.",
+          "sources": [
+            {
+              "title": "Chewy 10-Q (Dec 9, 2026)",
+              "url": "https://www.sec.gov/Archives/edgar/data/1766502/000162828026078022/chwy-20261101.htm"
+            }
+          ]
+        },
+        {
+          "text": "Risk check: no company offerings or ATM in 90d (an automatic S-3ASR shelf from Sep 14 is on file; share count down 5.5% y/y); no going-concern language; insiders: CEO sold ~60.7k sh at $19.50 Dec 2 and CAO 790 sh Dec 9 under 10b5-1 plans (small); no halts or reverse splits; liquid large cap (~$10B, 18-49M sh/day); up ~30% from $20.57 pre-earnings so not a 100% chase; stop $24.40 = gap-day low, ~2.1 ATR (ATR14 $1.35) below the $27.30 trigger and above the $24 block price; event risk: BC Partners is still the largest holder, so more block sales could hit, and next earnings ~late March 2027; consumer stock in a RED tape, so half size.",
+          "sources": [
+            {
+              "title": "Form 4 Sumit Singh",
+              "url": "https://www.sec.gov/Archives/edgar/data/1766502/000176650226000076/0001766502-26-000076-index.htm"
+            }
+          ]
+        }
+      ],
+      "baseTimeframe": "3-8 weeks",
+      "bullTimeframe": "2-3 months",
+      "bullCase": "Earnings drift carries CHWY back through the $34.85 52-week high as the sponsor overhang clears and the $1.25B buyback plus 6.75-6.8% FY EBITDA margin guide drive estimate raises",
+      "horizon": "swing",
+      "sector": "Consumer Cyclical",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-11T23:06:01Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "not Stage 2 (transition)",
+        "peadException": true,
+        "atr14": 1.3421,
+        "stopAtr": 2.16,
+        "size": "half",
+        "warnings": [
+          "moving averages not stacked 50 > 150 > 200"
+        ]
+      }
     }
   ]
 }
