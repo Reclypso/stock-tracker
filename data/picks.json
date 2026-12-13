@@ -595,6 +595,15 @@
               "url": "https://www.sec.gov/Archives/edgar/data/1347178/000119312526493922/0001193125-26-493922-index.htm"
             }
           ]
+        },
+        {
+          "text": "Dec 12 buzz scan: the FDA turned down Quimilza on Dec 11 (complete response over third-party manufacturing/inspection issues and a vial-seal test; no safety or efficacy concerns). Shares fell about 12% after hours from the 5.82 close, below the 5.40 stop. The binary failed, so this is a stop-out at Monday's open; StockTwits trending on VNDA is the CRL news, not a new setup. Half was already sold at 4.45 on Dec 2. Hype check: organic, follows the Reuters report. Risk check: Bausch Health's ~23M bid (rejected, poison pill) is the only support left.",
+          "sources": [
+            {
+              "title": "Reuters via Yahoo Finance",
+              "url": "https://finance.yahoo.com/healthcare/articles/vandas-rare-skin-disease-drug-231444138.html"
+            }
+          ]
         }
       ],
       "baseTimeframe": "by the Dec 12 FDA decision",
