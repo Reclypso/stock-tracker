@@ -508,9 +508,9 @@
       "targetBase": 4.4,
       "targetBull": 6,
       "timeframe": "1 day to 3 months (FDA decision Dec 12)",
-      "status": "open",
-      "exitDate": null,
-      "exitPrice": null,
+      "status": "closed",
+      "exitDate": "2026-12-11",
+      "exitPrice": 5.82,
       "notes": "Dec 1 lottery scan: stock ran +25% into the Dec 12 PDUFA (close 4.31 vs 3.445 call, near the 4.40 base target) with higher lows and no new FDA news. Stop raised 3.00 -> 3.88 (just under the Nov 27 low 3.90, about 2 ATR) to lock a gain. Plan per lottery rules: take most off into strength before the decision (by the Dec 11 close; Dec 12 is a Saturday).",
       "reasons": [
         {
@@ -622,7 +622,9 @@
           "basis": "close"
         }
       ],
-      "trimmed": true
+      "trimmed": true,
+      "exitReason": "event resolved: event 2026-12-12 has passed: thesis resolved, exit the rest within 2 sessions",
+      "resultPct": 49.06
     },
     {
       "id": "2026-11-27-ANF",
@@ -1543,9 +1545,9 @@
       "targetBase": 361,
       "targetBull": 400,
       "timeframe": null,
-      "status": "open",
-      "exitDate": null,
-      "exitPrice": null,
+      "status": "closed",
+      "exitDate": "2026-12-11",
+      "exitPrice": 290.82,
       "notes": "",
       "reasons": [
         {
@@ -1611,7 +1613,9 @@
         "atr14": 9.4707,
         "stopAtr": 2.83,
         "size": "half"
-      }
+      },
+      "exitReason": "50-day: close 290.82 below the 50-day 292.93",
+      "resultPct": -7.21
     },
     {
       "id": "2026-12-10-QNST",
