@@ -1887,6 +1887,74 @@
           "moving averages not stacked 50 > 150 > 200"
         ]
       }
+    },
+    {
+      "id": "2026-12-13-ELF",
+      "ticker": "ELF",
+      "company": "e.l.f. Beauty",
+      "dateCalled": "2026-12-13",
+      "calledAt": "2026-12-13T15:21:59.618Z",
+      "priceAtCall": 114.96,
+      "entryTrigger": 115,
+      "side": "long",
+      "type": "long",
+      "thesis": "Multi-year compounder: 31 straight quarters of sales growth, Q2 FY27 net sales +51% with rhode beating earnout targets, FY27 guide raised to +22-24%; Stage 2 leader holding 50-day in a RED tape. RED regime: half size.",
+      "catalyst": "Q3 FY27 earnings ~2027-02-03; rhode international rollout; margin recovery",
+      "grade": "B",
+      "stop": 99.5,
+      "initialStop": 99.5,
+      "target": 150,
+      "targetBase": 150,
+      "targetBull": 230,
+      "timeframe": null,
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Q2 FY27: net sales +51% to 520.8M, adj. EBITDA +86% to 123.4M (24% margin); FY27 net sales outlook raised to 2,003-2,029M (+22-24%) from +18-20%",
+          "sources": [
+            {
+              "title": "e.l.f. Q2 FY27 release",
+              "url": "https://www.elfbeauty.com/articles/e-l-f-beauty-announces-second-quarter-fiscal-2027-results"
+            }
+          ]
+        },
+        {
+          "text": "Machine grade B 85/100 (compounder): Trend Template 7/7, RS 86, revenue+EPS accelerating 2 qtrs, net debt/EBITDA 2.1x, FCF ~280M; A blocked on ROE/op-margin quality",
+          "sources": []
+        },
+        {
+          "text": "Dec 10 -7% drop was a sector-wide consumer selloff (Coty, BellRing also down), not company news; price back near 50-day (113.3)",
+          "sources": [
+            {
+              "title": "StockStory",
+              "url": "https://stockstory.org/us/stocks/nyse/coty/news/why-up-down/coty-bellring-brands-and-elf-beauty-shares-are-falling-what-you-need-to-know"
+            }
+          ]
+        },
+        {
+          "text": "Risk check: no S-1/S-3/424B offerings in 90d; insider sales ~10.9M mostly 10b5-1 (only ~218k discretionary); mid-cap ~6.8B with deep liquidity; stop 99.5 under 40-day low 100.16 (~2.5 ATR, ATR ~5.4%); earnings 2027-02-03 inside window; not on tracker. Weekly 30-week-MA exit via actions.py.",
+          "sources": []
+        }
+      ],
+      "baseTimeframe": "12 months",
+      "bullTimeframe": "3 years",
+      "bullCase": "Sales compound 20%+ with rhode scaling globally and adj. EBITDA margin back toward high-20s; re-rating to prior-cycle multiples roughly doubles the stock.",
+      "horizon": "swing",
+      "sector": "Consumer Defensive",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-13T15:22:01Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 5.9489,
+        "stopAtr": 2.61,
+        "size": "half"
+      }
     }
   ]
 }
