@@ -1959,6 +1959,74 @@
         "stopAtr": 2.61,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-14-EXPO",
+      "ticker": "EXPO",
+      "company": "Exponent",
+      "dateCalled": "2026-12-14",
+      "calledAt": "2026-12-14T13:02:48.225Z",
+      "priceAtCall": 93.28,
+      "entryTrigger": 95.25,
+      "side": "long",
+      "type": "long",
+      "thesis": "Quality compounder breaking out: engineering/scientific consulting firm with Q3 revenue +18% and EPS growth accelerating 3 straight quarters, FY26 guide raised; Stage 2 leader (Trend Template 7/7, RS 83) holding 2% under its 52-week high while SPY/QQQ sit below their 50- and 200-day lines. Buy a close above the 95.13 high. RED regime: half size.",
+      "catalyst": "Breakout over 95.13 52-week high; Q4 FY26 earnings ~2027-02-04",
+      "grade": "B",
+      "stop": 88.9,
+      "initialStop": 88.9,
+      "target": 112,
+      "targetBase": 112,
+      "targetBull": 140,
+      "timeframe": null,
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Q3 FY26: revenues +18% to 173.7M (beat ~149.6M est.), revenue before reimbursements +12%; FY26 growth guide raised to 10-11%, EBITDA margin guide 28.0-28.3%",
+          "sources": [
+            {
+              "title": "Exponent Q3 2026 release",
+              "url": "https://investors.exponent.com/investors/news-events/news-details/2026/Exponent-Reports-Third-Quarter-2026-Financial-Results/default.aspx"
+            },
+            {
+              "title": "Q3 2026 IR presentation",
+              "url": "https://s202.q4cdn.com/138815758/files/doc_presentation/2026/EXPO-2026-IR-Presentation_Q3-2026.pdf"
+            }
+          ]
+        },
+        {
+          "text": "Machine grade A 97/100 (compounder): Trend Template 7/7, RS 83 (6m +69pp vs SPY), EPS growth accelerating 3 qtrs, clean balance sheet. Graded down to B: Q4 guide slows to 8-10% growth and it's a steadier name than a big-upside runner.",
+          "sources": []
+        },
+        {
+          "text": "Risk check: no S-1/S-3/424B or ATM found; insider selling small (largest 90d: VP sold ~110.6k on 2026-11-03), one small VP buy in Sept; 4.4B cap, ~0.5M shares/day so liquid; up ~82% off its 52-week low (extended, not a chase); stop 88.9 sits under the 10-day low 89.57 and ~3 ATR (ATR ~2.08) below the trigger; earnings ~2027-02-04 inside window; not on tracker; Industrials would be 3 of 3.",
+          "sources": [
+            {
+              "title": "secform4 EXPO insiders",
+              "url": "https://www.secform4.com/insider-trading/851520.htm"
+            }
+          ]
+        }
+      ],
+      "baseTimeframe": "12 months",
+      "bullTimeframe": "3 years",
+      "bullCase": "Double-digit growth continues (failure analysis, litigation, product safety, energy/battery work) with ~28% EBITDA margins and the market pays a premium multiple again.",
+      "horizon": "swing",
+      "sector": "Industrials",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-14T13:02:49Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 2.1597,
+        "stopAtr": 2.94,
+        "size": "half"
+      }
     }
   ]
 }
