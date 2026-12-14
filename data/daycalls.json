@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T09:52:34.714471-08:00",
+  "updated": "2026-12-14T09:53:37.268468-08:00",
   "sessionDate": "2026-12-14",
   "mode": "check",
   "book": "calls",
@@ -68,7 +68,7 @@
       "risk": "Already +6% on the day in a large cap whose typical daily move is ~1.3%; intraday volume is running light versus its 20-day average, and the Sept 9 high near 238.6 is overhead. May never trigger.",
       "status": "open",
       "last": 238.69,
-      "lastAt": "2026-12-14T09:52:34.714471-08:00",
+      "lastAt": "2026-12-14T09:53:37.268468-08:00",
       "entry": 237.835,
       "entryAt": "2026-12-14T07:52:30.333362-08:00",
       "entrySession": "2026-12-14",
@@ -118,13 +118,13 @@
       "priceAtCall": 263.4,
       "risk": "Two-day run (+10%) may already price the upgrade; AI-capex jitters (Nasdaq fell last week) could fade it. Correlated with the MRVL call.",
       "status": "open",
-      "last": 260.175,
-      "lastAt": "2026-12-14T09:52:34.714471-08:00",
+      "last": 260.145,
+      "lastAt": "2026-12-14T09:53:37.268468-08:00",
       "entry": 260.415,
       "entryAt": "2026-12-14T09:46:54.785518-08:00",
       "entrySession": "2026-12-14",
       "timeStopDate": "2026-12-16",
-      "pnlPct": -0.000921605898277833,
+      "pnlPct": -0.0010368066355626038,
       "stopHit": false,
       "targetHit": false
     },
@@ -168,15 +168,159 @@
       "priceAtCall": 151.74,
       "risk": "Lumentum deal dilution overhang can cap rallies; no new price target found in the source; same AI-optics trade as COHR.",
       "status": "open",
-      "last": 152.24,
-      "lastAt": "2026-12-14T09:52:34.714471-08:00",
+      "last": 152.05,
+      "lastAt": "2026-12-14T09:53:37.268468-08:00",
       "entry": 152.52,
       "entryAt": "2026-12-14T09:46:54.785518-08:00",
       "entrySession": "2026-12-14",
       "timeStopDate": "2026-12-16",
-      "pnlPct": -0.0018358248098609975,
+      "pnlPct": -0.003081563073695226,
       "stopHit": false,
       "targetHit": false
+    },
+    {
+      "id": "2026-12-14-PRM",
+      "ticker": "PRM",
+      "name": "Perimeter Group Inc.",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "index-add",
+        "gap-and-go"
+      ],
+      "catalyst": "S&P Dow Jones Indices: Perimeter Group replaces Organon in the S&P SmallCap 600 effective prior to open Dec 16 (index funds buy at the Dec 15 close)",
+      "thesis": "Index-inclusion demand lands at the Dec 15 close rebalance; stock gapped ~13% today on ~$69M volume and is pulling back toward 31-32 under VWAP (~32.45). Buy the 31.40-32.20 zone, target a retest of today's 33.44 high into the rebalance. Invalidated below 30.30 (back under the opening range/gap fill area).",
+      "sources": [
+        {
+          "title": "S&P Dow Jones Indices press release: Perimeter Group Set to Join S&P SmallCap 600 (Dec 11, 2026)",
+          "url": "https://press.spglobal.com/2026-12-11-Perimeter-Group-Set-to-Join-S-P-SmallCap-600"
+        },
+        {
+          "title": "Benzinga: stocks moving higher Monday (PRM +15%)",
+          "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64124033/perimeter-group-oruka-therapeutics-lattice-semiconductor-and-other-big-stocks-moving-higher-on-monday"
+        }
+      ],
+      "calledAt": "2026-12-14T09:53:30.858974-08:00",
+      "calledSession": "2026-12-14",
+      "validThrough": "2026-12-14",
+      "entryType": "zone",
+      "entryLow": 31.4,
+      "entryHigh": 32.2,
+      "chasePct": 0.015,
+      "target": 33.4,
+      "stop": 30.3,
+      "targetPct": 0.05031446540880502,
+      "stopPct": -0.047169811320754707,
+      "rewardRisk": 1.0666666666666653,
+      "maxHoldDays": 2,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 31.93,
+      "risk": "Index-add pops often fade once the rebalance is priced in; much of the move may already be done.",
+      "status": "open",
+      "last": 31.95,
+      "lastAt": "2026-12-14T09:53:37.268468-08:00",
+      "entry": 31.95,
+      "entryAt": "2026-12-14T09:53:37.268468-08:00",
+      "entrySession": "2026-12-14",
+      "timeStopDate": "2026-12-15",
+      "pnlPct": 0.0,
+      "stopHit": false,
+      "targetHit": false
+    },
+    {
+      "id": "2026-12-14-ORKA",
+      "ticker": "ORKA",
+      "name": "Oruka Therapeutics, Inc.",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "clinical-data",
+        "gap-and-go"
+      ],
+      "catalyst": "Positive week-52 EVERLAST-A Phase 2 psoriasis results for ORKA-001 supporting once-yearly dosing; Phase 3 accelerated",
+      "thesis": "Durable data (89% kept PASI 100 at week 52 with no dose since induction) and a faster Phase 3 path; stock +18% on ~$210M volume and consolidating under VWAP (~112.9) after an 118.6 high. Buy 108-111.50, target a run back to the high area. Invalidated under 103.50 (below the opening print/day low).",
+      "sources": [
+        {
+          "title": "Oruka press release: Positive Week 52 Results from EVERLAST-A (Dec 14, 2026)",
+          "url": "https://www.globenewswire.com/news-release/2026/12/14/3420570/0/en/oruka-therapeutics-announces-positive-week-52-results-from-everlast-a-supporting-yearly-dosing-of-orka-001-in-psoriasis-and-phase-3-acceleration.html"
+        },
+        {
+          "title": "CNBC: Oruka soars as psoriasis drug shows promise in phase 2",
+          "url": "https://www.cnbc.com/2026/12/14/stocks-making-big-moves-today-live-updates.html"
+        }
+      ],
+      "calledAt": "2026-12-14T09:53:30.858974-08:00",
+      "calledSession": "2026-12-14",
+      "validThrough": "2026-12-14",
+      "entryType": "zone",
+      "entryLow": 108.0,
+      "entryHigh": 111.5,
+      "chasePct": 0.015,
+      "target": 117.5,
+      "stop": 103.5,
+      "targetPct": 0.07061503416856496,
+      "stopPct": -0.056947608200455635,
+      "rewardRisk": 1.24,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 111.18,
+      "risk": "Post-data biotech gaps often fade or get sold into a financing; offering risk after a big run.",
+      "status": "open",
+      "last": 111.31,
+      "lastAt": "2026-12-14T09:53:37.268468-08:00",
+      "entry": 111.31,
+      "entryAt": "2026-12-14T09:53:37.268468-08:00",
+      "entrySession": "2026-12-14",
+      "timeStopDate": "2026-12-16",
+      "pnlPct": 0.0,
+      "stopHit": false,
+      "targetHit": false
+    },
+    {
+      "id": "2026-12-14-SKYD",
+      "ticker": "SKYD",
+      "name": "Skydance Corporation",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "Lottery",
+      "tags": [
+        "insider-buy",
+        "squeeze",
+        "breakout"
+      ],
+      "catalyst": "Director Gerald Cardinale bought ~1.7M shares (~$11M) per Form 4; ~24% of float sold short (CNBC/FactSet)",
+      "thesis": "Large open-market insider buy plus heavy short interest has the stock +12% on ~$85M volume, pressing the day high (7.93). Buy a break over 7.95 (chase cap 1.5%) for a squeeze leg; invalidated back under 7.40 (back below VWAP/open area).",
+      "sources": [
+        {
+          "title": "CNBC: Skydance leaps 11% after director buys almost $11 million in stock",
+          "url": "https://www.cnbc.com/2026/12/14/stocks-making-big-moves-today-live-updates.html"
+        },
+        {
+          "title": "Investing.com: Skydance director Gerald Cardinale buys $11 million in stock",
+          "url": "https://www.investing.com/news/insider-trading-news/skydance-director-gerald-cardinale-buys-11-million-in-stock-93CH-5083339"
+        }
+      ],
+      "calledAt": "2026-12-14T09:53:30.858974-08:00",
+      "calledSession": "2026-12-14",
+      "validThrough": "2026-12-14",
+      "entryType": "breakout",
+      "entryLow": 7.95,
+      "entryHigh": 7.95,
+      "chasePct": 0.015,
+      "target": 8.4,
+      "stop": 7.4,
+      "targetPct": 0.05660377358490565,
+      "stopPct": -0.0691823899371069,
+      "rewardRisk": 0.8181818181818188,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.04,
+      "priceAtCall": 7.89,
+      "risk": "Stock down 41% YTD with heavy debt from the WBD deal; insider-buy pops can fade fast; may not trigger.",
+      "status": "pending",
+      "last": 7.89,
+      "lastAt": "2026-12-14T09:53:37.268468-08:00"
     }
   ],
   "closed": [
