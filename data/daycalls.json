@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-14T05:52:47.242301-08:00",
+  "updated": "2026-12-14T06:40:11.569207-08:00",
   "sessionDate": "2026-12-14",
-  "mode": "add",
+  "mode": "open",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -16,64 +16,13 @@
     "title": "Down-open overlay",
     "active": false,
     "threshold": -0.003,
-    "spyGapPct": -0.0008670931058990528,
-    "sessionDate": "2026-12-11",
+    "spyGapPct": 0.003204355655120672,
+    "sessionDate": "2026-12-14",
     "note": "Down-open overlay (extra tagged signal, fires on about 1 session in 4): when SPY opens 0.3% or more below its prior close, buy up to 10 liquid stocks that gap 1.5-10% below their own sector ETF and closed down yesterday, and sell at the 12:55 PM PT close. The 0.3% cut was set before the 2022-2026 out-of-sample test and is not retuned. On those days only, the basket averaged +0.35% a trade (confidence range +0.14% to +0.56%). It is not an everyday system, and a random liquid basket on the same days lost.",
     "status": "fired-missed",
-    "detail": "SPY opened -0.09% vs the prior close: overlay did not fire (needs -0.30% or lower)."
+    "detail": "SPY opened +0.32% vs the prior close: overlay did not fire (needs -0.30% or lower)."
   },
   "open": [
-    {
-      "id": "2026-12-10-FEIM",
-      "ticker": "FEIM",
-      "name": "Frequency Electronics",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "B",
-      "tags": [
-        "earnings-beat",
-        "gap-and-go",
-        "defense-space"
-      ],
-      "catalyst": "Q2 FY27 (Dec 9 after close): revenue $23.1M (+35% y/y), EPS $0.46 vs $0.18, record 27% operating margin and 56% gross margin, funded backlog ~$123M (+50% y/y); premarket ~+25% at 75.98 vs 60.74 close",
-      "thesis": "A large margin step-up with backlog growth and a reaffirmed $150M+ FY2029 revenue target gives a fresh post-earnings re-rate, and small-cap earnings gaps like this often drift for a few days. Buy the 72-77 zone (around the premarket print) for up to 3 days, aiming at about 82.5. Losing 68.4 (giving back roughly half of the gap) means the gap is failing; that invalidates the call.",
-      "sources": [
-        {
-          "title": "SEC 8-K Ex. 99.1: FEIM Q2 fiscal 2027 results",
-          "url": "https://www.sec.gov/Archives/edgar/data/0000039020/000118518526005898/feimex99-1.htm"
-        },
-        {
-          "title": "GlobeNewswire via Finviz: Frequency Electronics announces Q2 FY2027 results",
-          "url": "https://finviz.com/news/431911/frequency-electronics-inc-announces-second-quarter-of-fiscal-year-2027-financial-results"
-        }
-      ],
-      "calledAt": "2026-12-10T05:58:23.437797-08:00",
-      "calledSession": "2026-12-10",
-      "validThrough": "2026-12-10",
-      "entryType": "zone",
-      "entryLow": 72.0,
-      "entryHigh": 77.0,
-      "chasePct": 0.015,
-      "target": 82.5,
-      "stop": 68.4,
-      "targetPct": 0.10738255033557054,
-      "stopPct": -0.08187919463087245,
-      "rewardRisk": 1.3114754098360668,
-      "maxHoldDays": 3,
-      "sizeHintPct": 0.12,
-      "priceAtCall": 75.98,
-      "risk": "Thin name (~300K avg shares, light premarket volume) gapping +25% into a weak tape (SPY -0.6 to -1% premarket); gap could fade hard at the open.",
-      "status": "open",
-      "last": 80.34,
-      "lastAt": "2026-12-11T13:02:42.933266-08:00",
-      "entry": 76.43,
-      "entryAt": "2026-12-10T07:50:03.032923-08:00",
-      "entrySession": "2026-12-10",
-      "timeStopDate": "2026-12-14",
-      "pnlPct": 0.05115792228182636,
-      "stopHit": false,
-      "targetHit": false
-    },
     {
       "id": "2026-12-11-HWM",
       "ticker": "HWM",
@@ -118,8 +67,8 @@
       "priceAtCall": 235.44,
       "risk": "Already +6% on the day in a large cap whose typical daily move is ~1.3%; intraday volume is running light versus its 20-day average, and the Sept 9 high near 238.6 is overhead. May never trigger.",
       "status": "pending",
-      "last": 234.2,
-      "lastAt": "2026-12-11T13:02:42.933266-08:00"
+      "last": 235.045,
+      "lastAt": "2026-12-14T06:40:11.569207-08:00"
     },
     {
       "id": "2026-12-14-COHR",
@@ -161,7 +110,9 @@
       "sizeHintPct": 0.12,
       "priceAtCall": 263.4,
       "risk": "Two-day run (+10%) may already price the upgrade; AI-capex jitters (Nasdaq fell last week) could fade it. Correlated with the MRVL call.",
-      "status": "pending"
+      "status": "pending",
+      "last": 271.135,
+      "lastAt": "2026-12-14T06:40:11.569207-08:00"
     },
     {
       "id": "2026-12-14-MRVL",
@@ -202,7 +153,9 @@
       "sizeHintPct": 0.12,
       "priceAtCall": 151.74,
       "risk": "Lumentum deal dilution overhang can cap rallies; no new price target found in the source; same AI-optics trade as COHR.",
-      "status": "pending"
+      "status": "pending",
+      "last": 158.705,
+      "lastAt": "2026-12-14T06:40:11.569207-08:00"
     }
   ],
   "closed": [
@@ -2404,18 +2357,73 @@
       "exitReason": "no-fill",
       "exitAt": "2026-12-11T13:02:42.933266-08:00",
       "pnlPct": null
+    },
+    {
+      "id": "2026-12-10-FEIM",
+      "ticker": "FEIM",
+      "name": "Frequency Electronics",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "earnings-beat",
+        "gap-and-go",
+        "defense-space"
+      ],
+      "catalyst": "Q2 FY27 (Dec 9 after close): revenue $23.1M (+35% y/y), EPS $0.46 vs $0.18, record 27% operating margin and 56% gross margin, funded backlog ~$123M (+50% y/y); premarket ~+25% at 75.98 vs 60.74 close",
+      "thesis": "A large margin step-up with backlog growth and a reaffirmed $150M+ FY2029 revenue target gives a fresh post-earnings re-rate, and small-cap earnings gaps like this often drift for a few days. Buy the 72-77 zone (around the premarket print) for up to 3 days, aiming at about 82.5. Losing 68.4 (giving back roughly half of the gap) means the gap is failing; that invalidates the call.",
+      "sources": [
+        {
+          "title": "SEC 8-K Ex. 99.1: FEIM Q2 fiscal 2027 results",
+          "url": "https://www.sec.gov/Archives/edgar/data/0000039020/000118518526005898/feimex99-1.htm"
+        },
+        {
+          "title": "GlobeNewswire via Finviz: Frequency Electronics announces Q2 FY2027 results",
+          "url": "https://finviz.com/news/431911/frequency-electronics-inc-announces-second-quarter-of-fiscal-year-2027-financial-results"
+        }
+      ],
+      "calledAt": "2026-12-10T05:58:23.437797-08:00",
+      "calledSession": "2026-12-10",
+      "validThrough": "2026-12-10",
+      "entryType": "zone",
+      "entryLow": 72.0,
+      "entryHigh": 77.0,
+      "chasePct": 0.015,
+      "target": 82.5,
+      "stop": 68.4,
+      "targetPct": 0.10738255033557054,
+      "stopPct": -0.08187919463087245,
+      "rewardRisk": 1.3114754098360668,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 75.98,
+      "risk": "Thin name (~300K avg shares, light premarket volume) gapping +25% into a weak tape (SPY -0.6 to -1% premarket); gap could fade hard at the open.",
+      "status": "target",
+      "last": 82.5,
+      "lastAt": "2026-12-14T06:40:11.569207-08:00",
+      "entry": 76.43,
+      "entryAt": "2026-12-10T07:50:03.032923-08:00",
+      "entrySession": "2026-12-10",
+      "timeStopDate": "2026-12-14",
+      "pnlPct": 0.07941907627894795,
+      "stopHit": false,
+      "targetHit": true,
+      "exitReason": "target",
+      "exitAt": "2026-12-14T06:40:11.569207-08:00",
+      "exit": 82.5,
+      "daysHeld": 3
     }
   ],
   "stats": {
-    "closedCount": 21,
+    "closedCount": 22,
     "noFillCount": 25,
-    "winCount": 4,
-    "winRatePct": 0.19047619047619047,
-    "avgPnlPct": -0.02784642280216548,
-    "avgWinPct": 0.022529994109344864,
+    "winCount": 5,
+    "winRatePct": 0.22727272727272727,
+    "avgPnlPct": -0.022970718298478507,
+    "avgWinPct": 0.033907810543265485,
     "avgLossPct": -0.03969969736957968,
-    "sumPnlPct": -0.5847748788454751,
-    "avgDaysHeld": 1.8095238095238095,
+    "sumPnlPct": -0.5053558025665271,
+    "avgDaysHeld": 1.8636363636363635,
     "byGrade": {
       "A": {
         "n": 1,
@@ -2423,9 +2431,9 @@
         "avgPnlPct": -0.02184864104967188
       },
       "B": {
-        "n": 17,
-        "winRatePct": 0.23529411764705882,
-        "avgPnlPct": -0.02002480021491561
+        "n": 18,
+        "winRatePct": 0.2777777777777778,
+        "avgPnlPct": -0.014500140409700966
       },
       "Lottery": {
         "n": 3,
