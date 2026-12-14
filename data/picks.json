@@ -2027,6 +2027,104 @@
         "stopAtr": 2.94,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-14-CBOE",
+      "ticker": "CBOE",
+      "company": "Cboe Global Markets",
+      "dateCalled": "2026-12-14",
+      "calledAt": "2026-12-14T14:53:21.123Z",
+      "priceAtCall": 374.33,
+      "entryTrigger": 385,
+      "side": "long",
+      "type": "macro",
+      "thesis": "Macro (long-term): volatility/hedging toll-booth for a hawkish, risk-off 2027. The Fed hiked to 4.00-4.25% Dec 9 and projects two more hikes in 2027 (~80% odds of a January hike), the BoE/ECB/BoJ are all expected to hike Dec 17, the dollar is on a 7-week win streak, VIX is 23 and SPY/QQQ are below both MAs (RED). That hedging demand is landing on Cboe's proprietary products: November index-options ADV hit a record 8.0M contracts (+36% y/y, beating October's record), SPX options a record 6.2M/day, VIX options had their best month since Feb 2018, FX ADV +27%. CBOE is the strongest exchange in the scan (TT 7/7, RS 81, 3M +33%) and pulled back ~4% from its Dec 8 high (391.37) to the rising 10-day low area. Buy only on a reclaim of 385 (back above the Dec 9 close 383.82); half size (RED regime). Grade B (machine B 75): no multi-quarter acceleration, valuation ~27x trailing.",
+      "catalyst": "December volume report (~Jan 5 2027), quad witching Dec 18, BoE/ECB/BoJ hikes Dec 17, Q4 2026 results ~Feb 5 2027; tokenization MOU with Ondo (Dec 9) is optional upside",
+      "grade": "B",
+      "stop": 352,
+      "initialStop": 352,
+      "target": 420,
+      "targetBase": 420,
+      "targetBull": 460,
+      "timeframe": "6-12 months",
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Machine rubric B (compounder 75/100): Trend Template 7/7, RS 81, quality and clean balance sheet; A blocked by no multi-quarter acceleration. Last 374.33, 50-day 341.7, 200-day 304.2, 4.4% below the 391.37 52-week high; ATR(14) 10.3.",
+          "sources": []
+        },
+        {
+          "text": "November 2026 volumes: proprietary index options ADV record 8.0M (+36.4% y/y), SPX record 6.2M/day, single-day index options record 12.1M (Nov 5), VIX options best month since Feb 2018, futures ADV +35.6%, FX ADV +26.8%.",
+          "sources": [
+            {
+              "title": "Cboe November 2026 volume release (Dec 3)",
+              "url": "https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Reports-Trading-Volume-for-November-2026/default.aspx"
+            }
+          ]
+        },
+        {
+          "text": "Macro: Fed hiked 25bp to 4.00-4.25% Dec 9, dot plot median 4.6% end-2027, ~80-83% odds of a January hike; BoE, ECB and BoJ all expected to hike Dec 17; dollar index 21-month high; VIX 23.3; S&P -3.2% last week on AI-financing fears.",
+          "sources": [
+            {
+              "title": "The Yong Trades week ahead Dec 14 2026",
+              "url": "https://theyongtrades.com/blog/week-ahead-2026-12-14"
+            },
+            {
+              "title": "Moneycontrol: hawkish Fed clouds commodities (Dec 13)",
+              "url": "https://www.moneycontrol.com/news/opinion/hawkish-fed-clouds-commodity-recovery-as-boj-decision-and-iran-risks-loom-next-week-14102489.html"
+            }
+          ]
+        },
+        {
+          "text": "Sector/macro RS (swing/scan.py + macro sweep, Dec 14): only XLY and XLRE are Stage 2 among S&P sectors; leaders XLC +9.6pp 1M, TLT +8.7pp, XLP/XLV +12-13pp 3M; commodities, miners, uranium and crypto-linked funds all in Stage 4 downtrends (SLV -27pp, URA -24pp, IBIT -33pp 3M vs SPY). Exchanges are one of few Stage 2 financial groups (CBOE RS 81, NDAQ TT 7/7).",
+          "sources": []
+        },
+        {
+          "text": "Smart money (flow.py Dec 14): near-dated options call-heavy (call/put premium 38x, no unusual contracts); FINRA short-sale ratio 57.7% (normal for a large cap); market DIX 43.7% rising, GEX $1.07B (low 1y percentile). X posts: Dec 9 tokenization news spike (266) has faded to ~40-50/day, organic, no promotion.",
+          "sources": []
+        },
+        {
+          "text": "Bear side: consensus Hold with avg target ~376 (about the current price) and ~27x trailing P/E vs 13.8x sector median; stock ran +33% in 3 months, so it can stall if volatility cools (Iran de-escalation, a softer PPI Tuesday). Overlaps the open CME pick (same hedging-volume theme), so keep combined exposure small.",
+          "sources": [
+            {
+              "title": "Trefis: 7 straight green days (Dec 9)",
+              "url": "https://www.trefis.com/stock/cboe/articles/632308/cboe-global-markets-stock-7-straight-green-days-up-11/2026-12-09"
+            },
+            {
+              "title": "Stock Observer: RBC target 394 (Dec 9)",
+              "url": "https://www.thestockobserver.com/2026/12/09/cboe-global-markets-batscboe-hits-new-1-year-high-on-analyst-upgrade.html"
+            }
+          ]
+        },
+        {
+          "text": "Risk check: no S-1/S-3/424B/ATM in 90d (EDGAR: only 10-Q, 8-Ks incl. 5.02 board change Dec 7, Forms 3/4/144); insider sales $526k all 10b5-1, no discretionary sellers; no halts/reverse splits; ~1M sh/day, $40B cap, tight spread; +33% in 3M (already run, soft risk); stop 352 sits under the 357 10-day low, 3.2 ATR below the 385 trigger; event risk: PPI Dec 15, central banks Dec 17, quad witching Dec 18, Q4 earnings ~Feb 5 2027; not a duplicate (CME is a different exchange).",
+          "sources": [
+            {
+              "title": "SEC EDGAR CBOE filings",
+              "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001374310&type=&dateb=&owner=include&count=40"
+            }
+          ]
+        }
+      ],
+      "baseTimeframe": "6-12 months",
+      "bullTimeframe": "12-24 months",
+      "bullCase": "Rate-hike cycle plus AI-capex doubts keep VIX elevated into 2027; index-options ADV stays near 8M with rising RPC, 0DTE/GTH growth continues, and tokenized-equity/24h trading adds a new revenue line; earnings grow mid-teens and the stock re-rates toward Morgan Stanley's 450 target and beyond (460).",
+      "horizon": "swing",
+      "sector": "Financial",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-14T14:53:23Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 10.8286,
+        "stopAtr": 3.05,
+        "size": "half"
+      }
     }
   ]
 }
