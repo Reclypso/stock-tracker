@@ -2125,6 +2125,83 @@
         "stopAtr": 3.05,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-15-GKOS",
+      "ticker": "GKOS",
+      "company": "Glaukos",
+      "dateCalled": "2026-12-15",
+      "calledAt": "2026-12-15T13:02:47.428Z",
+      "priceAtCall": 261.46,
+      "entryTrigger": 271,
+      "side": "long",
+      "type": "swing",
+      "thesis": "Revenue inflection plus overhang removed: Q3 net sales +58% y/y to 211.0M (growth accelerating 3 straight quarters, FCF positive, ~232M net cash) driven by iDose TR (~76M in Q3). On Dec 10 five of seven Medicare contractors finalized iDose TR coverage (effective 2027-01-24); the stock dipped then reclaimed the 248-276 base on ~7x volume Dec 11. Stage 2 (Trend Template 7/7, RS 95) while SPY/QQQ sit below their 50/200-day lines. Buy a close above the 270.61 Dec 7 high. RED regime: half size.",
+      "catalyst": "Final Medicare LCDs for iDose TR (Dec 10, effective 2027-01-24); Q4/FY26 results and 2027 guide ~late Feb 2027",
+      "grade": "B",
+      "stop": 246,
+      "initialStop": 246,
+      "target": 310,
+      "targetBase": 310,
+      "targetBull": 360,
+      "timeframe": null,
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Q3 2026: net sales 211.0M (+58% y/y); US glaucoma 118.6M (+47%); iDose TR ~76M",
+          "sources": [
+            {
+              "title": "Glaukos Q3 2026 release",
+              "url": "https://investors.glaukos.com/news/news-details/2026/Glaukos-Announces-Third-Quarter-2026-Financial-Results/"
+            }
+          ]
+        },
+        {
+          "text": "Dec 10 8-K: five of seven MACs issued final LCDs for iDose TR, effective 2027-01-24 (step-therapy criteria: two topical drugs plus failed laser), removing the coverage overhang; H.C. Wainwright raised its target to 280 from 248 and Wells Fargo to 300",
+          "sources": [
+            {
+              "title": "Glaukos 8-K Dec 10, 2026",
+              "url": "https://www.sec.gov/Archives/edgar/data/1192448/000119312526492970/gkos-20261210.htm"
+            },
+            {
+              "title": "Investing.com: Wells Fargo raises target to 300",
+              "url": "https://www.investing.com/news/analyst-ratings/wells-fargo-raises-glaukos-stock-price-target-to-300-on-idose-coverage-policy-93CH-5081498"
+            }
+          ]
+        },
+        {
+          "text": "Machine grade B 63/100 (swing): Trend Template 7/7, RS 95, revenue accelerating 3 qtrs; gaps: GAAP unprofitable (op margin -26%), balance sheet not fully clean (shares +6.6% y/y).",
+          "sources": []
+        },
+        {
+          "text": "Risk check: no S-1/S-3/424B or ATM in the last 90 days on EDGAR; heavy insider selling (~103M in 90d, ~16M discretionary, many Form 144s Nov 12-25) is the main soft risk; 15.7B cap, ~1M+ shares/day so liquid; ~13% off the Nov 19 low and 5% under the 276 high, not a chase; stop 246 sits under the Dec 9/11 lows (248.6), ~2.2 ATR (ATR ~11) below the trigger; LCDs are restrictive so uptake could disappoint; Q4 earnings ~late Feb inside window; not on tracker; Healthcare would be 3 of 3.",
+          "sources": [
+            {
+              "title": "EDGAR GKOS filings",
+              "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001192448&type=&dateb=&owner=include&count=40"
+            }
+          ]
+        }
+      ],
+      "baseTimeframe": "3-6 months",
+      "bullTimeframe": "12 months",
+      "bullCase": "iDose TR uptake keeps compounding once Medicare coverage is live in Jan 2027 and the 2027 guide implies 30%+ growth, so the market re-rates it toward analyst highs and beyond.",
+      "horizon": "swing",
+      "sector": "Healthcare",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-15T13:02:49Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 11.8253,
+        "stopAtr": 2.11,
+        "size": "half"
+      }
     }
   ]
 }
