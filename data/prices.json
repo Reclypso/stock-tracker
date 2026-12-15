@@ -1,10 +1,10 @@
 {
   "prices": {
     "AAON": {
-      "changePct": -3.91,
-      "prevClose": 85.62,
+      "changePct": 0.46,
+      "prevClose": 81.89,
       "price": 82.27,
-      "time": "2026-12-15T10:23:02Z"
+      "time": "2026-12-15T13:03:17Z"
     },
     "ANF": {
       "changePct": 2.09,
@@ -25,10 +25,10 @@
       "time": "2026-12-15T10:23:02Z"
     },
     "CBOE": {
-      "changePct": -1.9,
-      "prevClose": 374.4801,
+      "changePct": -0.0,
+      "prevClose": 367.36,
       "price": 367.36,
-      "time": "2026-12-15T10:23:02Z"
+      "time": "2026-12-15T13:03:17Z"
     },
     "CHD": {
       "changePct": -1.36,
@@ -77,6 +77,12 @@
       "prevClose": 104.6,
       "price": 104.28,
       "time": "2026-12-15T10:23:02Z"
+    },
+    "GKOS": {
+      "changePct": 2.19,
+      "prevClose": 255.85,
+      "price": 261.46,
+      "time": "2026-12-15T13:03:17Z"
     },
     "IBB": {
       "changePct": -0.72,
@@ -127,5 +133,5 @@
       "time": "2026-12-15T12:58:56Z"
     }
   },
-  "updated": "2026-12-15T12:58:56Z"
+  "updated": "2026-12-15T13:03:17Z"
 }
