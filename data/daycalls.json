@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-14T13:00:59.263422-08:00",
-  "sessionDate": "2026-12-14",
-  "mode": "close",
+  "updated": "2026-12-15T06:03:11.706301-08:00",
+  "sessionDate": "2026-12-15",
+  "mode": "add",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -277,6 +277,52 @@
       "pnlPct": -0.017338963255772222,
       "stopHit": false,
       "targetHit": false
+    },
+    {
+      "id": "2026-12-15-KYTX",
+      "ticker": "KYTX",
+      "name": "Kyverna Therapeutics",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "Lottery",
+      "tags": [
+        "fda",
+        "gap-and-go",
+        "penny"
+      ],
+      "catalyst": "FDA accepted the miv-cel (KYV-101) CAR-T BLA for stiff person syndrome with Priority Review, PDUFA June 15, 2027 (PR Dec 15, 8:30 AM ET); stock +11% premarket at 4.40",
+      "thesis": "A regulatory de-risking step lands one day after a 13.5% drop to 3.96, near the 3.88 52-week low. That sets up a relief bounce toward the 4.58 pre-drop close. Buy the 4.20-4.50 zone. A trade back under 3.90 (below yesterday's close and the 52-week low) means the news got sold and voids the call.",
+      "sources": [
+        {
+          "title": "Kyverna press release (GlobeNewswire): FDA acceptance and Priority Review of BLA for miv-cel in SPS",
+          "url": "https://www.globenewswire.com/news-release/2026/12/15/3421575/0/en/kyverna-therapeutics-announces-fda-acceptance-and-priority-review-of-bla-for-miv-cel-in-stiff-person-syndrome.html"
+        },
+        {
+          "title": "StockAnalysis mirror of the press release",
+          "url": "https://stockanalysis.com/news/pr/369386-kyverna-therapeutics-announces-fda-acceptance-and-priority-review-of-bla-for-miv-cel-in-stiff-person-syndrome/"
+        },
+        {
+          "title": "StockAnalysis KYTX quote (premarket 4.40, +11.1%)",
+          "url": "https://stockanalysis.com/stocks/kytx/"
+        }
+      ],
+      "calledAt": "2026-12-15T06:03:11.706301-08:00",
+      "calledSession": "2026-12-15",
+      "validThrough": "2026-12-15",
+      "entryType": "zone",
+      "entryLow": 4.2,
+      "entryHigh": 4.5,
+      "chasePct": 0.015,
+      "target": 4.95,
+      "stop": 3.9,
+      "targetPct": 0.13793103448275867,
+      "stopPct": -0.10344827586206895,
+      "rewardRisk": 1.3333333333333353,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.04,
+      "priceAtCall": 4.4,
+      "risk": "Sub-$5 small-cap biotech. Acceptance is expected news with approval 6 months away, so the gap can fade, and yesterday's unexplained -13.5% could reflect selling we cannot see.",
+      "status": "pending"
     }
   ],
   "closed": [
