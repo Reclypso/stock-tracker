@@ -2316,6 +2316,87 @@
         "stopAtr": 2.98,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-16-DLTR",
+      "ticker": "DLTR",
+      "company": "Dollar Tree",
+      "dateCalled": "2026-12-16",
+      "calledAt": "2026-12-16T14:57:12.338Z",
+      "priceAtCall": 143.87,
+      "entryTrigger": 151,
+      "side": "long",
+      "type": "macro",
+      "thesis": "Macro (long-term): trade-down winner in a Fed-tightening, sticky-inflation economy. The Fed hiked to 4.00-4.25% on Dec 9 and projects 2 more hikes in 2027 while PCE inflation runs 3.8%; squeezed households are shifting to discount stores, and Dollar Tree's Q3 traffic accelerated to +3.8% (from +0.4% in Q2), comps +4.6%, consumables +8.9%, with more middle- and higher-income shoppers. Falling oil (WTI 4-month low ~$76) is a direct margin tailwind (about $40M a year per $1 move in diesel), tariff refunds lifted FY26 EPS guidance to $8.05-8.25, and buybacks shrank the share count 8% y/y. Machine rubric B (58). Buy only on a reclaim of 151 (above the Dec 11 high); half size (RED regime).",
+      "catalyst": "Holiday-quarter sales into Q4 report (early March 2027; Q4 guide comps +3-4%, EPS $2.46-2.66); falling diesel/fuel costs; FY27 outlook in March; continued buybacks",
+      "grade": "B",
+      "stop": 139,
+      "initialStop": 139,
+      "target": 172,
+      "targetBase": 172,
+      "targetBull": 190,
+      "timeframe": "6-12 months",
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Machine rubric B (compounder 58/100): Trend Template 7/7, Stage 2, 8% below 52-week high; ROE 46%, op margin up 2.8pp y/y, FCF $1.2B; RS rank 73, +42pp vs SPY over 6 months. Not A: net debt/EBITDA 2.7x and no multi-quarter acceleration.",
+          "sources": []
+        },
+        {
+          "text": "Q3 FY26: revenue +6.9% to $5.1B, comps +4.6% (traffic +3.8%), FY26 adjusted EPS raised to $8.05-8.25; $205M bought back in Q3",
+          "sources": [
+            {
+              "title": "Dollar Tree Q3 8-K Nov 24 2026",
+              "url": "https://last10k.com/sec-filings/dltr/0000935703-26-000136.htm"
+            },
+            {
+              "title": "Q3 call transcript (Motley Fool)",
+              "url": "https://www.fool.com/earnings/call-transcripts/2026/11/24/dollar-tree-dltr-q3-2026-earnings-call-transcript/"
+            }
+          ]
+        },
+        {
+          "text": "Macro: Fed hiked Dec 9 and sees 2+ hikes in 2027 (Warsh: inflation 'too high'); January hike odds ~83%; WTI at a 4-month low lowers freight/diesel costs",
+          "sources": [
+            {
+              "title": "Reuters Dec 9 2026",
+              "url": "https://www.reuters.com/business/fed-poised-unveil-rate-hike-updated-policymaker-projections-2026-12-09/"
+            },
+            {
+              "title": "Reuters Dec 15 2026",
+              "url": "https://www.reuters.com/business/wall-st-futures-rebound-oracle-results-ease-ai-nervousness-2026-12-15/"
+            }
+          ]
+        },
+        {
+          "text": "Risk check: no equity offerings in 90d (shrinking share count via buybacks); one discretionary insider sale of ~$306k in 90d (small, flagged) plus Form 144s Dec 7 and Dec 14; ~$300M/day traded, tight spread; stock -8% off its Dec high, 5% above the 50-day, not extended; stop 139 sits under the Dec 16 low (140.53) and the 2-week base (~141.5) at ~2.2 ATR from entry; event risk = Q4 report early March 2027, tariff-refund one-offs that won't repeat in FY27, a rebound in diesel, consumer-staples rotation reversing if the market rallies; GEX negative so gap risk is higher. X mentions normal (no spike). Consumer Defensive goes to 3 of 3 with CHD and ELF.",
+          "sources": [
+            {
+              "title": "SEC EDGAR DLTR filings",
+              "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000935703&type=4&dateb=&owner=include&count=40"
+            }
+          ]
+        }
+      ],
+      "baseTimeframe": "6-9 months",
+      "bullTimeframe": "12-18 months",
+      "bullCase": "if the consumer squeeze deepens through 2027 rate hikes and the March FY27 outlook shows traffic and multi-price gains holding with lower fuel costs",
+      "horizon": "swing",
+      "sector": "Consumer Defensive",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-16T14:57:14Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 5.5326,
+        "stopAtr": 2.17,
+        "size": "half"
+      }
     }
   ]
 }
