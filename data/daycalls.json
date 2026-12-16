@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-16T11:48:03.203738-08:00",
+  "updated": "2026-12-16T13:02:53.803496-08:00",
   "sessionDate": "2026-12-16",
-  "mode": "check",
+  "mode": "close",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -23,162 +23,6 @@
     "detail": "SPY opened +0.48% vs the prior close: overlay did not fire (needs -0.30% or lower)."
   },
   "open": [
-    {
-      "id": "2026-12-14-COHR",
-      "ticker": "COHR",
-      "name": "Coherent Corp",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "B",
-      "tags": [
-        "analyst-upgrade",
-        "gap-and-go",
-        "momentum"
-      ],
-      "catalyst": "BofA upgrades to Buy from Neutral with a $325 target (Dec 14); cites copper-to-optics shift and CY2027 'essentially booked out'; stock +3% premarket after +7% Friday",
-      "thesis": "A fresh major-bank upgrade lands on top of Friday's +7% move on upbeat Barclays-conference commentary (hyperscaler bookings into 2028, gross margin target raised to >45%). The stock is still about 40% under its 440 52-week high, so there is room for post-upgrade drift. Buy the 257-265 zone (holding above Friday's 259.6 high) for up to 3 days. A break under 247 means the gap and Friday's move are failing.",
-      "sources": [
-        {
-          "title": "Investing.com: BofA Securities upgrades Coherent stock rating on AI networking demand",
-          "url": "https://www.investing.com/news/analyst-ratings/bofa-securities-upgrades-coherent-stock-rating-on-ai-networking-demand-93CH-5085014"
-        },
-        {
-          "title": "Investing.com: Premarket movers: Coherent, Marvell rise on BofA upgrades",
-          "url": "https://www.investing.com/news/stock-market-news/premarket-movers-coherent-marvell-rise-on-bofa-upgrades-anthropic-vanda-slide-5085097"
-        }
-      ],
-      "calledAt": "2026-12-14T05:52:47.242301-08:00",
-      "calledSession": "2026-12-14",
-      "validThrough": "2026-12-15",
-      "entryType": "zone",
-      "entryLow": 257.0,
-      "entryHigh": 265.0,
-      "chasePct": 0.015,
-      "target": 278.0,
-      "stop": 247.0,
-      "targetPct": 0.06513409961685834,
-      "stopPct": -0.05363984674329503,
-      "rewardRisk": 1.2142857142857142,
-      "maxHoldDays": 3,
-      "sizeHintPct": 0.12,
-      "priceAtCall": 263.4,
-      "risk": "Two-day run (+10%) may already price the upgrade; AI-capex jitters (Nasdaq fell last week) could fade it. Correlated with the MRVL call.",
-      "status": "open",
-      "last": 257.75,
-      "lastAt": "2026-12-16T11:48:03.203738-08:00",
-      "entry": 260.415,
-      "entryAt": "2026-12-14T09:46:54.785518-08:00",
-      "entrySession": "2026-12-14",
-      "timeStopDate": "2026-12-16",
-      "pnlPct": -0.010233665495459232,
-      "stopHit": false,
-      "targetHit": false
-    },
-    {
-      "id": "2026-12-14-MRVL",
-      "ticker": "MRVL",
-      "name": "Marvell Technology",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "B",
-      "tags": [
-        "analyst-upgrade",
-        "momentum"
-      ],
-      "catalyst": "BofA upgrades to Buy from Neutral (Dec 14), reversing its November downgrade; stock +2.1% premarket near 152",
-      "thesis": "A reversal upgrade from the bank that downgraded it a month ago, on a stock down more than 50% from its 329.88 52-week high and weighed down by the all-stock Lumentum deal. Premarket is above Friday's 150.98 high, so buy the 149-153 zone and hold up to 3 days for a push toward 160. A drop under 144.2 voids it.",
-      "sources": [
-        {
-          "title": "Investing.com: Why is Marvell Technology stock climbing today?",
-          "url": "https://www.investing.com/news/stock-market-news/why-is-marvell-technology-stock-climbing-today-93CH-5084914"
-        },
-        {
-          "title": "Investing.com: Premarket movers: Coherent, Marvell rise on BofA upgrades",
-          "url": "https://www.investing.com/news/stock-market-news/premarket-movers-coherent-marvell-rise-on-bofa-upgrades-anthropic-vanda-slide-5085097"
-        }
-      ],
-      "calledAt": "2026-12-14T05:52:47.242301-08:00",
-      "calledSession": "2026-12-14",
-      "validThrough": "2026-12-15",
-      "entryType": "zone",
-      "entryLow": 149.0,
-      "entryHigh": 153.0,
-      "chasePct": 0.015,
-      "target": 159.5,
-      "stop": 144.2,
-      "targetPct": 0.056291390728476776,
-      "stopPct": -0.04503311258278153,
-      "rewardRisk": 1.249999999999998,
-      "maxHoldDays": 3,
-      "sizeHintPct": 0.12,
-      "priceAtCall": 151.74,
-      "risk": "Lumentum deal dilution overhang can cap rallies; no new price target found in the source; same AI-optics trade as COHR.",
-      "status": "open",
-      "last": 157.76,
-      "lastAt": "2026-12-16T11:48:03.203738-08:00",
-      "entry": 152.52,
-      "entryAt": "2026-12-14T09:46:54.785518-08:00",
-      "entrySession": "2026-12-14",
-      "timeStopDate": "2026-12-16",
-      "pnlPct": 0.034356150013112874,
-      "stopHit": false,
-      "targetHit": false
-    },
-    {
-      "id": "2026-12-15-KYTX",
-      "ticker": "KYTX",
-      "name": "Kyverna Therapeutics",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "Lottery",
-      "tags": [
-        "fda",
-        "gap-and-go",
-        "penny"
-      ],
-      "catalyst": "FDA accepted the miv-cel (KYV-101) CAR-T BLA for stiff person syndrome with Priority Review, PDUFA June 15, 2027 (PR Dec 15, 8:30 AM ET); stock +11% premarket at 4.40",
-      "thesis": "A regulatory de-risking step lands one day after a 13.5% drop to 3.96, near the 3.88 52-week low. That sets up a relief bounce toward the 4.58 pre-drop close. Buy the 4.20-4.50 zone. A trade back under 3.90 (below yesterday's close and the 52-week low) means the news got sold and voids the call.",
-      "sources": [
-        {
-          "title": "Kyverna press release (GlobeNewswire): FDA acceptance and Priority Review of BLA for miv-cel in SPS",
-          "url": "https://www.globenewswire.com/news-release/2026/12/15/3421575/0/en/kyverna-therapeutics-announces-fda-acceptance-and-priority-review-of-bla-for-miv-cel-in-stiff-person-syndrome.html"
-        },
-        {
-          "title": "StockAnalysis mirror of the press release",
-          "url": "https://stockanalysis.com/news/pr/369386-kyverna-therapeutics-announces-fda-acceptance-and-priority-review-of-bla-for-miv-cel-in-stiff-person-syndrome/"
-        },
-        {
-          "title": "StockAnalysis KYTX quote (premarket 4.40, +11.1%)",
-          "url": "https://stockanalysis.com/stocks/kytx/"
-        }
-      ],
-      "calledAt": "2026-12-15T06:03:11.706301-08:00",
-      "calledSession": "2026-12-15",
-      "validThrough": "2026-12-15",
-      "entryType": "zone",
-      "entryLow": 4.2,
-      "entryHigh": 4.5,
-      "chasePct": 0.015,
-      "target": 4.95,
-      "stop": 3.9,
-      "targetPct": 0.13793103448275867,
-      "stopPct": -0.10344827586206895,
-      "rewardRisk": 1.3333333333333353,
-      "maxHoldDays": 3,
-      "sizeHintPct": 0.04,
-      "priceAtCall": 4.4,
-      "risk": "Sub-$5 small-cap biotech. Acceptance is expected news with approval 6 months away, so the gap can fade, and yesterday's unexplained -13.5% could reflect selling we cannot see.",
-      "status": "open",
-      "last": 4.87,
-      "lastAt": "2026-12-16T11:48:03.203738-08:00",
-      "entry": 4.27,
-      "entryAt": "2026-12-15T06:35:28.101936-08:00",
-      "entrySession": "2026-12-15",
-      "timeStopDate": "2026-12-17",
-      "pnlPct": 0.14051522248243575,
-      "stopHit": false,
-      "targetHit": false
-    },
     {
       "id": "2026-12-15-NET",
       "ticker": "NET",
@@ -220,13 +64,13 @@
       "priceAtCall": 345.87,
       "risk": "Already +11% on the day; a broad tech fade or sell-the-news into Dec 9 resistance could fill the move back toward $330.",
       "status": "open",
-      "last": 345.995,
-      "lastAt": "2026-12-16T11:48:03.203738-08:00",
+      "last": 349.12,
+      "lastAt": "2026-12-16T13:02:53.803496-08:00",
       "entry": 346.28,
       "entryAt": "2026-12-15T09:53:34.124163-08:00",
       "entrySession": "2026-12-15",
       "timeStopDate": "2026-12-17",
-      "pnlPct": -0.0008230333833890713,
+      "pnlPct": 0.008201455469562191,
       "stopHit": false,
       "targetHit": false
     },
@@ -268,59 +112,15 @@
       "priceAtCall": 282.23,
       "risk": "Large earnings gaps can fade at the open on profit-taking. The Investing.com writeup is AI-assisted, and Jabil's own release was not readable on the IR site.",
       "status": "open",
-      "last": 282.38,
-      "lastAt": "2026-12-16T11:48:03.203738-08:00",
+      "last": 287.165,
+      "lastAt": "2026-12-16T13:02:53.803496-08:00",
       "entry": 282.38,
       "entryAt": "2026-12-16T11:48:03.203738-08:00",
       "entrySession": "2026-12-16",
       "timeStopDate": "2026-12-18",
-      "pnlPct": 0.0,
+      "pnlPct": 0.016945251080104917,
       "stopHit": false,
       "targetHit": false
-    },
-    {
-      "id": "2026-12-16-ALKS",
-      "ticker": "ALKS",
-      "name": "Alkermes plc",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "B",
-      "tags": [
-        "clinical-data",
-        "breakout",
-        "gap-and-go"
-      ],
-      "catalyst": "Phase 2 Vibrance-3 (alixorexton, idiopathic hypersomnia, n=141) met its primary ESS and secondary IHSS endpoints vs placebo with no serious TEAEs; Phase 3 in IH planned; ~+16% premarket",
-      "thesis": "Clean positive mid-stage data on its lead orexin asset, gapping above the prior 52-week high (~55.7), so there is no overhead supply. Buy the 59.5-62.5 zone around the premarket print (61.9) for continuation as funds re-rate the orexin program. A drop under 57, which is halfway back toward the old high, invalidates the call.",
-      "sources": [
-        {
-          "title": "Investing.com: Alkermes shares climb on positive Phase 2 sleep disorder trial results",
-          "url": "https://www.investing.com/news/stock-market-news/alkermes-shares-climb-12-on-positive-phase-2-sleep-disorder-trial-results-5089893"
-        },
-        {
-          "title": "Investing.com: Why is Alkermes stock surging today",
-          "url": "https://www.investing.com/news/stock-market-news/why-is-alkermes-stock-surging-today-93CH-5089898"
-        }
-      ],
-      "calledAt": "2026-12-16T06:02:00.881693-08:00",
-      "calledSession": "2026-12-16",
-      "validThrough": "2026-12-16",
-      "entryType": "zone",
-      "entryLow": 59.5,
-      "entryHigh": 62.5,
-      "chasePct": 0.015,
-      "target": 66.5,
-      "stop": 57.0,
-      "targetPct": 0.0901639344262295,
-      "stopPct": -0.06557377049180324,
-      "rewardRisk": 1.375,
-      "maxHoldDays": 3,
-      "sizeHintPct": 0.12,
-      "priceAtCall": 61.87,
-      "risk": "Biotech data gaps often sell off the open. It is a small Phase 2 in a secondary indication, and no p-values or AE rates are published yet.",
-      "status": "pending",
-      "last": 67.425,
-      "lastAt": "2026-12-16T11:48:03.203738-08:00"
     },
     {
       "id": "2026-12-16-STM",
@@ -359,13 +159,13 @@
       "priceAtCall": 43.49,
       "risk": "No contract value is disclosed, and the warrants mean some dilution. The 46.4 20-day high is resistance, and semis are volatile.",
       "status": "open",
-      "last": 43.605,
-      "lastAt": "2026-12-16T11:48:03.203738-08:00",
+      "last": 43.81,
+      "lastAt": "2026-12-16T13:02:53.803496-08:00",
       "entry": 43.26,
       "entryAt": "2026-12-16T06:44:32.776310-08:00",
       "entrySession": "2026-12-16",
       "timeStopDate": "2026-12-18",
-      "pnlPct": 0.007975034674063686,
+      "pnlPct": 0.012713823393435186,
       "stopHit": false,
       "targetHit": false
     },
@@ -410,59 +210,15 @@
       "priceAtCall": 16.62,
       "risk": "Already up ~23% on the day; the loan is conditional (not closed), and a late-day fade or profit-taking could stop it out.",
       "status": "open",
-      "last": 16.82,
-      "lastAt": "2026-12-16T11:48:03.203738-08:00",
+      "last": 16.565,
+      "lastAt": "2026-12-16T13:02:53.803496-08:00",
       "entry": 16.82,
       "entryAt": "2026-12-16T11:48:03.203738-08:00",
       "entrySession": "2026-12-16",
       "timeStopDate": "2026-12-18",
-      "pnlPct": 0.0,
+      "pnlPct": -0.015160523186682484,
       "stopHit": false,
       "targetHit": false
-    },
-    {
-      "id": "2026-12-16-TRMB",
-      "ticker": "TRMB",
-      "name": "Trimble Inc.",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "B",
-      "tags": [
-        "m-and-a",
-        "buyback",
-        "breakout"
-      ],
-      "catalyst": "Trimble agreed to sell its Transportation & Logistics segment for $2.2B cash and authorized a new $1.7B share buyback (announced Dec 15 after the close)",
-      "thesis": "Opened 53.26 and climbed steadily to a 56.56 high, clearing its 20-day high of 55.88. A buyback of roughly 13% of the market cap gives ongoing support. Buy a break above 56.60 (fill up to 57.45); a drop back under 54.90 loses the breakout and invalidates it.",
-      "sources": [
-        {
-          "title": "Trimble press release (PR Newswire)",
-          "url": "https://www.prnewswire.com/news-releases/trimble-accelerates-growth-as-a-global-construction-technology-leader-with-2-2-billion-sale-of-transportation--logistics-segment-302968375.html"
-        },
-        {
-          "title": "Reuters: Trimble to sell smallest unit for $2.2 billion",
-          "url": "https://www.reuters.com/legal/transactional/trimble-sell-smallest-unit-22-billion-focus-construction-tech-business-2026-12-15/"
-        }
-      ],
-      "calledAt": "2026-12-16T09:56:04.966469-08:00",
-      "calledSession": "2026-12-16",
-      "validThrough": "2026-12-16",
-      "entryType": "breakout",
-      "entryLow": 56.6,
-      "entryHigh": 56.6,
-      "chasePct": 0.015,
-      "target": 58.6,
-      "stop": 54.9,
-      "targetPct": 0.035335689045936425,
-      "stopPct": -0.03003533568904604,
-      "rewardRisk": 1.1764705882352922,
-      "maxHoldDays": 3,
-      "sizeHintPct": 0.12,
-      "priceAtCall": 56.48,
-      "risk": "The rerating may be done in one day (+9.5%); the stock is mid-volume (1.25M by midday vs 2.7M avg), and the sale has closing conditions.",
-      "status": "pending",
-      "last": 56.44,
-      "lastAt": "2026-12-16T11:48:03.203738-08:00"
     }
   ],
   "closed": [
@@ -2978,18 +2734,280 @@
       "exitAt": "2026-12-16T07:50:28.304976-08:00",
       "exit": 120.34,
       "daysHeld": 3
+    },
+    {
+      "id": "2026-12-14-COHR",
+      "ticker": "COHR",
+      "name": "Coherent Corp",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "analyst-upgrade",
+        "gap-and-go",
+        "momentum"
+      ],
+      "catalyst": "BofA upgrades to Buy from Neutral with a $325 target (Dec 14); cites copper-to-optics shift and CY2027 'essentially booked out'; stock +3% premarket after +7% Friday",
+      "thesis": "A fresh major-bank upgrade lands on top of Friday's +7% move on upbeat Barclays-conference commentary (hyperscaler bookings into 2028, gross margin target raised to >45%). The stock is still about 40% under its 440 52-week high, so there is room for post-upgrade drift. Buy the 257-265 zone (holding above Friday's 259.6 high) for up to 3 days. A break under 247 means the gap and Friday's move are failing.",
+      "sources": [
+        {
+          "title": "Investing.com: BofA Securities upgrades Coherent stock rating on AI networking demand",
+          "url": "https://www.investing.com/news/analyst-ratings/bofa-securities-upgrades-coherent-stock-rating-on-ai-networking-demand-93CH-5085014"
+        },
+        {
+          "title": "Investing.com: Premarket movers: Coherent, Marvell rise on BofA upgrades",
+          "url": "https://www.investing.com/news/stock-market-news/premarket-movers-coherent-marvell-rise-on-bofa-upgrades-anthropic-vanda-slide-5085097"
+        }
+      ],
+      "calledAt": "2026-12-14T05:52:47.242301-08:00",
+      "calledSession": "2026-12-14",
+      "validThrough": "2026-12-15",
+      "entryType": "zone",
+      "entryLow": 257.0,
+      "entryHigh": 265.0,
+      "chasePct": 0.015,
+      "target": 278.0,
+      "stop": 247.0,
+      "targetPct": 0.06513409961685834,
+      "stopPct": -0.05363984674329503,
+      "rewardRisk": 1.2142857142857142,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 263.4,
+      "risk": "Two-day run (+10%) may already price the upgrade; AI-capex jitters (Nasdaq fell last week) could fade it. Correlated with the MRVL call.",
+      "status": "time",
+      "last": 258.85,
+      "lastAt": "2026-12-16T13:02:53.803496-08:00",
+      "entry": 260.415,
+      "entryAt": "2026-12-14T09:46:54.785518-08:00",
+      "entrySession": "2026-12-14",
+      "timeStopDate": "2026-12-16",
+      "pnlPct": -0.006009638461686118,
+      "stopHit": false,
+      "targetHit": false,
+      "exitReason": "time",
+      "exitAt": "2026-12-16T13:02:53.803496-08:00",
+      "exit": 258.85,
+      "daysHeld": 3
+    },
+    {
+      "id": "2026-12-14-MRVL",
+      "ticker": "MRVL",
+      "name": "Marvell Technology",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "analyst-upgrade",
+        "momentum"
+      ],
+      "catalyst": "BofA upgrades to Buy from Neutral (Dec 14), reversing its November downgrade; stock +2.1% premarket near 152",
+      "thesis": "A reversal upgrade from the bank that downgraded it a month ago, on a stock down more than 50% from its 329.88 52-week high and weighed down by the all-stock Lumentum deal. Premarket is above Friday's 150.98 high, so buy the 149-153 zone and hold up to 3 days for a push toward 160. A drop under 144.2 voids it.",
+      "sources": [
+        {
+          "title": "Investing.com: Why is Marvell Technology stock climbing today?",
+          "url": "https://www.investing.com/news/stock-market-news/why-is-marvell-technology-stock-climbing-today-93CH-5084914"
+        },
+        {
+          "title": "Investing.com: Premarket movers: Coherent, Marvell rise on BofA upgrades",
+          "url": "https://www.investing.com/news/stock-market-news/premarket-movers-coherent-marvell-rise-on-bofa-upgrades-anthropic-vanda-slide-5085097"
+        }
+      ],
+      "calledAt": "2026-12-14T05:52:47.242301-08:00",
+      "calledSession": "2026-12-14",
+      "validThrough": "2026-12-15",
+      "entryType": "zone",
+      "entryLow": 149.0,
+      "entryHigh": 153.0,
+      "chasePct": 0.015,
+      "target": 159.5,
+      "stop": 144.2,
+      "targetPct": 0.056291390728476776,
+      "stopPct": -0.04503311258278153,
+      "rewardRisk": 1.249999999999998,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 151.74,
+      "risk": "Lumentum deal dilution overhang can cap rallies; no new price target found in the source; same AI-optics trade as COHR.",
+      "status": "time",
+      "last": 159.14,
+      "lastAt": "2026-12-16T13:02:53.803496-08:00",
+      "entry": 152.52,
+      "entryAt": "2026-12-14T09:46:54.785518-08:00",
+      "entrySession": "2026-12-14",
+      "timeStopDate": "2026-12-16",
+      "pnlPct": 0.04340414371885637,
+      "stopHit": false,
+      "targetHit": false,
+      "exitReason": "time",
+      "exitAt": "2026-12-16T13:02:53.803496-08:00",
+      "exit": 159.14,
+      "daysHeld": 3
+    },
+    {
+      "id": "2026-12-15-KYTX",
+      "ticker": "KYTX",
+      "name": "Kyverna Therapeutics",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "Lottery",
+      "tags": [
+        "fda",
+        "gap-and-go",
+        "penny"
+      ],
+      "catalyst": "FDA accepted the miv-cel (KYV-101) CAR-T BLA for stiff person syndrome with Priority Review, PDUFA June 15, 2027 (PR Dec 15, 8:30 AM ET); stock +11% premarket at 4.40",
+      "thesis": "A regulatory de-risking step lands one day after a 13.5% drop to 3.96, near the 3.88 52-week low. That sets up a relief bounce toward the 4.58 pre-drop close. Buy the 4.20-4.50 zone. A trade back under 3.90 (below yesterday's close and the 52-week low) means the news got sold and voids the call.",
+      "sources": [
+        {
+          "title": "Kyverna press release (GlobeNewswire): FDA acceptance and Priority Review of BLA for miv-cel in SPS",
+          "url": "https://www.globenewswire.com/news-release/2026/12/15/3421575/0/en/kyverna-therapeutics-announces-fda-acceptance-and-priority-review-of-bla-for-miv-cel-in-stiff-person-syndrome.html"
+        },
+        {
+          "title": "StockAnalysis mirror of the press release",
+          "url": "https://stockanalysis.com/news/pr/369386-kyverna-therapeutics-announces-fda-acceptance-and-priority-review-of-bla-for-miv-cel-in-stiff-person-syndrome/"
+        },
+        {
+          "title": "StockAnalysis KYTX quote (premarket 4.40, +11.1%)",
+          "url": "https://stockanalysis.com/stocks/kytx/"
+        }
+      ],
+      "calledAt": "2026-12-15T06:03:11.706301-08:00",
+      "calledSession": "2026-12-15",
+      "validThrough": "2026-12-15",
+      "entryType": "zone",
+      "entryLow": 4.2,
+      "entryHigh": 4.5,
+      "chasePct": 0.015,
+      "target": 4.95,
+      "stop": 3.9,
+      "targetPct": 0.13793103448275867,
+      "stopPct": -0.10344827586206895,
+      "rewardRisk": 1.3333333333333353,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.04,
+      "priceAtCall": 4.4,
+      "risk": "Sub-$5 small-cap biotech. Acceptance is expected news with approval 6 months away, so the gap can fade, and yesterday's unexplained -13.5% could reflect selling we cannot see.",
+      "status": "target",
+      "last": 4.98,
+      "lastAt": "2026-12-16T13:02:53.803496-08:00",
+      "entry": 4.27,
+      "entryAt": "2026-12-15T06:35:28.101936-08:00",
+      "entrySession": "2026-12-15",
+      "timeStopDate": "2026-12-17",
+      "pnlPct": 0.16627634660421564,
+      "stopHit": false,
+      "targetHit": true,
+      "exitReason": "target",
+      "exitAt": "2026-12-16T13:02:53.803496-08:00",
+      "exit": 4.98,
+      "daysHeld": 2
+    },
+    {
+      "id": "2026-12-16-ALKS",
+      "ticker": "ALKS",
+      "name": "Alkermes plc",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "clinical-data",
+        "breakout",
+        "gap-and-go"
+      ],
+      "catalyst": "Phase 2 Vibrance-3 (alixorexton, idiopathic hypersomnia, n=141) met its primary ESS and secondary IHSS endpoints vs placebo with no serious TEAEs; Phase 3 in IH planned; ~+16% premarket",
+      "thesis": "Clean positive mid-stage data on its lead orexin asset, gapping above the prior 52-week high (~55.7), so there is no overhead supply. Buy the 59.5-62.5 zone around the premarket print (61.9) for continuation as funds re-rate the orexin program. A drop under 57, which is halfway back toward the old high, invalidates the call.",
+      "sources": [
+        {
+          "title": "Investing.com: Alkermes shares climb on positive Phase 2 sleep disorder trial results",
+          "url": "https://www.investing.com/news/stock-market-news/alkermes-shares-climb-12-on-positive-phase-2-sleep-disorder-trial-results-5089893"
+        },
+        {
+          "title": "Investing.com: Why is Alkermes stock surging today",
+          "url": "https://www.investing.com/news/stock-market-news/why-is-alkermes-stock-surging-today-93CH-5089898"
+        }
+      ],
+      "calledAt": "2026-12-16T06:02:00.881693-08:00",
+      "calledSession": "2026-12-16",
+      "validThrough": "2026-12-16",
+      "entryType": "zone",
+      "entryLow": 59.5,
+      "entryHigh": 62.5,
+      "chasePct": 0.015,
+      "target": 66.5,
+      "stop": 57.0,
+      "targetPct": 0.0901639344262295,
+      "stopPct": -0.06557377049180324,
+      "rewardRisk": 1.375,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 61.87,
+      "risk": "Biotech data gaps often sell off the open. It is a small Phase 2 in a secondary indication, and no p-values or AE rates are published yet.",
+      "status": "expired",
+      "last": 67.86,
+      "lastAt": "2026-12-16T13:02:53.803496-08:00",
+      "exitReason": "no-fill",
+      "exitAt": "2026-12-16T13:02:53.803496-08:00",
+      "pnlPct": null
+    },
+    {
+      "id": "2026-12-16-TRMB",
+      "ticker": "TRMB",
+      "name": "Trimble Inc.",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "m-and-a",
+        "buyback",
+        "breakout"
+      ],
+      "catalyst": "Trimble agreed to sell its Transportation & Logistics segment for $2.2B cash and authorized a new $1.7B share buyback (announced Dec 15 after the close)",
+      "thesis": "Opened 53.26 and climbed steadily to a 56.56 high, clearing its 20-day high of 55.88. A buyback of roughly 13% of the market cap gives ongoing support. Buy a break above 56.60 (fill up to 57.45); a drop back under 54.90 loses the breakout and invalidates it.",
+      "sources": [
+        {
+          "title": "Trimble press release (PR Newswire)",
+          "url": "https://www.prnewswire.com/news-releases/trimble-accelerates-growth-as-a-global-construction-technology-leader-with-2-2-billion-sale-of-transportation--logistics-segment-302968375.html"
+        },
+        {
+          "title": "Reuters: Trimble to sell smallest unit for $2.2 billion",
+          "url": "https://www.reuters.com/legal/transactional/trimble-sell-smallest-unit-22-billion-focus-construction-tech-business-2026-12-15/"
+        }
+      ],
+      "calledAt": "2026-12-16T09:56:04.966469-08:00",
+      "calledSession": "2026-12-16",
+      "validThrough": "2026-12-16",
+      "entryType": "breakout",
+      "entryLow": 56.6,
+      "entryHigh": 56.6,
+      "chasePct": 0.015,
+      "target": 58.6,
+      "stop": 54.9,
+      "targetPct": 0.035335689045936425,
+      "stopPct": -0.03003533568904604,
+      "rewardRisk": 1.1764705882352922,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 56.48,
+      "risk": "The rerating may be done in one day (+9.5%); the stock is mid-volume (1.25M by midday vs 2.7M avg), and the sale has closing conditions.",
+      "status": "expired",
+      "last": 55.47,
+      "lastAt": "2026-12-16T13:02:53.803496-08:00",
+      "exitReason": "no-fill",
+      "exitAt": "2026-12-16T13:02:53.803496-08:00",
+      "pnlPct": null
     }
   ],
   "stats": {
-    "closedCount": 25,
-    "noFillCount": 27,
-    "winCount": 6,
-    "winRatePct": 0.24,
-    "avgPnlPct": -0.02012672139765773,
-    "avgWinPct": 0.041777306558042716,
-    "avgLossPct": -0.03967536180472103,
-    "sumPnlPct": -0.5031680349414432,
-    "avgDaysHeld": 1.92,
+    "closedCount": 28,
+    "noFillCount": 29,
+    "winCount": 8,
+    "winRatePct": 0.2857142857142857,
+    "avgPnlPct": -0.010696327967144906,
+    "avgWinPct": 0.05754304120891604,
+    "avgLossPct": -0.03799207563756928,
+    "sumPnlPct": -0.29949718308005735,
+    "avgDaysHeld": 2.0,
     "byGrade": {
       "A": {
         "n": 1,
@@ -2997,14 +3015,14 @@
         "avgPnlPct": -0.02184864104967188
       },
       "B": {
-        "n": 21,
-        "winRatePct": 0.2857142857142857,
-        "avgPnlPct": -0.012324512369025405
+        "n": 23,
+        "winRatePct": 0.30434782608695654,
+        "avgPnlPct": -0.009626967586624489
       },
       "Lottery": {
-        "n": 3,
-        "winRatePct": 0.0,
-        "avgPnlPct": -0.07416821138074596
+        "n": 4,
+        "winRatePct": 0.25,
+        "avgPnlPct": -0.014057071884505556
       }
     }
   }
