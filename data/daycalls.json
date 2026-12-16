@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-15T13:03:24.930165-08:00",
-  "sessionDate": "2026-12-15",
-  "mode": "close",
+  "updated": "2026-12-16T06:02:00.881693-08:00",
+  "sessionDate": "2026-12-16",
+  "mode": "add",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -279,6 +279,125 @@
       "pnlPct": -0.007595009818643805,
       "stopHit": false,
       "targetHit": false
+    },
+    {
+      "id": "2026-12-16-JBL",
+      "ticker": "JBL",
+      "name": "Jabil Inc",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "A",
+      "tags": [
+        "earnings-beat",
+        "guidance-raise",
+        "gap-and-go",
+        "ai-infrastructure"
+      ],
+      "catalyst": "FQ1 core EPS $4.96 vs $4.05 est, revenue $12.5B vs $10.89B (+51% y/y), FY27 EPS outlook $22.25 vs $17.69 prior consensus; ~+18.8% premarket",
+      "thesis": "A large beat and raise from a liquid AI-supply-chain name ($280M/day ADV) should draw post-earnings drift. Price is gapping back into the Oct-Nov range, whose 60-day high is about 331, so there is room overhead. Buy the 276-284 zone around the premarket print (282). A loss of 266, which gives back more than a third of the gap, invalidates the call.",
+      "sources": [
+        {
+          "title": "Investing.com: Why is Jabil stock surging today",
+          "url": "https://www.investing.com/news/stock-market-news/why-is-jabil-stock-surging-today-93CH-5089952"
+        }
+      ],
+      "calledAt": "2026-12-16T06:02:00.881693-08:00",
+      "calledSession": "2026-12-16",
+      "validThrough": "2026-12-16",
+      "entryType": "zone",
+      "entryLow": 276.0,
+      "entryHigh": 284.0,
+      "chasePct": 0.015,
+      "target": 302.0,
+      "stop": 266.0,
+      "targetPct": 0.07857142857142851,
+      "stopPct": -0.050000000000000044,
+      "rewardRisk": 1.5714285714285714,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.2,
+      "priceAtCall": 282.23,
+      "risk": "Large earnings gaps can fade at the open on profit-taking. The Investing.com writeup is AI-assisted, and Jabil's own release was not readable on the IR site.",
+      "status": "pending"
+    },
+    {
+      "id": "2026-12-16-ALKS",
+      "ticker": "ALKS",
+      "name": "Alkermes plc",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "clinical-data",
+        "breakout",
+        "gap-and-go"
+      ],
+      "catalyst": "Phase 2 Vibrance-3 (alixorexton, idiopathic hypersomnia, n=141) met its primary ESS and secondary IHSS endpoints vs placebo with no serious TEAEs; Phase 3 in IH planned; ~+16% premarket",
+      "thesis": "Clean positive mid-stage data on its lead orexin asset, gapping above the prior 52-week high (~55.7), so there is no overhead supply. Buy the 59.5-62.5 zone around the premarket print (61.9) for continuation as funds re-rate the orexin program. A drop under 57, which is halfway back toward the old high, invalidates the call.",
+      "sources": [
+        {
+          "title": "Investing.com: Alkermes shares climb on positive Phase 2 sleep disorder trial results",
+          "url": "https://www.investing.com/news/stock-market-news/alkermes-shares-climb-12-on-positive-phase-2-sleep-disorder-trial-results-5089893"
+        },
+        {
+          "title": "Investing.com: Why is Alkermes stock surging today",
+          "url": "https://www.investing.com/news/stock-market-news/why-is-alkermes-stock-surging-today-93CH-5089898"
+        }
+      ],
+      "calledAt": "2026-12-16T06:02:00.881693-08:00",
+      "calledSession": "2026-12-16",
+      "validThrough": "2026-12-16",
+      "entryType": "zone",
+      "entryLow": 59.5,
+      "entryHigh": 62.5,
+      "chasePct": 0.015,
+      "target": 66.5,
+      "stop": 57.0,
+      "targetPct": 0.0901639344262295,
+      "stopPct": -0.06557377049180324,
+      "rewardRisk": 1.375,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 61.87,
+      "risk": "Biotech data gaps often sell off the open. It is a small Phase 2 in a secondary indication, and no p-values or AE rates are published yet.",
+      "status": "pending"
+    },
+    {
+      "id": "2026-12-16-STM",
+      "ticker": "STM",
+      "name": "STMicroelectronics N.V.",
+      "instrument": "adr",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "contract-win",
+        "gap-and-go",
+        "ai-infrastructure"
+      ],
+      "catalyst": "Multi-year, multi-billion-dollar deal to supply indium phosphide CW laser chips to AWS; Amazon gets warrants for another 1.5% stake (~$555M); ~+8.8% premarket",
+      "thesis": "A strategic hyperscaler supply deal backed by an equity stake re-rates ST into the optical AI-datacenter theme, on very liquid volume (~$420M/day). Buy the 42.5-44.0 zone around the premarket print (43.5) and target a run toward the 20-day high near 46.4. A loss of 41, which is most of the gap filled, invalidates the call.",
+      "sources": [
+        {
+          "title": "TipRanks: STMicro stock soars premarket on new multi-billion-dollar Amazon laser chip deal",
+          "url": "https://www.tipranks.com/news/stmicro-stock-soars-premarket-on-new-multi-billion-dollar-amazon-laser-chip-deal"
+        }
+      ],
+      "calledAt": "2026-12-16T06:02:00.881693-08:00",
+      "calledSession": "2026-12-16",
+      "validThrough": "2026-12-16",
+      "entryType": "zone",
+      "entryLow": 42.5,
+      "entryHigh": 44.0,
+      "chasePct": 0.015,
+      "target": 46.3,
+      "stop": 41.0,
+      "targetPct": 0.07052023121387285,
+      "stopPct": -0.052023121387283267,
+      "rewardRisk": 1.3555555555555543,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 43.49,
+      "risk": "No contract value is disclosed, and the warrants mean some dilution. The 46.4 20-day high is resistance, and semis are volatile.",
+      "status": "pending"
     }
   ],
   "closed": [
