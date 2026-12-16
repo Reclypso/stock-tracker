@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-16T06:44:32.776310-08:00",
+  "updated": "2026-12-16T07:50:28.304976-08:00",
   "sessionDate": "2026-12-16",
-  "mode": "open",
+  "mode": "check",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -64,13 +64,13 @@
       "priceAtCall": 263.4,
       "risk": "Two-day run (+10%) may already price the upgrade; AI-capex jitters (Nasdaq fell last week) could fade it. Correlated with the MRVL call.",
       "status": "open",
-      "last": 256.36,
-      "lastAt": "2026-12-16T06:44:32.776310-08:00",
+      "last": 252.68,
+      "lastAt": "2026-12-16T07:50:28.304976-08:00",
       "entry": 260.415,
       "entryAt": "2026-12-14T09:46:54.785518-08:00",
       "entrySession": "2026-12-14",
       "timeStopDate": "2026-12-16",
-      "pnlPct": -0.015571299656317872,
+      "pnlPct": -0.02970259009657672,
       "stopHit": false,
       "targetHit": false
     },
@@ -114,63 +114,13 @@
       "priceAtCall": 151.74,
       "risk": "Lumentum deal dilution overhang can cap rallies; no new price target found in the source; same AI-optics trade as COHR.",
       "status": "open",
-      "last": 155.6801,
-      "lastAt": "2026-12-16T06:44:32.776310-08:00",
+      "last": 154.89,
+      "lastAt": "2026-12-16T07:50:28.304976-08:00",
       "entry": 152.52,
       "entryAt": "2026-12-14T09:46:54.785518-08:00",
       "entrySession": "2026-12-14",
       "timeStopDate": "2026-12-16",
-      "pnlPct": 0.020719249934434858,
-      "stopHit": false,
-      "targetHit": false
-    },
-    {
-      "id": "2026-12-14-ORKA",
-      "ticker": "ORKA",
-      "name": "Oruka Therapeutics, Inc.",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "B",
-      "tags": [
-        "clinical-data",
-        "gap-and-go"
-      ],
-      "catalyst": "Positive week-52 EVERLAST-A Phase 2 psoriasis results for ORKA-001 supporting once-yearly dosing; Phase 3 accelerated",
-      "thesis": "Durable data (89% kept PASI 100 at week 52 with no dose since induction) and a faster Phase 3 path; stock +18% on ~$210M volume and consolidating under VWAP (~112.9) after an 118.6 high. Buy 108-111.50, target a run back to the high area. Invalidated under 103.50 (below the opening print/day low).",
-      "sources": [
-        {
-          "title": "Oruka press release: Positive Week 52 Results from EVERLAST-A (Dec 14, 2026)",
-          "url": "https://www.globenewswire.com/news-release/2026/12/14/3420570/0/en/oruka-therapeutics-announces-positive-week-52-results-from-everlast-a-supporting-yearly-dosing-of-orka-001-in-psoriasis-and-phase-3-acceleration.html"
-        },
-        {
-          "title": "CNBC: Oruka soars as psoriasis drug shows promise in phase 2",
-          "url": "https://www.cnbc.com/2026/12/14/stocks-making-big-moves-today-live-updates.html"
-        }
-      ],
-      "calledAt": "2026-12-14T09:53:30.858974-08:00",
-      "calledSession": "2026-12-14",
-      "validThrough": "2026-12-14",
-      "entryType": "zone",
-      "entryLow": 108.0,
-      "entryHigh": 111.5,
-      "chasePct": 0.015,
-      "target": 117.5,
-      "stop": 103.5,
-      "targetPct": 0.07061503416856496,
-      "stopPct": -0.056947608200455635,
-      "rewardRisk": 1.24,
-      "maxHoldDays": 3,
-      "sizeHintPct": 0.12,
-      "priceAtCall": 111.18,
-      "risk": "Post-data biotech gaps often fade or get sold into a financing; offering risk after a big run.",
-      "status": "open",
-      "last": 110.55,
-      "lastAt": "2026-12-16T06:44:32.776310-08:00",
-      "entry": 111.31,
-      "entryAt": "2026-12-14T09:53:37.268468-08:00",
-      "entrySession": "2026-12-14",
-      "timeStopDate": "2026-12-16",
-      "pnlPct": -0.006827778276884411,
+      "pnlPct": 0.015538945712037622,
       "stopHit": false,
       "targetHit": false
     },
@@ -219,13 +169,13 @@
       "priceAtCall": 4.4,
       "risk": "Sub-$5 small-cap biotech. Acceptance is expected news with approval 6 months away, so the gap can fade, and yesterday's unexplained -13.5% could reflect selling we cannot see.",
       "status": "open",
-      "last": 4.63,
-      "lastAt": "2026-12-16T06:44:32.776310-08:00",
+      "last": 4.67,
+      "lastAt": "2026-12-16T07:50:28.304976-08:00",
       "entry": 4.27,
       "entryAt": "2026-12-15T06:35:28.101936-08:00",
       "entrySession": "2026-12-15",
       "timeStopDate": "2026-12-17",
-      "pnlPct": 0.08430913348946145,
+      "pnlPct": 0.0936768149882905,
       "stopHit": false,
       "targetHit": false
     },
@@ -270,13 +220,13 @@
       "priceAtCall": 345.87,
       "risk": "Already +11% on the day; a broad tech fade or sell-the-news into Dec 9 resistance could fill the move back toward $330.",
       "status": "open",
-      "last": 347.05,
-      "lastAt": "2026-12-16T06:44:32.776310-08:00",
+      "last": 347.78,
+      "lastAt": "2026-12-16T07:50:28.304976-08:00",
       "entry": 346.28,
       "entryAt": "2026-12-15T09:53:34.124163-08:00",
       "entrySession": "2026-12-15",
       "timeStopDate": "2026-12-17",
-      "pnlPct": 0.0022236340533672294,
+      "pnlPct": 0.004331754649416597,
       "stopHit": false,
       "targetHit": false
     },
@@ -318,8 +268,8 @@
       "priceAtCall": 282.23,
       "risk": "Large earnings gaps can fade at the open on profit-taking. The Investing.com writeup is AI-assisted, and Jabil's own release was not readable on the IR site.",
       "status": "pending",
-      "last": 268.33,
-      "lastAt": "2026-12-16T06:44:32.776310-08:00"
+      "last": 271.72,
+      "lastAt": "2026-12-16T07:50:28.304976-08:00"
     },
     {
       "id": "2026-12-16-ALKS",
@@ -362,8 +312,8 @@
       "priceAtCall": 61.87,
       "risk": "Biotech data gaps often sell off the open. It is a small Phase 2 in a secondary indication, and no p-values or AE rates are published yet.",
       "status": "pending",
-      "last": 64.04,
-      "lastAt": "2026-12-16T06:44:32.776310-08:00"
+      "last": 63.35,
+      "lastAt": "2026-12-16T07:50:28.304976-08:00"
     },
     {
       "id": "2026-12-16-STM",
@@ -402,13 +352,13 @@
       "priceAtCall": 43.49,
       "risk": "No contract value is disclosed, and the warrants mean some dilution. The 46.4 20-day high is resistance, and semis are volatile.",
       "status": "open",
-      "last": 43.26,
-      "lastAt": "2026-12-16T06:44:32.776310-08:00",
+      "last": 43.11,
+      "lastAt": "2026-12-16T07:50:28.304976-08:00",
       "entry": 43.26,
       "entryAt": "2026-12-16T06:44:32.776310-08:00",
       "entrySession": "2026-12-16",
       "timeStopDate": "2026-12-18",
-      "pnlPct": 0.0,
+      "pnlPct": -0.0034674063800277377,
       "stopHit": false,
       "targetHit": false
     }
@@ -2872,18 +2822,72 @@
       "exitReason": "no-fill",
       "exitAt": "2026-12-15T13:03:24.930165-08:00",
       "pnlPct": null
+    },
+    {
+      "id": "2026-12-14-ORKA",
+      "ticker": "ORKA",
+      "name": "Oruka Therapeutics, Inc.",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "clinical-data",
+        "gap-and-go"
+      ],
+      "catalyst": "Positive week-52 EVERLAST-A Phase 2 psoriasis results for ORKA-001 supporting once-yearly dosing; Phase 3 accelerated",
+      "thesis": "Durable data (89% kept PASI 100 at week 52 with no dose since induction) and a faster Phase 3 path; stock +18% on ~$210M volume and consolidating under VWAP (~112.9) after an 118.6 high. Buy 108-111.50, target a run back to the high area. Invalidated under 103.50 (below the opening print/day low).",
+      "sources": [
+        {
+          "title": "Oruka press release: Positive Week 52 Results from EVERLAST-A (Dec 14, 2026)",
+          "url": "https://www.globenewswire.com/news-release/2026/12/14/3420570/0/en/oruka-therapeutics-announces-positive-week-52-results-from-everlast-a-supporting-yearly-dosing-of-orka-001-in-psoriasis-and-phase-3-acceleration.html"
+        },
+        {
+          "title": "CNBC: Oruka soars as psoriasis drug shows promise in phase 2",
+          "url": "https://www.cnbc.com/2026/12/14/stocks-making-big-moves-today-live-updates.html"
+        }
+      ],
+      "calledAt": "2026-12-14T09:53:30.858974-08:00",
+      "calledSession": "2026-12-14",
+      "validThrough": "2026-12-14",
+      "entryType": "zone",
+      "entryLow": 108.0,
+      "entryHigh": 111.5,
+      "chasePct": 0.015,
+      "target": 117.5,
+      "stop": 103.5,
+      "targetPct": 0.07061503416856496,
+      "stopPct": -0.056947608200455635,
+      "rewardRisk": 1.24,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 111.18,
+      "risk": "Post-data biotech gaps often fade or get sold into a financing; offering risk after a big run.",
+      "status": "target",
+      "last": 120.34,
+      "lastAt": "2026-12-16T07:50:28.304976-08:00",
+      "entry": 111.31,
+      "entryAt": "2026-12-14T09:53:37.268468-08:00",
+      "entrySession": "2026-12-14",
+      "timeStopDate": "2026-12-16",
+      "pnlPct": 0.0811247866319289,
+      "stopHit": false,
+      "targetHit": true,
+      "exitReason": "target",
+      "exitAt": "2026-12-16T07:50:28.304976-08:00",
+      "exit": 120.34,
+      "daysHeld": 3
     }
   ],
   "stats": {
-    "closedCount": 24,
+    "closedCount": 25,
     "noFillCount": 27,
-    "winCount": 5,
-    "winRatePct": 0.20833333333333334,
-    "avgPnlPct": -0.02434553423222384,
-    "avgWinPct": 0.033907810543265485,
+    "winCount": 6,
+    "winRatePct": 0.24,
+    "avgPnlPct": -0.02012672139765773,
+    "avgWinPct": 0.041777306558042716,
     "avgLossPct": -0.03967536180472103,
-    "sumPnlPct": -0.5842928215733721,
-    "avgDaysHeld": 1.875,
+    "sumPnlPct": -0.5031680349414432,
+    "avgDaysHeld": 1.92,
     "byGrade": {
       "A": {
         "n": 1,
@@ -2891,9 +2895,9 @@
         "avgPnlPct": -0.02184864104967188
       },
       "B": {
-        "n": 20,
-        "winRatePct": 0.25,
-        "avgPnlPct": -0.01699697731907312
+        "n": 21,
+        "winRatePct": 0.2857142857142857,
+        "avgPnlPct": -0.012324512369025405
       },
       "Lottery": {
         "n": 3,
