@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T07:50:28.304976-08:00",
+  "updated": "2026-12-16T09:56:12.858063-08:00",
   "sessionDate": "2026-12-16",
   "mode": "check",
   "book": "calls",
@@ -64,13 +64,13 @@
       "priceAtCall": 263.4,
       "risk": "Two-day run (+10%) may already price the upgrade; AI-capex jitters (Nasdaq fell last week) could fade it. Correlated with the MRVL call.",
       "status": "open",
-      "last": 252.68,
-      "lastAt": "2026-12-16T07:50:28.304976-08:00",
+      "last": 252.74,
+      "lastAt": "2026-12-16T09:56:12.858063-08:00",
       "entry": 260.415,
       "entryAt": "2026-12-14T09:46:54.785518-08:00",
       "entrySession": "2026-12-14",
       "timeStopDate": "2026-12-16",
-      "pnlPct": -0.02970259009657672,
+      "pnlPct": -0.029472188622007178,
       "stopHit": false,
       "targetHit": false
     },
@@ -114,13 +114,13 @@
       "priceAtCall": 151.74,
       "risk": "Lumentum deal dilution overhang can cap rallies; no new price target found in the source; same AI-optics trade as COHR.",
       "status": "open",
-      "last": 154.89,
-      "lastAt": "2026-12-16T07:50:28.304976-08:00",
+      "last": 154.9999,
+      "lastAt": "2026-12-16T09:56:12.858063-08:00",
       "entry": 152.52,
       "entryAt": "2026-12-14T09:46:54.785518-08:00",
       "entrySession": "2026-12-14",
       "timeStopDate": "2026-12-16",
-      "pnlPct": 0.015538945712037622,
+      "pnlPct": 0.016259506949908076,
       "stopHit": false,
       "targetHit": false
     },
@@ -169,13 +169,13 @@
       "priceAtCall": 4.4,
       "risk": "Sub-$5 small-cap biotech. Acceptance is expected news with approval 6 months away, so the gap can fade, and yesterday's unexplained -13.5% could reflect selling we cannot see.",
       "status": "open",
-      "last": 4.67,
-      "lastAt": "2026-12-16T07:50:28.304976-08:00",
+      "last": 4.81,
+      "lastAt": "2026-12-16T09:56:12.858063-08:00",
       "entry": 4.27,
       "entryAt": "2026-12-15T06:35:28.101936-08:00",
       "entrySession": "2026-12-15",
       "timeStopDate": "2026-12-17",
-      "pnlPct": 0.0936768149882905,
+      "pnlPct": 0.12646370023419196,
       "stopHit": false,
       "targetHit": false
     },
@@ -220,13 +220,13 @@
       "priceAtCall": 345.87,
       "risk": "Already +11% on the day; a broad tech fade or sell-the-news into Dec 9 resistance could fill the move back toward $330.",
       "status": "open",
-      "last": 347.78,
-      "lastAt": "2026-12-16T07:50:28.304976-08:00",
+      "last": 342.08,
+      "lastAt": "2026-12-16T09:56:12.858063-08:00",
       "entry": 346.28,
       "entryAt": "2026-12-15T09:53:34.124163-08:00",
       "entrySession": "2026-12-15",
       "timeStopDate": "2026-12-17",
-      "pnlPct": 0.004331754649416597,
+      "pnlPct": -0.012128913018366605,
       "stopHit": false,
       "targetHit": false
     },
@@ -268,8 +268,8 @@
       "priceAtCall": 282.23,
       "risk": "Large earnings gaps can fade at the open on profit-taking. The Investing.com writeup is AI-assisted, and Jabil's own release was not readable on the IR site.",
       "status": "pending",
-      "last": 271.72,
-      "lastAt": "2026-12-16T07:50:28.304976-08:00"
+      "last": 269.57,
+      "lastAt": "2026-12-16T09:56:12.858063-08:00"
     },
     {
       "id": "2026-12-16-ALKS",
@@ -312,8 +312,8 @@
       "priceAtCall": 61.87,
       "risk": "Biotech data gaps often sell off the open. It is a small Phase 2 in a secondary indication, and no p-values or AE rates are published yet.",
       "status": "pending",
-      "last": 63.35,
-      "lastAt": "2026-12-16T07:50:28.304976-08:00"
+      "last": 66.23,
+      "lastAt": "2026-12-16T09:56:12.858063-08:00"
     },
     {
       "id": "2026-12-16-STM",
@@ -352,15 +352,103 @@
       "priceAtCall": 43.49,
       "risk": "No contract value is disclosed, and the warrants mean some dilution. The 46.4 20-day high is resistance, and semis are volatile.",
       "status": "open",
-      "last": 43.11,
-      "lastAt": "2026-12-16T07:50:28.304976-08:00",
+      "last": 43.095,
+      "lastAt": "2026-12-16T09:56:12.858063-08:00",
       "entry": 43.26,
       "entryAt": "2026-12-16T06:44:32.776310-08:00",
       "entrySession": "2026-12-16",
       "timeStopDate": "2026-12-18",
-      "pnlPct": -0.0034674063800277377,
+      "pnlPct": -0.0038141470180305115,
       "stopHit": false,
       "targetHit": false
+    },
+    {
+      "id": "2026-12-16-FRVO",
+      "ticker": "FRVO",
+      "name": "Fervo Energy Co.",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "contract-win",
+        "gap-and-go",
+        "breakout"
+      ],
+      "catalyst": "DOE issued a conditional commitment for a loan of up to $4.8B to fund Fervo's 1 GW Cape Station geothermal expansion (announced Dec 16)",
+      "thesis": "Opened 14.79 (+9.6% gap) and trended up all morning to a 16.71 high on ~6.1M shares by midday, near a full day's average volume. Buy a break of the intraday high at 16.75 (fill up to 16.99) for a 1\u20133 day continuation on the record geothermal financing. A drop back under 15.80 (the late-morning base) breaks the trend and invalidates it.",
+      "sources": [
+        {
+          "title": "Fervo press release (GlobeNewswire)",
+          "url": "https://www.globenewswire.com/news-release/2026/12/16/3422659/0/en/fervo-energy-secures-4-8-billion-conditional-commitment-from-the-u-s-department-of-energy-to-fund-1-gw-expansion-at-cape-station.html"
+        },
+        {
+          "title": "Reuters: Fervo gets conditional commitment for up to $4.8B DOE loan",
+          "url": "https://www.reuters.com/business/energy/fervo-energy-gets-conditional-commitment-up-48-billion-loan-doe-2026-12-16/"
+        }
+      ],
+      "calledAt": "2026-12-16T09:56:04.966469-08:00",
+      "calledSession": "2026-12-16",
+      "validThrough": "2026-12-16",
+      "entryType": "breakout",
+      "entryLow": 16.75,
+      "entryHigh": 16.75,
+      "chasePct": 0.015,
+      "target": 17.95,
+      "stop": 15.8,
+      "targetPct": 0.07164179104477597,
+      "stopPct": -0.05671641791044768,
+      "rewardRisk": 1.2631578947368423,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 16.62,
+      "risk": "Already up ~23% on the day; the loan is conditional (not closed), and a late-day fade or profit-taking could stop it out.",
+      "status": "pending",
+      "last": 16.6073,
+      "lastAt": "2026-12-16T09:56:12.858063-08:00"
+    },
+    {
+      "id": "2026-12-16-TRMB",
+      "ticker": "TRMB",
+      "name": "Trimble Inc.",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "m-and-a",
+        "buyback",
+        "breakout"
+      ],
+      "catalyst": "Trimble agreed to sell its Transportation & Logistics segment for $2.2B cash and authorized a new $1.7B share buyback (announced Dec 15 after the close)",
+      "thesis": "Opened 53.26 and climbed steadily to a 56.56 high, clearing its 20-day high of 55.88. A buyback of roughly 13% of the market cap gives ongoing support. Buy a break above 56.60 (fill up to 57.45); a drop back under 54.90 loses the breakout and invalidates it.",
+      "sources": [
+        {
+          "title": "Trimble press release (PR Newswire)",
+          "url": "https://www.prnewswire.com/news-releases/trimble-accelerates-growth-as-a-global-construction-technology-leader-with-2-2-billion-sale-of-transportation--logistics-segment-302968375.html"
+        },
+        {
+          "title": "Reuters: Trimble to sell smallest unit for $2.2 billion",
+          "url": "https://www.reuters.com/legal/transactional/trimble-sell-smallest-unit-22-billion-focus-construction-tech-business-2026-12-15/"
+        }
+      ],
+      "calledAt": "2026-12-16T09:56:04.966469-08:00",
+      "calledSession": "2026-12-16",
+      "validThrough": "2026-12-16",
+      "entryType": "breakout",
+      "entryLow": 56.6,
+      "entryHigh": 56.6,
+      "chasePct": 0.015,
+      "target": 58.6,
+      "stop": 54.9,
+      "targetPct": 0.035335689045936425,
+      "stopPct": -0.03003533568904604,
+      "rewardRisk": 1.1764705882352922,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 56.48,
+      "risk": "The rerating may be done in one day (+9.5%); the stock is mid-volume (1.25M by midday vs 2.7M avg), and the sale has closing conditions.",
+      "status": "pending",
+      "last": 56.39,
+      "lastAt": "2026-12-16T09:56:12.858063-08:00"
     }
   ],
   "closed": [
