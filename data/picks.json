@@ -805,9 +805,9 @@
       "targetBase": 56,
       "targetBull": 75,
       "timeframe": null,
-      "status": "open",
-      "exitDate": null,
-      "exitPrice": null,
+      "status": "closed",
+      "exitDate": "2026-12-16",
+      "exitPrice": 41.39,
       "notes": "",
       "reasons": [
         {
@@ -857,7 +857,9 @@
         "atr14": 1.4914,
         "stopAtr": 2.58,
         "size": "half"
-      }
+      },
+      "exitReason": "Stop hit: Dec 15 close 41.39 <= stop 42.40 (Robinhood daily bar; yfinance had no Dec 15 bar so the auto engine missed it)",
+      "resultPct": -10.37
     },
     {
       "id": "2026-11-30-UPBD",
