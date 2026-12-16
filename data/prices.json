@@ -7,10 +7,10 @@
       "time": "2026-12-16T14:57:12Z"
     },
     "ANF": {
-      "changePct": 1.58,
+      "changePct": 1.49,
       "prevClose": 174.69,
-      "price": 177.45,
-      "time": "2026-12-16T14:57:12Z"
+      "price": 177.29,
+      "time": "2026-12-16T14:57:48Z"
     },
     "CARL": {
       "changePct": -2.92,
@@ -19,10 +19,10 @@
       "time": "2026-12-16T14:57:12Z"
     },
     "CBOE": {
-      "changePct": -2.35,
+      "changePct": -2.41,
       "prevClose": 374.44,
-      "price": 365.645,
-      "time": "2026-12-16T14:57:12Z"
+      "price": 365.425,
+      "time": "2026-12-16T14:57:48Z"
     },
     "CHD": {
       "changePct": -0.91,
@@ -31,46 +31,52 @@
       "time": "2026-12-16T14:57:12Z"
     },
     "CHWY": {
-      "changePct": 0.33,
+      "changePct": 0.42,
       "prevClose": 26.11,
-      "price": 26.195,
-      "time": "2026-12-16T14:57:12Z"
+      "price": 26.2195,
+      "time": "2026-12-16T14:57:48Z"
     },
     "CIBR": {
-      "changePct": 0.52,
+      "changePct": 0.53,
       "prevClose": 106.88,
-      "price": 107.435,
-      "time": "2026-12-16T14:57:12Z"
+      "price": 107.45,
+      "time": "2026-12-16T14:57:48Z"
     },
     "CME": {
-      "changePct": -1.69,
+      "changePct": -1.67,
       "prevClose": 315.0,
-      "price": 309.69,
-      "time": "2026-12-16T14:57:12Z"
+      "price": 309.73,
+      "time": "2026-12-16T14:57:48Z"
+    },
+    "DLTR": {
+      "changePct": 1.17,
+      "prevClose": 142.38,
+      "price": 144.05,
+      "time": "2026-12-16T14:57:48Z"
     },
     "ELF": {
-      "changePct": 0.13,
+      "changePct": 0.19,
       "prevClose": 108.71,
-      "price": 108.85,
-      "time": "2026-12-16T14:57:12Z"
+      "price": 108.92,
+      "time": "2026-12-16T14:57:48Z"
     },
     "EXLS": {
-      "changePct": -2.0,
+      "changePct": -2.22,
       "prevClose": 42.85,
-      "price": 41.995,
-      "time": "2026-12-16T14:57:12Z"
+      "price": 41.9,
+      "time": "2026-12-16T14:57:48Z"
     },
     "EXPO": {
-      "changePct": -1.07,
+      "changePct": -1.19,
       "prevClose": 92.23,
-      "price": 91.24,
-      "time": "2026-12-16T14:57:12Z"
+      "price": 91.13,
+      "time": "2026-12-16T14:57:48Z"
     },
     "FROG": {
-      "changePct": 1.66,
+      "changePct": 1.99,
       "prevClose": 106.72,
-      "price": 108.49,
-      "time": "2026-12-16T14:57:12Z"
+      "price": 108.84,
+      "time": "2026-12-16T14:57:48Z"
     },
     "GKOS": {
       "changePct": 2.01,
@@ -79,59 +85,59 @@
       "time": "2026-12-16T14:57:12Z"
     },
     "IBB": {
-      "changePct": 0.16,
+      "changePct": 0.23,
       "prevClose": 214.75,
-      "price": 215.09,
-      "time": "2026-12-16T14:57:12Z"
+      "price": 215.245,
+      "time": "2026-12-16T14:57:48Z"
     },
     "IBN": {
-      "changePct": -2.65,
+      "changePct": -2.62,
       "prevClose": 37.36,
-      "price": 36.37,
-      "time": "2026-12-16T14:57:12Z"
+      "price": 36.38,
+      "time": "2026-12-16T14:57:48Z"
     },
     "LNG": {
-      "changePct": 0.31,
+      "changePct": 0.22,
       "prevClose": 303.6,
-      "price": 304.55,
-      "time": "2026-12-16T14:57:12Z"
+      "price": 304.28,
+      "time": "2026-12-16T14:57:48Z"
     },
     "MGNI": {
-      "changePct": 3.83,
+      "changePct": 3.82,
       "prevClose": 30.0771,
-      "price": 31.23,
-      "time": "2026-12-16T14:57:12Z"
+      "price": 31.225,
+      "time": "2026-12-16T14:57:48Z"
     },
     "QNST": {
-      "changePct": -1.06,
+      "changePct": -0.76,
       "prevClose": 20.505,
-      "price": 20.2875,
-      "time": "2026-12-16T14:57:12Z"
+      "price": 20.35,
+      "time": "2026-12-16T14:57:48Z"
     },
     "SN": {
-      "changePct": -2.87,
+      "changePct": -2.78,
       "prevClose": 245.99,
-      "price": 238.92,
-      "time": "2026-12-16T14:57:12Z"
+      "price": 239.15,
+      "time": "2026-12-16T14:57:48Z"
     },
     "TLS": {
-      "changePct": -0.53,
+      "changePct": -0.78,
       "prevClose": 10.31,
-      "price": 10.255,
-      "time": "2026-12-16T14:57:12Z"
+      "price": 10.23,
+      "time": "2026-12-16T14:57:48Z"
     },
     "UPBD": {
-      "changePct": 1.53,
+      "changePct": 1.5,
       "prevClose": 30.975,
-      "price": 31.45,
-      "time": "2026-12-16T14:57:12Z"
+      "price": 31.44,
+      "time": "2026-12-16T14:57:48Z"
     },
     "XERS": {
-      "changePct": -0.66,
+      "changePct": -0.84,
       "prevClose": 20.32,
-      "price": 20.185,
-      "time": "2026-12-16T14:57:12Z"
+      "price": 20.15,
+      "time": "2026-12-16T14:57:48Z"
     }
   },
-  "updated": "2026-12-16T14:57:12Z"
+  "updated": "2026-12-16T14:57:48Z"
 }
