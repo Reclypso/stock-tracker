@@ -2213,6 +2213,109 @@
         "stopAtr": 2.11,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-16-LNG",
+      "ticker": "LNG",
+      "company": "Cheniere Energy",
+      "dateCalled": "2026-12-16",
+      "calledAt": "2026-12-16T14:56:44.333Z",
+      "priceAtCall": 304.94,
+      "entryTrigger": 315,
+      "side": "long",
+      "type": "macro",
+      "thesis": "Macro (long-term): US LNG is the war/supply-shock and Europe-energy-security winner. US LNG exports hit a record 12.06 Mt in November (77% to Europe) and December feedgas is running ~20 Bcf/d, another record; Europe TTF (~$28) and Asia JKM (~$29.5) sit 7x above Henry Hub (~$3.9), and DOE just approved +0.69 Bcf/d more exports from Corpus Christi. Cheniere (mostly fixed-fee, long contracts to 2054) raised 2026 EBITDA guidance to $8.75-9.25B, guides 56-58 Mt for 2027, and joins the S&P 500 on Dec 21. It is a low-beta energy name holding Stage 2 while SPY/QQQ sit in a correction. Machine rubric B (69). Buy only on a reclaim of 315 (above the Dec 14-15 highs); half size (RED regime).",
+      "catalyst": "S&P 500 inclusion effective before the open Dec 21 (index buying into Dec 18 close); record monthly LNG export prints (December data ~Jan 1-2); Q4 earnings late Feb 2027; Corpus Christi midscale trains 8-9 ramp",
+      "grade": "B",
+      "stop": 289,
+      "initialStop": 289,
+      "target": 345,
+      "targetBase": 345,
+      "targetBull": 380,
+      "timeframe": "6-12 months",
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Machine rubric B (swing 69/100): Trend Template 7/7, Stage 2, 7% below 52-week high 330.73; revenue growth accelerating 2 quarters (+39% y/y latest); RS rank 75, +39pp vs SPY over 6 months. Not A because net debt/EBITDA 3.3x and RS under 80. Vet PASS (RED, half size, stop 2.98 ATR).",
+          "sources": []
+        },
+        {
+          "text": "Catalyst: record US LNG exports 12.06 Mt in November, 77% to Europe; TTF $28.30 and JKM $29.50 vs Henry Hub ~$3.3-3.9",
+          "sources": [
+            {
+              "title": "Reuters Dec 1 2026",
+              "url": "https://www.reuters.com/legal/litigation/us-lng-exports-reach-record-europe-draws-cargoes-asia-2026-12-01/"
+            },
+            {
+              "title": "Energy News Beat Dec 2 2026",
+              "url": "https://energynewsbeat.co/lng/why-u-s-gas-stays-cheap-even-as-lng-exports-hit-a-record/"
+            }
+          ]
+        },
+        {
+          "text": "December LNG feedgas ~20.0 Bcf/d, on track to beat November's 19.6 Bcf/d record; Henry Hub near a 10-month high",
+          "sources": [
+            {
+              "title": "Trading Economics Dec 16 2026",
+              "url": "https://tradingeconomics.com/commodity/natural-gas/news/610026"
+            }
+          ]
+        },
+        {
+          "text": "Cheniere joins the S&P 500 before the open Dec 21 (replacing Alexandria); DOE Order 5527 adds 0.69 Bcf/d of Corpus Christi export authority through 2050",
+          "sources": [
+            {
+              "title": "Cheniere newsroom Dec 11 2026",
+              "url": "https://www.cheniere.com/newsroom/detail/36225/cheniere-to-join-sp-500-index"
+            },
+            {
+              "title": "CEO.com.pl on DOE Order 5527",
+              "url": "https://ceo.com.pl/en/us-lng-exports-record-november-2026-europe-77-percent-38911/"
+            }
+          ]
+        },
+        {
+          "text": "Macro backdrop: Fed hiked to 4.00-4.25% on Dec 9 and signals 2 more hikes in 2027; dollar at a 20-month high; WTI at a 4-month low $76; S&P 500 in correction. LNG is low-beta (beta ~0) and holding its 50-day while the tape breaks.",
+          "sources": [
+            {
+              "title": "Reuters Dec 9 2026",
+              "url": "https://www.reuters.com/business/fed-poised-unveil-rate-hike-updated-policymaker-projections-2026-12-09/"
+            },
+            {
+              "title": "Reuters Dec 15 2026",
+              "url": "https://www.reuters.com/business/wall-st-futures-rebound-oracle-results-ease-ai-nervousness-2026-12-15/"
+            }
+          ]
+        },
+        {
+          "text": "Risk check: no equity offerings in 90d (only a Sept S-4/424B3 exchange of already-issued senior notes, debt not stock); no open-market insider sales in 90d; float 203M, ~$650M/day traded, tight spread; stock is -8% from the Oct 30 high, not extended (1.6% over the 50-day); stop 289 sits under the Nov 24-28 base lows (~291) at ~3.0 ATR from entry; event risk = S&P inclusion 'sell the news' after Dec 18-21, a Middle East ceasefire cutting global gas prices, weekly EIA storage (Thu), mild-weather forecasts; leverage 3.3x net debt/EBITDA; GEX negative so gap risk is higher. X mentions normal (no spike).",
+          "sources": [
+            {
+              "title": "Cheniere 424B3 (notes exchange)",
+              "url": "https://www.sec.gov/Archives/edgar/data/3570/000119312526397966/d51922d424b3.htm"
+            }
+          ]
+        }
+      ],
+      "baseTimeframe": "6-9 months",
+      "bullTimeframe": "12-24 months",
+      "bullCase": "if Europe/Asia gas stays tight through winter and 2027 guidance (56-58 Mt) gets raised with new long-term contracts",
+      "horizon": "swing",
+      "sector": "Energy",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-16T14:56:46Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 8.7225,
+        "stopAtr": 2.98,
+        "size": "half"
+      }
     }
   ]
 }
