@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T09:58:01.560766-08:00",
+  "updated": "2026-12-17T11:51:39.948299-08:00",
   "sessionDate": "2026-12-17",
   "mode": "check",
   "book": "calls",
@@ -23,57 +23,6 @@
     "detail": "SPY opened +1.25% vs the prior close: overlay did not fire (needs -0.30% or lower)."
   },
   "open": [
-    {
-      "id": "2026-12-16-FRVO",
-      "ticker": "FRVO",
-      "name": "Fervo Energy Co.",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "B",
-      "tags": [
-        "contract-win",
-        "gap-and-go",
-        "breakout"
-      ],
-      "catalyst": "DOE issued a conditional commitment for a loan of up to $4.8B to fund Fervo's 1 GW Cape Station geothermal expansion (announced Dec 16)",
-      "thesis": "Opened 14.79 (+9.6% gap) and trended up all morning to a 16.71 high on ~6.1M shares by midday, near a full day's average volume. Buy a break of the intraday high at 16.75 (fill up to 16.99) for a 1\u20133 day continuation on the record geothermal financing. A drop back under 15.80 (the late-morning base) breaks the trend and invalidates it.",
-      "sources": [
-        {
-          "title": "Fervo press release (GlobeNewswire)",
-          "url": "https://www.globenewswire.com/news-release/2026/12/16/3422659/0/en/fervo-energy-secures-4-8-billion-conditional-commitment-from-the-u-s-department-of-energy-to-fund-1-gw-expansion-at-cape-station.html"
-        },
-        {
-          "title": "Reuters: Fervo gets conditional commitment for up to $4.8B DOE loan",
-          "url": "https://www.reuters.com/business/energy/fervo-energy-gets-conditional-commitment-up-48-billion-loan-doe-2026-12-16/"
-        }
-      ],
-      "calledAt": "2026-12-16T09:56:04.966469-08:00",
-      "calledSession": "2026-12-16",
-      "validThrough": "2026-12-16",
-      "entryType": "breakout",
-      "entryLow": 16.75,
-      "entryHigh": 16.75,
-      "chasePct": 0.015,
-      "target": 17.95,
-      "stop": 15.8,
-      "targetPct": 0.07164179104477597,
-      "stopPct": -0.05671641791044768,
-      "rewardRisk": 1.2631578947368423,
-      "maxHoldDays": 3,
-      "sizeHintPct": 0.12,
-      "priceAtCall": 16.62,
-      "risk": "Already up ~23% on the day; the loan is conditional (not closed), and a late-day fade or profit-taking could stop it out.",
-      "status": "open",
-      "last": 17.904,
-      "lastAt": "2026-12-17T09:58:01.560766-08:00",
-      "entry": 16.82,
-      "entryAt": "2026-12-16T11:48:03.203738-08:00",
-      "entrySession": "2026-12-16",
-      "timeStopDate": "2026-12-18",
-      "pnlPct": 0.06444708680142686,
-      "stopHit": false,
-      "targetHit": false
-    },
     {
       "id": "2026-12-17-ARRY",
       "ticker": "ARRY",
@@ -114,13 +63,13 @@
       "priceAtCall": 4.08,
       "risk": "Low-priced, downtrending stock tied to SHLS through a fixed exchange ratio; the merger's dilution overhang and pending close (Q1 2027) can cap the bounce. No price target seen in the source.",
       "status": "open",
-      "last": 3.965,
-      "lastAt": "2026-12-17T09:58:01.560766-08:00",
+      "last": 4.015,
+      "lastAt": "2026-12-17T11:51:39.948299-08:00",
       "entry": 3.94,
       "entryAt": "2026-12-17T06:41:57.024553-08:00",
       "entrySession": "2026-12-17",
       "timeStopDate": "2026-12-21",
-      "pnlPct": 0.006345177664974555,
+      "pnlPct": 0.019035532994923887,
       "stopHit": false,
       "targetHit": false
     },
@@ -164,13 +113,13 @@
       "priceAtCall": 56.52,
       "risk": "Revenue was a hair light and per-unit gross profit fell; already +14% so a fade back toward the gap is possible on a market-wide reversal.",
       "status": "open",
-      "last": 56.57,
-      "lastAt": "2026-12-17T09:58:01.560766-08:00",
+      "last": 56.55,
+      "lastAt": "2026-12-17T11:51:39.948299-08:00",
       "entry": 56.57,
       "entryAt": "2026-12-17T09:58:01.560766-08:00",
       "entrySession": "2026-12-17",
       "timeStopDate": "2026-12-21",
-      "pnlPct": 0.0,
+      "pnlPct": -0.0003535442814213141,
       "stopHit": false,
       "targetHit": false
     },
@@ -215,8 +164,8 @@
       "priceAtCall": 29.42,
       "risk": "Already +36% in a day; high-volatility name that can give back the gap fast, especially if MU's report tonight disappoints.",
       "status": "pending",
-      "last": 29.4,
-      "lastAt": "2026-12-17T09:58:01.560766-08:00"
+      "last": 29.06,
+      "lastAt": "2026-12-17T11:51:39.948299-08:00"
     }
   ],
   "closed": [
@@ -3202,17 +3151,72 @@
       "exitAt": "2026-12-17T09:50:35.109698-08:00",
       "exit": 46.3,
       "daysHeld": 2
+    },
+    {
+      "id": "2026-12-16-FRVO",
+      "ticker": "FRVO",
+      "name": "Fervo Energy Co.",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "contract-win",
+        "gap-and-go",
+        "breakout"
+      ],
+      "catalyst": "DOE issued a conditional commitment for a loan of up to $4.8B to fund Fervo's 1 GW Cape Station geothermal expansion (announced Dec 16)",
+      "thesis": "Opened 14.79 (+9.6% gap) and trended up all morning to a 16.71 high on ~6.1M shares by midday, near a full day's average volume. Buy a break of the intraday high at 16.75 (fill up to 16.99) for a 1\u20133 day continuation on the record geothermal financing. A drop back under 15.80 (the late-morning base) breaks the trend and invalidates it.",
+      "sources": [
+        {
+          "title": "Fervo press release (GlobeNewswire)",
+          "url": "https://www.globenewswire.com/news-release/2026/12/16/3422659/0/en/fervo-energy-secures-4-8-billion-conditional-commitment-from-the-u-s-department-of-energy-to-fund-1-gw-expansion-at-cape-station.html"
+        },
+        {
+          "title": "Reuters: Fervo gets conditional commitment for up to $4.8B DOE loan",
+          "url": "https://www.reuters.com/business/energy/fervo-energy-gets-conditional-commitment-up-48-billion-loan-doe-2026-12-16/"
+        }
+      ],
+      "calledAt": "2026-12-16T09:56:04.966469-08:00",
+      "calledSession": "2026-12-16",
+      "validThrough": "2026-12-16",
+      "entryType": "breakout",
+      "entryLow": 16.75,
+      "entryHigh": 16.75,
+      "chasePct": 0.015,
+      "target": 17.95,
+      "stop": 15.8,
+      "targetPct": 0.07164179104477597,
+      "stopPct": -0.05671641791044768,
+      "rewardRisk": 1.2631578947368423,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 16.62,
+      "risk": "Already up ~23% on the day; the loan is conditional (not closed), and a late-day fade or profit-taking could stop it out.",
+      "status": "target",
+      "last": 18.33,
+      "lastAt": "2026-12-17T11:51:39.948299-08:00",
+      "entry": 16.82,
+      "entryAt": "2026-12-16T11:48:03.203738-08:00",
+      "entrySession": "2026-12-16",
+      "timeStopDate": "2026-12-18",
+      "pnlPct": 0.08977407847800234,
+      "stopHit": false,
+      "targetHit": true,
+      "exitReason": "target",
+      "exitAt": "2026-12-17T11:51:39.948299-08:00",
+      "exit": 18.33,
+      "daysHeld": 2
     }
   ],
   "stats": {
-    "closedCount": 32,
+    "closedCount": 33,
     "noFillCount": 29,
-    "winCount": 12,
-    "winRatePct": 0.375,
-    "avgPnlPct": -0.00010317801339688668,
-    "avgWinPct": 0.06304498469355711,
+    "winCount": 13,
+    "winRatePct": 0.3939393939393939,
+    "avgPnlPct": 0.002620375213615211,
+    "avgWinPct": 0.06510106883082213,
     "avgLossPct": -0.03799207563756928,
-    "sumPnlPct": -0.0033016964287003736,
+    "sumPnlPct": 0.08647238204930197,
     "avgDaysHeld": 2.0,
     "byGrade": {
       "A": {
@@ -3221,9 +3225,9 @@
         "avgPnlPct": 0.027499080565892897
       },
       "B": {
-        "n": 26,
-        "winRatePct": 0.38461538461538464,
-        "avgPnlPct": -7.9675770094767e-05
+        "n": 27,
+        "winRatePct": 0.4074074074074074,
+        "avgPnlPct": 0.0032482410539088295
       },
       "Lottery": {
         "n": 4,
