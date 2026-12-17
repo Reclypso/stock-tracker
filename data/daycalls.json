@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-16T13:02:53.803496-08:00",
-  "sessionDate": "2026-12-16",
-  "mode": "close",
+  "updated": "2026-12-17T05:59:45.227735-08:00",
+  "sessionDate": "2026-12-17",
+  "mode": "add",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -219,6 +219,84 @@
       "pnlPct": -0.015160523186682484,
       "stopHit": false,
       "targetHit": false
+    },
+    {
+      "id": "2026-12-17-KMX",
+      "ticker": "KMX",
+      "name": "CarMax Inc",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "earnings-beat",
+        "gap-and-go"
+      ],
+      "catalyst": "FQ3 adjusted EPS $0.76 vs $0.42 FactSet consensus (revenue $6.68B vs $6.69B, in line); stock +6% premarket",
+      "thesis": "An EPS beat this large on a beaten-down name should get post-earnings drift as shorts and underweights adjust. The gap puts it at the top of its 47.6-52.6 range from the last month, so buy the 51.2-52.6 zone and look for a break through 52.6 toward 55.5 within 3 days. A move back to 49.6, near yesterday's 49.45 close, would fill the gap and void the trade.",
+      "sources": [
+        {
+          "title": "CNBC: Stocks making the biggest moves premarket (CarMax entry)",
+          "url": "https://www.cnbc.com/2026/12/17/stocks-moving-the-most-today-live-updates.html"
+        }
+      ],
+      "calledAt": "2026-12-17T05:59:45.227735-08:00",
+      "calledSession": "2026-12-17",
+      "validThrough": "2026-12-17",
+      "entryType": "zone",
+      "entryLow": 51.2,
+      "entryHigh": 52.6,
+      "chasePct": 0.015,
+      "target": 55.5,
+      "stop": 49.6,
+      "targetPct": 0.06936416184971095,
+      "stopPct": -0.044315992292870976,
+      "rewardRisk": 1.5652173913043423,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 52.37,
+      "risk": "Revenue was only in line and 52.4-52.6 has capped it several times since late November; thin premarket volume (~110k shares) so the gap can fade at the open.",
+      "status": "pending"
+    },
+    {
+      "id": "2026-12-17-ARRY",
+      "ticker": "ARRY",
+      "name": "Array Technologies",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "Lottery",
+      "tags": [
+        "analyst-upgrade",
+        "gap-and-go"
+      ],
+      "catalyst": "Morgan Stanley upgrades to Overweight from Equal Weight, citing the pending Shoals merger and utility-scale solar tailwinds into 2027; stock +7% premarket",
+      "thesis": "A rating upgrade on a $4 stock that has slid from 4.9 to 3.8 over two weeks can spark a short-covering bounce back to the 4.4-4.5 area (Dec 9-10 highs). Buy the 3.92-4.12 zone, target 4.45. Losing 3.70, which means giving back the whole gap, invalidates it.",
+      "sources": [
+        {
+          "title": "CNBC: Array Technologies upgraded at Morgan Stanley",
+          "url": "https://www.cnbc.com/2026/12/17/stocks-moving-the-most-today-live-updates.html"
+        },
+        {
+          "title": "SEC 8-K: Array/Shoals merger agreement (Array is the acquirer, all-stock, 1.6931 ARRY per SHLS)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1820721/000119312526446483/d184627d8k.htm"
+        }
+      ],
+      "calledAt": "2026-12-17T05:59:45.227735-08:00",
+      "calledSession": "2026-12-17",
+      "validThrough": "2026-12-17",
+      "entryType": "zone",
+      "entryLow": 3.92,
+      "entryHigh": 4.12,
+      "chasePct": 0.015,
+      "target": 4.45,
+      "stop": 3.7,
+      "targetPct": 0.10696517412935336,
+      "stopPct": -0.0796019900497511,
+      "rewardRisk": 1.3437500000000044,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.04,
+      "priceAtCall": 4.08,
+      "risk": "Low-priced, downtrending stock tied to SHLS through a fixed exchange ratio; the merger's dilution overhang and pending close (Q1 2027) can cap the bounce. No price target seen in the source.",
+      "status": "pending"
     }
   ],
   "closed": [
