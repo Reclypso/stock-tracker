@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-17T11:51:39.948299-08:00",
+  "updated": "2026-12-17T12:56:41.060552-08:00",
   "sessionDate": "2026-12-17",
-  "mode": "check",
+  "mode": "close",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -63,13 +63,13 @@
       "priceAtCall": 4.08,
       "risk": "Low-priced, downtrending stock tied to SHLS through a fixed exchange ratio; the merger's dilution overhang and pending close (Q1 2027) can cap the bounce. No price target seen in the source.",
       "status": "open",
-      "last": 4.015,
-      "lastAt": "2026-12-17T11:51:39.948299-08:00",
+      "last": 4.065,
+      "lastAt": "2026-12-17T12:56:41.060552-08:00",
       "entry": 3.94,
       "entryAt": "2026-12-17T06:41:57.024553-08:00",
       "entrySession": "2026-12-17",
       "timeStopDate": "2026-12-21",
-      "pnlPct": 0.019035532994923887,
+      "pnlPct": 0.03172588832487322,
       "stopHit": false,
       "targetHit": false
     },
@@ -113,59 +113,15 @@
       "priceAtCall": 56.52,
       "risk": "Revenue was a hair light and per-unit gross profit fell; already +14% so a fade back toward the gap is possible on a market-wide reversal.",
       "status": "open",
-      "last": 56.55,
-      "lastAt": "2026-12-17T11:51:39.948299-08:00",
+      "last": 56.495,
+      "lastAt": "2026-12-17T12:56:41.060552-08:00",
       "entry": 56.57,
       "entryAt": "2026-12-17T09:58:01.560766-08:00",
       "entrySession": "2026-12-17",
       "timeStopDate": "2026-12-21",
-      "pnlPct": -0.0003535442814213141,
+      "pnlPct": -0.0013257910553297059,
       "stopHit": false,
       "targetHit": false
-    },
-    {
-      "id": "2026-12-17-WOLF",
-      "ticker": "WOLF",
-      "name": "Wolfspeed, Inc.",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "Lottery",
-      "tags": [
-        "contract-win",
-        "gap-and-go",
-        "breakout"
-      ],
-      "catalyst": "$600M strategic collaboration with Micron incl. a $200M equity investment; Micron also leases Mohawk Valley cleanroom space (announced Dec 17)",
-      "thesis": "Up ~36% at 29.42 on ~4.2M shares by midday, holding near the 29.80 high with higher lows since the open (26.16 low). Buy a break of the intraday high at 29.85 (fill up to ~30.30) for continuation on the strategic-investor news. Losing 27.90 (the mid-morning base) invalidates it.",
-      "sources": [
-        {
-          "title": "Wolfspeed press release: Micron and Wolfspeed Announce $600 Million Strategic Collaboration",
-          "url": "https://investor.wolfspeed.com/news/news-details/2026/Micron-and-Wolfspeed-Announce-600-Million-Strategic-Collaboration/default.aspx"
-        },
-        {
-          "title": "CNBC: Wolfspeed soars on announced collaboration with Micron",
-          "url": "https://www.cnbc.com/2026/12/17/stocks-moving-the-most-today-live-updates.html"
-        }
-      ],
-      "calledAt": "2026-12-17T09:58:01.486610-08:00",
-      "calledSession": "2026-12-17",
-      "validThrough": "2026-12-17",
-      "entryType": "breakout",
-      "entryLow": 29.85,
-      "entryHigh": 29.85,
-      "chasePct": 0.015,
-      "target": 31.9,
-      "stop": 27.9,
-      "targetPct": 0.06867671691792276,
-      "stopPct": -0.0653266331658292,
-      "rewardRisk": 1.0512820512820482,
-      "maxHoldDays": 3,
-      "sizeHintPct": 0.04,
-      "priceAtCall": 29.42,
-      "risk": "Already +36% in a day; high-volatility name that can give back the gap fast, especially if MU's report tonight disappoints.",
-      "status": "pending",
-      "last": 29.06,
-      "lastAt": "2026-12-17T11:51:39.948299-08:00"
     }
   ],
   "closed": [
@@ -3206,11 +3162,58 @@
       "exitAt": "2026-12-17T11:51:39.948299-08:00",
       "exit": 18.33,
       "daysHeld": 2
+    },
+    {
+      "id": "2026-12-17-WOLF",
+      "ticker": "WOLF",
+      "name": "Wolfspeed, Inc.",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "Lottery",
+      "tags": [
+        "contract-win",
+        "gap-and-go",
+        "breakout"
+      ],
+      "catalyst": "$600M strategic collaboration with Micron incl. a $200M equity investment; Micron also leases Mohawk Valley cleanroom space (announced Dec 17)",
+      "thesis": "Up ~36% at 29.42 on ~4.2M shares by midday, holding near the 29.80 high with higher lows since the open (26.16 low). Buy a break of the intraday high at 29.85 (fill up to ~30.30) for continuation on the strategic-investor news. Losing 27.90 (the mid-morning base) invalidates it.",
+      "sources": [
+        {
+          "title": "Wolfspeed press release: Micron and Wolfspeed Announce $600 Million Strategic Collaboration",
+          "url": "https://investor.wolfspeed.com/news/news-details/2026/Micron-and-Wolfspeed-Announce-600-Million-Strategic-Collaboration/default.aspx"
+        },
+        {
+          "title": "CNBC: Wolfspeed soars on announced collaboration with Micron",
+          "url": "https://www.cnbc.com/2026/12/17/stocks-moving-the-most-today-live-updates.html"
+        }
+      ],
+      "calledAt": "2026-12-17T09:58:01.486610-08:00",
+      "calledSession": "2026-12-17",
+      "validThrough": "2026-12-17",
+      "entryType": "breakout",
+      "entryLow": 29.85,
+      "entryHigh": 29.85,
+      "chasePct": 0.015,
+      "target": 31.9,
+      "stop": 27.9,
+      "targetPct": 0.06867671691792276,
+      "stopPct": -0.0653266331658292,
+      "rewardRisk": 1.0512820512820482,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.04,
+      "priceAtCall": 29.42,
+      "risk": "Already +36% in a day; high-volatility name that can give back the gap fast, especially if MU's report tonight disappoints.",
+      "status": "expired",
+      "last": 29.7,
+      "lastAt": "2026-12-17T12:56:41.060552-08:00",
+      "exitReason": "no-fill",
+      "exitAt": "2026-12-17T12:56:41.060552-08:00",
+      "pnlPct": null
     }
   ],
   "stats": {
     "closedCount": 33,
-    "noFillCount": 29,
+    "noFillCount": 30,
     "winCount": 13,
     "winRatePct": 0.3939393939393939,
     "avgPnlPct": 0.002620375213615211,
