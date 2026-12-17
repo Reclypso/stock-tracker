@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T07:47:05.570263-08:00",
+  "updated": "2026-12-17T09:50:35.109698-08:00",
   "sessionDate": "2026-12-17",
   "mode": "check",
   "book": "calls",
@@ -23,104 +23,6 @@
     "detail": "SPY opened +1.25% vs the prior close: overlay did not fire (needs -0.30% or lower)."
   },
   "open": [
-    {
-      "id": "2026-12-15-NET",
-      "ticker": "NET",
-      "name": "Cloudflare Inc",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "B",
-      "tags": [
-        "contract-win",
-        "analyst-upgrade",
-        "gap-and-go"
-      ],
-      "catalyst": "$8.6B+ seven-year AI compute deal and raised Q4 guide; Baird PT to $425 (from $400), BTIG $430",
-      "thesis": "Largest customer deal in company history plus a guidance raise; stock reversed from the opening dip and is grinding to session highs (~$346) with steady volume, after a 3-day drawdown from $384. Buy $340\u2013347 for a push toward the $350\u2013362 gap area from Dec 9\u201310. Invalidated below $329 (midday consolidation lows).",
-      "sources": [
-        {
-          "title": "Investing.com: Baird raises Cloudflare price target to $425 on $8.6B AI deal",
-          "url": "https://www.investing.com/news/analyst-ratings/baird-raises-cloudflare-stock-price-target-to-425-on-86b-ai-deal-93CH-5087281"
-        },
-        {
-          "title": "Benzinga: Cloudflare, Relay Therapeutics, Oracle and other big stocks moving higher on Tuesday",
-          "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64163822/cloudflare-relay-therapeutics-oracle-and-other-big-stocks-moving-higher-on-tuesday"
-        }
-      ],
-      "calledAt": "2026-12-15T09:53:26.460066-08:00",
-      "calledSession": "2026-12-15",
-      "validThrough": "2026-12-15",
-      "entryType": "zone",
-      "entryLow": 340.0,
-      "entryHigh": 347.0,
-      "chasePct": 0.015,
-      "target": 360.0,
-      "stop": 329.0,
-      "targetPct": 0.048034934497816595,
-      "stopPct": -0.042212518195050897,
-      "rewardRisk": 1.1379310344827587,
-      "maxHoldDays": 3,
-      "sizeHintPct": 0.12,
-      "priceAtCall": 345.87,
-      "risk": "Already +11% on the day; a broad tech fade or sell-the-news into Dec 9 resistance could fill the move back toward $330.",
-      "status": "open",
-      "last": 355.475,
-      "lastAt": "2026-12-17T07:47:05.570263-08:00",
-      "entry": 346.28,
-      "entryAt": "2026-12-15T09:53:34.124163-08:00",
-      "entrySession": "2026-12-15",
-      "timeStopDate": "2026-12-17",
-      "pnlPct": 0.026553656000924297,
-      "stopHit": false,
-      "targetHit": false
-    },
-    {
-      "id": "2026-12-16-STM",
-      "ticker": "STM",
-      "name": "STMicroelectronics N.V.",
-      "instrument": "adr",
-      "side": "long",
-      "grade": "B",
-      "tags": [
-        "contract-win",
-        "gap-and-go",
-        "ai-infrastructure"
-      ],
-      "catalyst": "Multi-year, multi-billion-dollar deal to supply indium phosphide CW laser chips to AWS; Amazon gets warrants for another 1.5% stake (~$555M); ~+8.8% premarket",
-      "thesis": "A strategic hyperscaler supply deal backed by an equity stake re-rates ST into the optical AI-datacenter theme, on very liquid volume (~$420M/day). Buy the 42.5-44.0 zone around the premarket print (43.5) and target a run toward the 20-day high near 46.4. A loss of 41, which is most of the gap filled, invalidates the call.",
-      "sources": [
-        {
-          "title": "TipRanks: STMicro stock soars premarket on new multi-billion-dollar Amazon laser chip deal",
-          "url": "https://www.tipranks.com/news/stmicro-stock-soars-premarket-on-new-multi-billion-dollar-amazon-laser-chip-deal"
-        }
-      ],
-      "calledAt": "2026-12-16T06:02:00.881693-08:00",
-      "calledSession": "2026-12-16",
-      "validThrough": "2026-12-16",
-      "entryType": "zone",
-      "entryLow": 42.5,
-      "entryHigh": 44.0,
-      "chasePct": 0.015,
-      "target": 46.3,
-      "stop": 41.0,
-      "targetPct": 0.07052023121387285,
-      "stopPct": -0.052023121387283267,
-      "rewardRisk": 1.3555555555555543,
-      "maxHoldDays": 3,
-      "sizeHintPct": 0.12,
-      "priceAtCall": 43.49,
-      "risk": "No contract value is disclosed, and the warrants mean some dilution. The 46.4 20-day high is resistance, and semis are volatile.",
-      "status": "open",
-      "last": 45.935,
-      "lastAt": "2026-12-17T07:47:05.570263-08:00",
-      "entry": 43.26,
-      "entryAt": "2026-12-16T06:44:32.776310-08:00",
-      "entrySession": "2026-12-16",
-      "timeStopDate": "2026-12-18",
-      "pnlPct": 0.06183541377716151,
-      "stopHit": false,
-      "targetHit": false
-    },
     {
       "id": "2026-12-16-FRVO",
       "ticker": "FRVO",
@@ -162,13 +64,13 @@
       "priceAtCall": 16.62,
       "risk": "Already up ~23% on the day; the loan is conditional (not closed), and a late-day fade or profit-taking could stop it out.",
       "status": "open",
-      "last": 17.75,
-      "lastAt": "2026-12-17T07:47:05.570263-08:00",
+      "last": 17.9,
+      "lastAt": "2026-12-17T09:50:35.109698-08:00",
       "entry": 16.82,
       "entryAt": "2026-12-16T11:48:03.203738-08:00",
       "entrySession": "2026-12-16",
       "timeStopDate": "2026-12-18",
-      "pnlPct": 0.055291319857312615,
+      "pnlPct": 0.0642092746730083,
       "stopHit": false,
       "targetHit": false
     },
@@ -212,13 +114,13 @@
       "priceAtCall": 4.08,
       "risk": "Low-priced, downtrending stock tied to SHLS through a fixed exchange ratio; the merger's dilution overhang and pending close (Q1 2027) can cap the bounce. No price target seen in the source.",
       "status": "open",
-      "last": 3.975,
-      "lastAt": "2026-12-17T07:47:05.570263-08:00",
+      "last": 3.925,
+      "lastAt": "2026-12-17T09:50:35.109698-08:00",
       "entry": 3.94,
       "entryAt": "2026-12-17T06:41:57.024553-08:00",
       "entrySession": "2026-12-17",
       "timeStopDate": "2026-12-21",
-      "pnlPct": 0.008883248730964466,
+      "pnlPct": -0.0038071065989847552,
       "stopHit": false,
       "targetHit": false
     }
@@ -3100,18 +3002,124 @@
       "exitAt": "2026-12-17T07:47:05.570263-08:00",
       "exit": 57.31,
       "daysHeld": 1
+    },
+    {
+      "id": "2026-12-15-NET",
+      "ticker": "NET",
+      "name": "Cloudflare Inc",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "contract-win",
+        "analyst-upgrade",
+        "gap-and-go"
+      ],
+      "catalyst": "$8.6B+ seven-year AI compute deal and raised Q4 guide; Baird PT to $425 (from $400), BTIG $430",
+      "thesis": "Largest customer deal in company history plus a guidance raise; stock reversed from the opening dip and is grinding to session highs (~$346) with steady volume, after a 3-day drawdown from $384. Buy $340\u2013347 for a push toward the $350\u2013362 gap area from Dec 9\u201310. Invalidated below $329 (midday consolidation lows).",
+      "sources": [
+        {
+          "title": "Investing.com: Baird raises Cloudflare price target to $425 on $8.6B AI deal",
+          "url": "https://www.investing.com/news/analyst-ratings/baird-raises-cloudflare-stock-price-target-to-425-on-86b-ai-deal-93CH-5087281"
+        },
+        {
+          "title": "Benzinga: Cloudflare, Relay Therapeutics, Oracle and other big stocks moving higher on Tuesday",
+          "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64163822/cloudflare-relay-therapeutics-oracle-and-other-big-stocks-moving-higher-on-tuesday"
+        }
+      ],
+      "calledAt": "2026-12-15T09:53:26.460066-08:00",
+      "calledSession": "2026-12-15",
+      "validThrough": "2026-12-15",
+      "entryType": "zone",
+      "entryLow": 340.0,
+      "entryHigh": 347.0,
+      "chasePct": 0.015,
+      "target": 360.0,
+      "stop": 329.0,
+      "targetPct": 0.048034934497816595,
+      "stopPct": -0.042212518195050897,
+      "rewardRisk": 1.1379310344827587,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 345.87,
+      "risk": "Already +11% on the day; a broad tech fade or sell-the-news into Dec 9 resistance could fill the move back toward $330.",
+      "status": "target",
+      "last": 361.585,
+      "lastAt": "2026-12-17T09:50:35.109698-08:00",
+      "entry": 346.28,
+      "entryAt": "2026-12-15T09:53:34.124163-08:00",
+      "entrySession": "2026-12-15",
+      "timeStopDate": "2026-12-17",
+      "pnlPct": 0.04419833660621464,
+      "stopHit": false,
+      "targetHit": true,
+      "exitReason": "target",
+      "exitAt": "2026-12-17T09:50:35.109698-08:00",
+      "exit": 361.585,
+      "daysHeld": 3
+    },
+    {
+      "id": "2026-12-16-STM",
+      "ticker": "STM",
+      "name": "STMicroelectronics N.V.",
+      "instrument": "adr",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "contract-win",
+        "gap-and-go",
+        "ai-infrastructure"
+      ],
+      "catalyst": "Multi-year, multi-billion-dollar deal to supply indium phosphide CW laser chips to AWS; Amazon gets warrants for another 1.5% stake (~$555M); ~+8.8% premarket",
+      "thesis": "A strategic hyperscaler supply deal backed by an equity stake re-rates ST into the optical AI-datacenter theme, on very liquid volume (~$420M/day). Buy the 42.5-44.0 zone around the premarket print (43.5) and target a run toward the 20-day high near 46.4. A loss of 41, which is most of the gap filled, invalidates the call.",
+      "sources": [
+        {
+          "title": "TipRanks: STMicro stock soars premarket on new multi-billion-dollar Amazon laser chip deal",
+          "url": "https://www.tipranks.com/news/stmicro-stock-soars-premarket-on-new-multi-billion-dollar-amazon-laser-chip-deal"
+        }
+      ],
+      "calledAt": "2026-12-16T06:02:00.881693-08:00",
+      "calledSession": "2026-12-16",
+      "validThrough": "2026-12-16",
+      "entryType": "zone",
+      "entryLow": 42.5,
+      "entryHigh": 44.0,
+      "chasePct": 0.015,
+      "target": 46.3,
+      "stop": 41.0,
+      "targetPct": 0.07052023121387285,
+      "stopPct": -0.052023121387283267,
+      "rewardRisk": 1.3555555555555543,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 43.49,
+      "risk": "No contract value is disclosed, and the warrants mean some dilution. The 46.4 20-day high is resistance, and semis are volatile.",
+      "status": "target",
+      "last": 46.3,
+      "lastAt": "2026-12-17T09:50:35.109698-08:00",
+      "entry": 43.26,
+      "entryAt": "2026-12-16T06:44:32.776310-08:00",
+      "entrySession": "2026-12-16",
+      "timeStopDate": "2026-12-18",
+      "pnlPct": 0.07027276930189541,
+      "stopHit": false,
+      "targetHit": true,
+      "exitReason": "target",
+      "exitAt": "2026-12-17T09:50:35.109698-08:00",
+      "exit": 46.3,
+      "daysHeld": 2
     }
   ],
   "stats": {
-    "closedCount": 30,
+    "closedCount": 32,
     "noFillCount": 29,
-    "winCount": 10,
-    "winRatePct": 0.3333333333333333,
-    "avgPnlPct": -0.003925760077893681,
-    "avgWinPct": 0.06420687104145753,
+    "winCount": 12,
+    "winRatePct": 0.375,
+    "avgPnlPct": -0.00010317801339688668,
+    "avgWinPct": 0.06304498469355711,
     "avgLossPct": -0.03799207563756928,
-    "sumPnlPct": -0.11777280233681042,
-    "avgDaysHeld": 1.9666666666666666,
+    "sumPnlPct": -0.0033016964287003736,
+    "avgDaysHeld": 2.0,
     "byGrade": {
       "A": {
         "n": 2,
@@ -3119,9 +3127,9 @@
         "avgPnlPct": 0.027499080565892897
       },
       "B": {
-        "n": 24,
-        "winRatePct": 0.3333333333333333,
-        "avgPnlPct": -0.004855944830440583
+        "n": 26,
+        "winRatePct": 0.38461538461538464,
+        "avgPnlPct": -7.9675770094767e-05
       },
       "Lottery": {
         "n": 4,
