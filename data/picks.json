@@ -2242,6 +2242,82 @@
         "stopAtr": 2.17,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-17-S",
+      "ticker": "S",
+      "company": "SentinelOne",
+      "dateCalled": "2026-12-17",
+      "calledAt": "2026-12-17T17:02:49.879Z",
+      "priceAtCall": 31.87,
+      "entryTrigger": 32.7,
+      "side": "long",
+      "type": "swing",
+      "thesis": "Medium-term: held earnings-gap drift. Q3 FY27 (Dec 3) beat and raise: revenue +22% to 314.7M, ARR +21% to 1.276B, record 14.4% non-GAAP op margin, FY27 guide raised, new 300M buyback. Dec 4 gap (+9.9% on ~3.7x volume) has held for 9 sessions in a tight 29.7-34.2 flag; Trend Template 7/7, RS 94 while SPY/QQQ sit below their 50/200-day lines. Buy a break above the 32.63 flag high (trigger 32.70); stop under the Dec 15 flag low. RED regime: half size, trail 2x ATR.",
+      "catalyst": "Post-earnings drift after Dec 3 beat-and-raise; 52-week-high breakout above 34.19; Q4 FY27 results ~mid-March 2027",
+      "grade": "B",
+      "stop": 29.6,
+      "initialStop": 29.6,
+      "target": 39,
+      "targetBase": 39,
+      "targetBull": 47,
+      "timeframe": null,
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Q3 FY27 (reported Dec 3): revenue 314.7M (+22% y/y, beat by ~4.5M), ARR 1.276B (+21%), non-GAAP op margin 14.4% vs 6.8%, non-GAAP EPS 0.11 vs 0.09 est; FY27 guide raised (revenue ~1.209B from 1.202-1.207B, EPS ~0.34 from 0.30-0.32); 300M buyback authorized",
+          "sources": [
+            {
+              "title": "SentinelOne Q3 FY27 release",
+              "url": "https://investors.sentinelone.com/financials/quarterly-results/default.aspx"
+            },
+            {
+              "title": "StockAnalysis: guide raise detail",
+              "url": "https://stockanalysis.com/news/sentinelone-q3-fy2027-earnings-outlook-raised/"
+            }
+          ]
+        },
+        {
+          "text": "Price action: Dec 4 gap from 26.58 to 31.89 close on ~42M shares (~3.7x avg); high 34.19 on Dec 8, then a 9-session flag holding 29.69-34.19 above the 28.65 gap-day low; PEAD scanner #4 (held, Stage 2 + Trend Template). Options flow call-heavy (call/put premium 4.8x), read-only tell.",
+          "sources": []
+        },
+        {
+          "text": "Machine grade B 88/100 (swing): Trend Template 7/7, RS 94, revenue accelerating, clean balance sheet (1.64B cash); held down from A for being 25% above the 50-day, 3.9% y/y share growth and the Oct 8-K 3.02.",
+          "sources": []
+        },
+        {
+          "text": "Risk check: no S-3/424B/ATM in 90d; Oct 16 8-K = 1.25B 0% convertible notes due 2031 at a fixed conversion price (not toxic, but future dilution); Nov 12 400M undrawn revolver; CEO sold ~4.0M in Dec (mostly 10b5-1), CAO/CLO small sales; 11B cap, ~10M shares/day so liquid; ~24% above the pre-earnings 25.63 close (not a day-0/1 chase, but past the day-5 window, so entry waits for a flag breakout); stop 29.60 under the 29.69 Dec 15 low, 3.10 below trigger = ~1.75x ATR(14) 1.77; Q4 earnings ~mid-March inside window; negative GEX means bigger gaps; overlaps the open CIBR cyber ETF theme; Technology would be 3 of 3.",
+          "sources": [
+            {
+              "title": "EDGAR S filings",
+              "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001583708&type=&dateb=&owner=include&count=40"
+            },
+            {
+              "title": "Oct 16 2026 8-K convertible notes",
+              "url": "https://www.sec.gov/Archives/edgar/data/1583708/000110465926116654/tm2627397d1_8k.htm"
+            }
+          ]
+        }
+      ],
+      "baseTimeframe": "1-3 months",
+      "bullTimeframe": "3 months",
+      "bullCase": "Clears the 34.19 52-week high and re-rates with cyber peers as ARR growth holds 20%+ and margins expand; buyback plus a strong Q4/FY28 guide in March push it toward ~47 (+45%).",
+      "horizon": "swing",
+      "sector": "Technology",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-17T17:02:51Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 1.7743,
+        "stopAtr": 1.75,
+        "size": "half"
+      }
     }
   ]
 }
