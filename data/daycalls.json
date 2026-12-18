@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T07:54:29.688223-08:00",
+  "updated": "2026-12-18T09:52:35.427725-08:00",
   "sessionDate": "2026-12-18",
   "mode": "check",
   "book": "calls",
@@ -14,7 +14,7 @@
   "overlay": {
     "id": "DOWN-OPEN",
     "title": "Down-open overlay",
-    "active": true,
+    "active": false,
     "threshold": -0.003,
     "spyGapPct": -0.003059209611480318,
     "sessionDate": "2026-12-18",
@@ -63,13 +63,13 @@
       "priceAtCall": 4.08,
       "risk": "Low-priced, downtrending stock tied to SHLS through a fixed exchange ratio; the merger's dilution overhang and pending close (Q1 2027) can cap the bounce. No price target seen in the source.",
       "status": "open",
-      "last": 4.005,
-      "lastAt": "2026-12-18T07:54:29.688223-08:00",
+      "last": 4.035,
+      "lastAt": "2026-12-18T09:52:35.427725-08:00",
       "entry": 3.94,
       "entryAt": "2026-12-17T06:41:57.024553-08:00",
       "entrySession": "2026-12-17",
       "timeStopDate": "2026-12-21",
-      "pnlPct": 0.016497461928933976,
+      "pnlPct": 0.02411167512690371,
       "stopHit": false,
       "targetHit": false
     },
@@ -123,13 +123,13 @@
       "priceAtCall": 245.0,
       "risk": "EPS of $2.21 missed the $2.26 FactSet estimate and premarket volume was thin (~23.5k shares). The stock jumped from +3% to +8% within an hour, so a fade back to the 239 area is very possible. The market is soft (SPY -0.5% premarket).",
       "status": "open",
-      "last": 244.115,
-      "lastAt": "2026-12-18T07:54:29.688223-08:00",
+      "last": 246.93,
+      "lastAt": "2026-12-18T09:52:35.427725-08:00",
       "entry": 244.115,
       "entryAt": "2026-12-18T06:41:23.942274-08:00",
       "entrySession": "2026-12-18",
       "timeStopDate": "2026-12-22",
-      "pnlPct": 0.0,
+      "pnlPct": 0.01153145034102776,
       "stopHit": false,
       "targetHit": false
     },
@@ -169,8 +169,8 @@
       "priceAtCall": 7.16,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 6.805,
-      "lastAt": "2026-12-18T07:54:29.688223-08:00"
+      "last": 6.955,
+      "lastAt": "2026-12-18T09:52:35.427725-08:00"
     },
     {
       "id": "2026-12-18-MSGE",
@@ -208,8 +208,8 @@
       "priceAtCall": 78.1256,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 79.22,
-      "lastAt": "2026-12-18T07:54:29.688223-08:00"
+      "last": 77.4623,
+      "lastAt": "2026-12-18T09:52:35.427725-08:00"
     },
     {
       "id": "2026-12-18-RVLV",
@@ -247,8 +247,8 @@
       "priceAtCall": 19.8,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 20.515,
-      "lastAt": "2026-12-18T07:54:29.688223-08:00"
+      "last": 20.415,
+      "lastAt": "2026-12-18T09:52:35.427725-08:00"
     },
     {
       "id": "2026-12-18-HAS",
@@ -286,8 +286,8 @@
       "priceAtCall": 111.58,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 114.18,
-      "lastAt": "2026-12-18T07:54:29.688223-08:00"
+      "last": 113.84,
+      "lastAt": "2026-12-18T09:52:35.427725-08:00"
     },
     {
       "id": "2026-12-18-UNFI",
@@ -325,8 +325,8 @@
       "priceAtCall": 52.69,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 55.78,
-      "lastAt": "2026-12-18T07:54:29.688223-08:00"
+      "last": 56.175,
+      "lastAt": "2026-12-18T09:52:35.427725-08:00"
     },
     {
       "id": "2026-12-18-HLF",
@@ -364,13 +364,13 @@
       "priceAtCall": 17.34,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "open",
-      "last": 17.545,
-      "lastAt": "2026-12-18T07:54:29.688223-08:00",
+      "last": 17.65,
+      "lastAt": "2026-12-18T09:52:35.427725-08:00",
       "entry": 17.356,
       "entryAt": "2026-12-18T06:43:11.843569-08:00",
       "entrySession": "2026-12-18",
       "timeStopDate": "2026-12-18",
-      "pnlPct": 0.010889605899977006,
+      "pnlPct": 0.016939386955519442,
       "stopHit": false,
       "targetHit": false
     },
@@ -410,8 +410,8 @@
       "priceAtCall": 7.96,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 8.38,
-      "lastAt": "2026-12-18T07:54:29.688223-08:00"
+      "last": 8.47,
+      "lastAt": "2026-12-18T09:52:35.427725-08:00"
     },
     {
       "id": "2026-12-18-AAMI",
@@ -488,8 +488,8 @@
       "priceAtCall": 50.99,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 54.705,
-      "lastAt": "2026-12-18T07:54:29.688223-08:00"
+      "last": 55.82,
+      "lastAt": "2026-12-18T09:52:35.427725-08:00"
     },
     {
       "id": "2026-12-18-FLNC",
@@ -527,8 +527,161 @@
       "priceAtCall": 6.107,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 6.2899,
-      "lastAt": "2026-12-18T07:54:29.688223-08:00"
+      "last": 6.3326,
+      "lastAt": "2026-12-18T09:52:35.427725-08:00"
+    },
+    {
+      "id": "2026-12-18-CCL",
+      "ticker": "CCL",
+      "name": "Carnival Corporation",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "earnings-beat",
+        "guidance",
+        "breakout",
+        "gap-and-go"
+      ],
+      "catalyst": "Q4 FY26 adj EPS $0.24 beat $0.22 est (+20% above Sept guidance) on record $6.5B Q4 / $27.7B FY26 revenue; 33% quarterly dividend hike to $0.20/sh and nearly two-thirds of 2027 already booked at record prices",
+      "thesis": "Broke cleanly above its 20-day high ($30.52) on strong midday volume (~11.8M shares, ~3x normal midday pace) with peers RCL and NCLH rallying +6% in sympathy. Tight consolidation in $31.20-$31.50 sets up a 1-3 day post-earnings drift toward $33.20. Buy the $30.80-$31.55 zone; losing $29.75 (below today's $29.96 low and $30.00 open) invalidates the breakout.",
+      "sources": [
+        {
+          "title": "PR Newswire: Carnival Corporation Outperforms Guidance, Delivering Best Ever Full Year Revenues, Net Yields and Adjusted Net Income",
+          "url": "https://www.prnewswire.com/news-releases/carnival-corporation-outperforms-guidance-delivering-best-ever-full-year-revenues-net-yields-and-adjusted-net-income-302971393.html"
+        },
+        {
+          "title": "CNBC: Carnival jumps after fourth-quarter earnings beat, dividend hike",
+          "url": "https://www.cnbc.com/2026/12/18/stocks-moving-the-most-today-live-updates.html"
+        }
+      ],
+      "calledAt": "2026-12-18T09:52:20.654769-08:00",
+      "calledSession": "2026-12-18",
+      "validThrough": "2026-12-18",
+      "entryType": "zone",
+      "entryLow": 30.8,
+      "entryHigh": 31.55,
+      "chasePct": 0.015,
+      "target": 33.2,
+      "stop": 29.75,
+      "targetPct": 0.06495589414595027,
+      "stopPct": -0.045709703287890924,
+      "rewardRisk": 1.4210526315789482,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 31.39,
+      "risk": "Higher fuel prices pressured Q4 gross margin yields (-13%) and Q4 revenue was slightly shy of consensus ($6.46B vs $6.47B); a broader market pullback could fade the gap.",
+      "status": "open",
+      "last": 31.395,
+      "lastAt": "2026-12-18T09:52:35.427725-08:00",
+      "entry": 31.395,
+      "entryAt": "2026-12-18T09:52:35.427725-08:00",
+      "entrySession": "2026-12-18",
+      "timeStopDate": "2026-12-22",
+      "pnlPct": 0.0,
+      "stopHit": false,
+      "targetHit": false
+    },
+    {
+      "id": "2026-12-18-BB",
+      "ticker": "BB",
+      "name": "BlackBerry Limited",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "earnings-beat",
+        "guidance",
+        "breakout"
+      ],
+      "catalyst": "Q3 FY27 revenue $163.7M (+15% YoY), adj EBITDA $52.6M (+81% YoY), record QNX revenue $92.7M (+35% YoY), and raised FY27 guidance ($635M-$643M rev, $0.25-$0.26 adj EPS) reversed an overnight selloff into a +10% high-volume breakout",
+      "thesis": "Already traded >20.5M shares by midday (1.5x its 13.5M full-day average) and cleared its 20-day high ($11.81) alongside a broad cybersecurity rally. Pulling back off the $13.62 high into $12.86 offers a cleaner entry in the $12.25-$12.90 zone targeting a retest and extension to $13.95 over 1-3 days. Losing $11.55 (below the $11.57 open and $11.81 breakout) invalidates it.",
+      "sources": [
+        {
+          "title": "ACCESS Newswire via Yahoo Finance: BlackBerry Reports Third Quarter Fiscal Year 2027 Results",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/blackberry-reports-third-quarter-fiscal-220500484.html"
+        },
+        {
+          "title": "IBTimes: BlackBerry Stock Soars Nearly 15% as Record QNX Sales Flip Overnight Selloff",
+          "url": "https://www.ibtimes.com.au/blackberry-shares-surge-qnx-sales-outlook-1880966"
+        }
+      ],
+      "calledAt": "2026-12-18T09:52:20.654769-08:00",
+      "calledSession": "2026-12-18",
+      "validThrough": "2026-12-18",
+      "entryType": "zone",
+      "entryLow": 12.25,
+      "entryHigh": 12.9,
+      "chasePct": 0.015,
+      "target": 13.95,
+      "stop": 11.55,
+      "targetPct": 0.1093439363817097,
+      "stopPct": -0.0815109343936381,
+      "rewardRisk": 1.3414634146341482,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 12.86,
+      "risk": "Stock is up >200% over 52 weeks and trades above recent analyst targets (RBC $11, Raymond James $10.50); Secure Communications revenue fell 9% YoY, so profit-taking can be sharp.",
+      "status": "open",
+      "last": 12.7891,
+      "lastAt": "2026-12-18T09:52:35.427725-08:00",
+      "entry": 12.7891,
+      "entryAt": "2026-12-18T09:52:35.427725-08:00",
+      "entrySession": "2026-12-18",
+      "timeStopDate": "2026-12-22",
+      "pnlPct": 0.0,
+      "stopHit": false,
+      "targetHit": false
+    },
+    {
+      "id": "2026-12-18-APP",
+      "ticker": "APP",
+      "name": "AppLovin Corporation",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "analyst-upgrade",
+        "breakout"
+      ],
+      "catalyst": "Rallied ~7% to $481 on bullish analyst coverage this week: Evercore ISI raised PT to $600 from $540 (Outperform) and Mizuho initiated Outperform with a $550 PT",
+      "thesis": "Cleared its 20-day high ($463.00) on 2.2M+ midday shares and is consolidating tightly near $480-$481.50 just beneath its $483.50 session high. Buy the $472-$482.50 zone for a 1-3 day momentum continuation toward $505. A break below $457 (giving back the $463 breakout level) invalidates the setup.",
+      "sources": [
+        {
+          "title": "CNBC: Shares of AppLovin rise after a slate of bullish reports (Evercore $600, Mizuho $550)",
+          "url": "https://www.cnbc.com/2026/12/18/stocks-moving-the-most-today-live-updates.html"
+        },
+        {
+          "title": "TradingView News: Evercore ISI maintains AppLovin Outperform, raises PT to $600 from $540",
+          "url": "https://www.tradingview.com/news/tradingview:048fc8bc6c62d:0-evercore-isi-group-maintains-applovin-at-outperform-raises-price-target-to-600-from-540/"
+        }
+      ],
+      "calledAt": "2026-12-18T09:52:20.654769-08:00",
+      "calledSession": "2026-12-18",
+      "validThrough": "2026-12-18",
+      "entryType": "zone",
+      "entryLow": 472.0,
+      "entryHigh": 482.5,
+      "chasePct": 0.015,
+      "target": 505.0,
+      "stop": 457.0,
+      "targetPct": 0.05814562598218953,
+      "stopPct": -0.04243059193294918,
+      "rewardRisk": 1.3703703703703705,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 481.35,
+      "risk": "High-beta ad-tech name already up ~7% on the day; if megacap/tech momentum fades into the weekend, it can retrace back into the $460s.",
+      "status": "open",
+      "last": 481.055,
+      "lastAt": "2026-12-18T09:52:35.427725-08:00",
+      "entry": 481.055,
+      "entryAt": "2026-12-18T09:52:35.427725-08:00",
+      "entrySession": "2026-12-18",
+      "timeStopDate": "2026-12-22",
+      "pnlPct": 0.0,
+      "stopHit": false,
+      "targetHit": false
     }
   ],
   "closed": [
