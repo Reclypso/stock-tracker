@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T09:55:13.831398-08:00",
+  "updated": "2026-12-18T11:55:03.636869-08:00",
   "sessionDate": "2026-12-18",
   "mode": "check",
   "book": "calls",
@@ -63,13 +63,13 @@
       "priceAtCall": 4.08,
       "risk": "Low-priced, downtrending stock tied to SHLS through a fixed exchange ratio; the merger's dilution overhang and pending close (Q1 2027) can cap the bounce. No price target seen in the source.",
       "status": "open",
-      "last": 4.045,
-      "lastAt": "2026-12-18T09:55:13.831398-08:00",
+      "last": 3.965,
+      "lastAt": "2026-12-18T11:55:03.636869-08:00",
       "entry": 3.94,
       "entryAt": "2026-12-17T06:41:57.024553-08:00",
       "entrySession": "2026-12-17",
       "timeStopDate": "2026-12-21",
-      "pnlPct": 0.026649746192893398,
+      "pnlPct": 0.006345177664974555,
       "stopHit": false,
       "targetHit": false
     },
@@ -123,13 +123,13 @@
       "priceAtCall": 245.0,
       "risk": "EPS of $2.21 missed the $2.26 FactSet estimate and premarket volume was thin (~23.5k shares). The stock jumped from +3% to +8% within an hour, so a fade back to the 239 area is very possible. The market is soft (SPY -0.5% premarket).",
       "status": "open",
-      "last": 246.895,
-      "lastAt": "2026-12-18T09:55:13.831398-08:00",
+      "last": 245.535,
+      "lastAt": "2026-12-18T11:55:03.636869-08:00",
       "entry": 244.115,
       "entryAt": "2026-12-18T06:41:23.942274-08:00",
       "entrySession": "2026-12-18",
       "timeStopDate": "2026-12-22",
-      "pnlPct": 0.011388075292382727,
+      "pnlPct": 0.0058169305450299635,
       "stopHit": false,
       "targetHit": false
     },
@@ -169,8 +169,8 @@
       "priceAtCall": 7.16,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 6.985,
-      "lastAt": "2026-12-18T09:55:13.831398-08:00"
+      "last": 7.0116,
+      "lastAt": "2026-12-18T11:55:03.636869-08:00"
     },
     {
       "id": "2026-12-18-MSGE",
@@ -207,9 +207,16 @@
       "sizeHintPct": 0.12,
       "priceAtCall": 78.1256,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
-      "status": "pending",
-      "last": 77.36,
-      "lastAt": "2026-12-18T09:55:13.831398-08:00"
+      "status": "open",
+      "last": 78.0,
+      "lastAt": "2026-12-18T11:55:03.636869-08:00",
+      "entry": 78.0,
+      "entryAt": "2026-12-18T11:55:03.636869-08:00",
+      "entrySession": "2026-12-18",
+      "timeStopDate": "2026-12-18",
+      "pnlPct": 0.0,
+      "stopHit": false,
+      "targetHit": false
     },
     {
       "id": "2026-12-18-RVLV",
@@ -247,8 +254,8 @@
       "priceAtCall": 19.8,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 20.42,
-      "lastAt": "2026-12-18T09:55:13.831398-08:00"
+      "last": 20.87,
+      "lastAt": "2026-12-18T11:55:03.636869-08:00"
     },
     {
       "id": "2026-12-18-HAS",
@@ -286,8 +293,8 @@
       "priceAtCall": 111.58,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 113.925,
-      "lastAt": "2026-12-18T09:55:13.831398-08:00"
+      "last": 113.12,
+      "lastAt": "2026-12-18T11:55:03.636869-08:00"
     },
     {
       "id": "2026-12-18-UNFI",
@@ -325,8 +332,8 @@
       "priceAtCall": 52.69,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 56.075,
-      "lastAt": "2026-12-18T09:55:13.831398-08:00"
+      "last": 55.81,
+      "lastAt": "2026-12-18T11:55:03.636869-08:00"
     },
     {
       "id": "2026-12-18-HLF",
@@ -364,13 +371,13 @@
       "priceAtCall": 17.34,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "open",
-      "last": 17.62,
-      "lastAt": "2026-12-18T09:55:13.831398-08:00",
+      "last": 17.885,
+      "lastAt": "2026-12-18T11:55:03.636869-08:00",
       "entry": 17.356,
       "entryAt": "2026-12-18T06:43:11.843569-08:00",
       "entrySession": "2026-12-18",
       "timeStopDate": "2026-12-18",
-      "pnlPct": 0.01521087808250754,
+      "pnlPct": 0.03047937312744864,
       "stopHit": false,
       "targetHit": false
     },
@@ -410,8 +417,8 @@
       "priceAtCall": 7.96,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 8.452,
-      "lastAt": "2026-12-18T09:55:13.831398-08:00"
+      "last": 8.49,
+      "lastAt": "2026-12-18T11:55:03.636869-08:00"
     },
     {
       "id": "2026-12-18-AAMI",
@@ -449,8 +456,8 @@
       "priceAtCall": 82.7,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 84.7,
-      "lastAt": "2026-12-18T07:54:29.688223-08:00"
+      "last": 84.14,
+      "lastAt": "2026-12-18T11:55:03.636869-08:00"
     },
     {
       "id": "2026-12-18-WGS",
@@ -488,8 +495,8 @@
       "priceAtCall": 50.99,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 55.7,
-      "lastAt": "2026-12-18T09:55:13.831398-08:00"
+      "last": 55.465,
+      "lastAt": "2026-12-18T11:55:03.636869-08:00"
     },
     {
       "id": "2026-12-18-FLNC",
@@ -527,8 +534,8 @@
       "priceAtCall": 6.107,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 6.345,
-      "lastAt": "2026-12-18T09:55:13.831398-08:00"
+      "last": 6.29,
+      "lastAt": "2026-12-18T11:55:03.636869-08:00"
     },
     {
       "id": "2026-12-18-CCL",
@@ -572,13 +579,13 @@
       "priceAtCall": 31.39,
       "risk": "Higher fuel prices pressured Q4 gross margin yields (-13%) and Q4 revenue was slightly shy of consensus ($6.46B vs $6.47B); a broader market pullback could fade the gap.",
       "status": "open",
-      "last": 31.415,
-      "lastAt": "2026-12-18T09:55:13.831398-08:00",
+      "last": 31.655,
+      "lastAt": "2026-12-18T11:55:03.636869-08:00",
       "entry": 31.395,
       "entryAt": "2026-12-18T09:52:35.427725-08:00",
       "entrySession": "2026-12-18",
       "timeStopDate": "2026-12-22",
-      "pnlPct": 0.0006370441153049633,
+      "pnlPct": 0.008281573498964745,
       "stopHit": false,
       "targetHit": false
     },
@@ -624,7 +631,7 @@
       "risk": "Stock is up >200% over 52 weeks and trades above recent analyst targets (RBC $11, Raymond James $10.50); Secure Communications revenue fell 9% YoY, so profit-taking can be sharp.",
       "status": "open",
       "last": 12.8,
-      "lastAt": "2026-12-18T09:55:13.831398-08:00",
+      "lastAt": "2026-12-18T11:55:03.636869-08:00",
       "entry": 12.7891,
       "entryAt": "2026-12-18T09:52:35.427725-08:00",
       "entrySession": "2026-12-18",
@@ -673,13 +680,13 @@
       "priceAtCall": 481.35,
       "risk": "High-beta ad-tech name already up ~7% on the day; if megacap/tech momentum fades into the weekend, it can retrace back into the $460s.",
       "status": "open",
-      "last": 481.235,
-      "lastAt": "2026-12-18T09:55:13.831398-08:00",
+      "last": 487.5,
+      "lastAt": "2026-12-18T11:55:03.636869-08:00",
       "entry": 481.055,
       "entryAt": "2026-12-18T09:52:35.427725-08:00",
       "entrySession": "2026-12-18",
       "timeStopDate": "2026-12-22",
-      "pnlPct": 0.0003741775888412846,
+      "pnlPct": 0.01339763644489711,
       "stopHit": false,
       "targetHit": false
     }
