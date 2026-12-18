@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T06:43:11.843569-08:00",
+  "updated": "2026-12-18T07:54:29.688223-08:00",
   "sessionDate": "2026-12-18",
   "mode": "check",
   "book": "calls",
@@ -63,13 +63,13 @@
       "priceAtCall": 4.08,
       "risk": "Low-priced, downtrending stock tied to SHLS through a fixed exchange ratio; the merger's dilution overhang and pending close (Q1 2027) can cap the bounce. No price target seen in the source.",
       "status": "open",
-      "last": 4.0723,
-      "lastAt": "2026-12-18T06:43:11.843569-08:00",
+      "last": 4.005,
+      "lastAt": "2026-12-18T07:54:29.688223-08:00",
       "entry": 3.94,
       "entryAt": "2026-12-17T06:41:57.024553-08:00",
       "entrySession": "2026-12-17",
       "timeStopDate": "2026-12-21",
-      "pnlPct": 0.033578680203045774,
+      "pnlPct": 0.016497461928933976,
       "stopHit": false,
       "targetHit": false
     },
@@ -123,13 +123,13 @@
       "priceAtCall": 245.0,
       "risk": "EPS of $2.21 missed the $2.26 FactSet estimate and premarket volume was thin (~23.5k shares). The stock jumped from +3% to +8% within an hour, so a fade back to the 239 area is very possible. The market is soft (SPY -0.5% premarket).",
       "status": "open",
-      "last": 244.23,
-      "lastAt": "2026-12-18T06:43:11.843569-08:00",
+      "last": 244.115,
+      "lastAt": "2026-12-18T07:54:29.688223-08:00",
       "entry": 244.115,
       "entryAt": "2026-12-18T06:41:23.942274-08:00",
       "entrySession": "2026-12-18",
       "timeStopDate": "2026-12-22",
-      "pnlPct": 0.00047108944554818954,
+      "pnlPct": 0.0,
       "stopHit": false,
       "targetHit": false
     },
@@ -169,8 +169,8 @@
       "priceAtCall": 7.16,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 7.117,
-      "lastAt": "2026-12-18T06:43:11.843569-08:00"
+      "last": 6.805,
+      "lastAt": "2026-12-18T07:54:29.688223-08:00"
     },
     {
       "id": "2026-12-18-MSGE",
@@ -208,8 +208,8 @@
       "priceAtCall": 78.1256,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 80.87,
-      "lastAt": "2026-12-18T06:43:11.843569-08:00"
+      "last": 79.22,
+      "lastAt": "2026-12-18T07:54:29.688223-08:00"
     },
     {
       "id": "2026-12-18-RVLV",
@@ -247,8 +247,8 @@
       "priceAtCall": 19.8,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 19.69,
-      "lastAt": "2026-12-18T06:43:11.843569-08:00"
+      "last": 20.515,
+      "lastAt": "2026-12-18T07:54:29.688223-08:00"
     },
     {
       "id": "2026-12-18-HAS",
@@ -286,8 +286,8 @@
       "priceAtCall": 111.58,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 109.09,
-      "lastAt": "2026-12-18T06:43:11.843569-08:00"
+      "last": 114.18,
+      "lastAt": "2026-12-18T07:54:29.688223-08:00"
     },
     {
       "id": "2026-12-18-UNFI",
@@ -325,8 +325,8 @@
       "priceAtCall": 52.69,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 54.04,
-      "lastAt": "2026-12-18T06:43:11.843569-08:00"
+      "last": 55.78,
+      "lastAt": "2026-12-18T07:54:29.688223-08:00"
     },
     {
       "id": "2026-12-18-HLF",
@@ -364,13 +364,13 @@
       "priceAtCall": 17.34,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "open",
-      "last": 17.356,
-      "lastAt": "2026-12-18T06:43:11.843569-08:00",
+      "last": 17.545,
+      "lastAt": "2026-12-18T07:54:29.688223-08:00",
       "entry": 17.356,
       "entryAt": "2026-12-18T06:43:11.843569-08:00",
       "entrySession": "2026-12-18",
       "timeStopDate": "2026-12-18",
-      "pnlPct": 0.0,
+      "pnlPct": 0.010889605899977006,
       "stopHit": false,
       "targetHit": false
     },
@@ -410,8 +410,8 @@
       "priceAtCall": 7.96,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 8.16,
-      "lastAt": "2026-12-18T06:43:11.843569-08:00"
+      "last": 8.38,
+      "lastAt": "2026-12-18T07:54:29.688223-08:00"
     },
     {
       "id": "2026-12-18-AAMI",
@@ -449,8 +449,8 @@
       "priceAtCall": 82.7,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 84.9452,
-      "lastAt": "2026-12-18T06:43:11.843569-08:00"
+      "last": 84.7,
+      "lastAt": "2026-12-18T07:54:29.688223-08:00"
     },
     {
       "id": "2026-12-18-WGS",
@@ -488,8 +488,8 @@
       "priceAtCall": 50.99,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 52.3402,
-      "lastAt": "2026-12-18T06:43:11.843569-08:00"
+      "last": 54.705,
+      "lastAt": "2026-12-18T07:54:29.688223-08:00"
     },
     {
       "id": "2026-12-18-FLNC",
@@ -527,8 +527,8 @@
       "priceAtCall": 6.107,
       "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
       "status": "pending",
-      "last": 6.2518,
-      "lastAt": "2026-12-18T06:43:11.843569-08:00"
+      "last": 6.2899,
+      "lastAt": "2026-12-18T07:54:29.688223-08:00"
     }
   ],
   "closed": [
