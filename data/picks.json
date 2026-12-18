@@ -2407,6 +2407,65 @@
         "stopAtr": 2.31,
         "size": "half"
       }
+    },
+    {
+      "id": "2026-12-18-ZIP",
+      "ticker": "ZIP",
+      "company": "ZipRecruiter, Inc.",
+      "dateCalled": "2026-12-18",
+      "calledAt": "2026-12-18T13:03:16.867Z",
+      "priceAtCall": 7.07,
+      "entryTrigger": 7.25,
+      "side": "long",
+      "type": "swing",
+      "thesis": "Stage 2 small-cap turnaround (Trend Template 7/7, RS rank 96) breaking out near 52-week highs ($7.23) on 2.36x volume. Revenue accelerated two straight quarters (+5% to +8% y/y) as AI matching/conversation upgrades drove +10% y/y Quarterly Paid Employers (73.9K) and GAAP profitability ($5.1M Q3 net income, $20.8M Adj. EBITDA at 17% margin vs 8% prior year). Half size in RED regime; fills final Communication Services slot (3/3).",
+      "catalyst": "Q3 2026 beat-and-raise momentum with accelerating revenue (+8% y/y), 90% gross margin, +9pp Adj. EBITDA margin expansion, and Stage 2 breakout near 52-week highs on 2.36x volume ahead of Q4 earnings (~Feb 24, 2027).",
+      "grade": "B",
+      "stop": 6.13,
+      "initialStop": 6.13,
+      "target": 9.5,
+      "targetBase": 9.5,
+      "targetBull": 11.75,
+      "timeframe": "3-6 months",
+      "status": "open",
+      "exitDate": null,
+      "exitPrice": null,
+      "notes": "",
+      "reasons": [
+        {
+          "text": "Q3 2026 beat & raised FY26 outlook: revenue $124.4M (+8% y/y), Paid Employers 73.9K (+10% y/y), 90% gross margin, GAAP net income $5.1M, Adj. EBITDA $20.8M (17% margin, +9pp y/y); FY26 outlook raised to 4-5% rev growth and 13-14% Adj. EBITDA margin.",
+          "sources": [
+            {
+              "title": "ZipRecruiter Q3 2026 Shareholder Letter (SEC Exhibit 99.2)",
+              "url": "https://www.sec.gov/Archives/edgar/data/1617553/000161755326000055/q32026shareholderletter-.htm"
+            }
+          ]
+        },
+        {
+          "text": "Technicals & rubric: Grade B (65/100), Trend Template 7/7 (Stage 2), RS rank 96 (+135pp vs SPY over 6m), 2.2% off 52w high on 2.36x RelVol; shares shrinking -3.5% y/y, 0 discretionary insider sales.",
+          "sources": []
+        },
+        {
+          "text": "Risk check: Cash $174.7M (current ratio 3.28), 5% senior notes due 2030 (no near-term maturity wall; partial buyback at discount in Jun 2026), no offerings in 90d, no going-concern flag. Main risks: 4.0x net debt/EBITDA, high volatility (ATR 6.6% of price), +30.9% above 50d MA, and US hiring-cycle sensitivity; size half in RED regime and against 1.25x stop distance for small-cap gap risk.",
+          "sources": []
+        }
+      ],
+      "baseTimeframe": "2-4 months",
+      "bullTimeframe": "6-9 months",
+      "bullCase": "Hiring demand stabilizes into 2027 while AI search/matching drives double-digit paid employer growth and operating leverage expands Adj. EBITDA margin toward 20%+, re-rating ZIP toward $11.75.",
+      "horizon": "swing",
+      "sector": "Communication Services",
+      "vet": {
+        "decision": "PASS",
+        "checkedAt": "2026-12-18T13:03:18Z",
+        "rules": "2026-11-26",
+        "regime": "RED",
+        "stage": "Stage 2",
+        "peadException": false,
+        "atr14": 0.4833,
+        "stopAtr": 2.32,
+        "size": "half"
+      }
     }
   ]
 }
