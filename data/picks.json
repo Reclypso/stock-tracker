@@ -164,7 +164,7 @@
       "thesis": "Medium-term: post-earnings drift after a beat-and-raise; Xeris lifted 2026 revenue guidance and its 2030 outlook to over $1B, and the gap has held for three days. Graded C because the stock has already about tripled this year and carries a lot of debt.",
       "catalyst": "Q3 2026 beat-and-raise (Nov 5): revenue $107.2M (+44% y/y) vs about $101.7M expected, Recorlev +93%; FY26 guide raised to $395-405M; 2030 outlook raised to over $1B from about $750M",
       "grade": "C",
-      "stop": 18.74,
+      "stop": 19.17,
       "target": 19,
       "targetBase": 19,
       "targetBull": 23,
@@ -256,7 +256,7 @@
       "thesis": "Medium-term: Q3 beat-and-raise (revenue +65% y/y, FY26 guide raised to $78-80M) gapped the AI-personalized spine surgery company to a new 52-week high above $17.23, holding well above the $15.92 open, with a wave of analyst target raises ($22-26). Graded C, not B, because it still loses money (~$7M/quarter adj. EBITDA burn) and has an effective universal S-3 shelf plus routine insider Form 144 sales, so an offering into strength is possible.",
       "catalyst": "Q3 2026 beat-and-raise (Nov 10 after close) and analyst PT raises; next: Q4/2027 guidance early 2027, new aprevo Lumbar Bi-lateral Posterior launch, higher CMS inpatient reimbursement since Oct 1",
       "grade": "C",
-      "stop": 23.01,
+      "stop": 23.94,
       "target": 21.5,
       "targetBase": 21.5,
       "targetBull": 26,
@@ -329,7 +329,7 @@
       "thesis": "Medium-term: Telos beat and raised on Nov 9 (record profit since IPO, full-year revenue guide lifted to $198-201M, +20-22%) and the gap has held for 4 days near a new 52-week high. Post-earnings drift toward analyst targets of $9-11 is the play; graded C because it already ran about 55% in 4 days and Q3 revenue grew only 7%.",
       "catalyst": "Q3 2026 beat-and-raise (Nov 9) plus $58M of new Xacta/Information Assurance orders and analyst target raises (B. Riley $11, Needham $9)",
       "grade": "C",
-      "stop": 9.38,
+      "stop": 9.55,
       "target": 9,
       "targetBase": 9,
       "targetBull": 11,
@@ -801,7 +801,7 @@
       "thesis": "Q3 beat (Oct 29) plus an 11-insider open-market buying cluster (~.2M, CEO/CFO/COO, zero sales) in November; Stage 2 breakout to a new 52-week high; post-earnings drift setup.",
       "catalyst": "Insider cluster buys Nov 2-18 after Q3 results; PEAD drift into Q4 report (late Feb 2027)",
       "grade": "B",
-      "stop": 26.3,
+      "stop": 28.84,
       "initialStop": 26.3,
       "target": 33,
       "targetBase": 33,
@@ -858,7 +858,18 @@
         "atr14": 1.1742,
         "stopAtr": 2.3,
         "size": "half"
-      }
+      },
+      "partials": [
+        {
+          "date": "2026-12-17",
+          "fraction": 0.333,
+          "price": 33.72,
+          "returnPct": 16.92,
+          "rule": "base target / +2R",
+          "basis": "close"
+        }
+      ],
+      "trimmed": true
     },
     {
       "id": "2026-12-01-SN",
