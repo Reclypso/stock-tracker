@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-18T05:58:05.633310-08:00",
+  "updated": "2026-12-18T06:43:11.843569-08:00",
   "sessionDate": "2026-12-18",
-  "mode": "add",
+  "mode": "check",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -14,13 +14,13 @@
   "overlay": {
     "id": "DOWN-OPEN",
     "title": "Down-open overlay",
-    "active": false,
+    "active": true,
     "threshold": -0.003,
-    "spyGapPct": 0.012511671335200703,
-    "sessionDate": "2026-12-17",
+    "spyGapPct": -0.003059209611480318,
+    "sessionDate": "2026-12-18",
     "note": "Down-open overlay (extra tagged signal, fires on about 1 session in 4): when SPY opens 0.3% or more below its prior close, buy up to 10 liquid stocks that gap 1.5-10% below their own sector ETF and closed down yesterday, and sell at the 12:55 PM PT close. The 0.3% cut was set before the 2022-2026 out-of-sample test and is not retuned. On those days only, the basket averaged +0.35% a trade (confidence range +0.14% to +0.56%). It is not an everyday system, and a random liquid basket on the same days lost.",
     "status": "fired-missed",
-    "detail": "SPY opened +1.25% vs the prior close: overlay did not fire (needs -0.30% or lower)."
+    "detail": "SPY opened -0.31% vs the prior close: overlay FIRED. Tag overlay names with tag 'down-open-overlay'."
   },
   "open": [
     {
@@ -63,63 +63,13 @@
       "priceAtCall": 4.08,
       "risk": "Low-priced, downtrending stock tied to SHLS through a fixed exchange ratio; the merger's dilution overhang and pending close (Q1 2027) can cap the bounce. No price target seen in the source.",
       "status": "open",
-      "last": 4.065,
-      "lastAt": "2026-12-17T12:56:41.060552-08:00",
+      "last": 4.0723,
+      "lastAt": "2026-12-18T06:43:11.843569-08:00",
       "entry": 3.94,
       "entryAt": "2026-12-17T06:41:57.024553-08:00",
       "entrySession": "2026-12-17",
       "timeStopDate": "2026-12-21",
-      "pnlPct": 0.03172588832487322,
-      "stopHit": false,
-      "targetHit": false
-    },
-    {
-      "id": "2026-12-17-KMX-2",
-      "ticker": "KMX",
-      "name": "CarMax, Inc.",
-      "instrument": "stock",
-      "side": "long",
-      "grade": "B",
-      "tags": [
-        "earnings-beat",
-        "gap-and-go"
-      ],
-      "catalyst": "FQ3 EPS $0.76 vs $0.42 expected; revenue +15.3% to $6.7B, retail used units +14.4%, comps +13.5% (reported Dec 17)",
-      "thesis": "Opened 52.71 (+6.7%), dipped to 51.11, then trended to a 58.30 high on ~1.4M shares in the first 3.5 hours and is consolidating 56.5\u201357.7. Buy the pullback zone 55.60\u201356.80 for a 1\u20133 day post-earnings drift toward the high and beyond. A break under 53.90 (below the early 54.85 base) invalidates it.",
-      "sources": [
-        {
-          "title": "CarMax Q3 FY2027 results (press release PDF)",
-          "url": "https://s21.q4cdn.com/986527125/files/doc_news/CarMax-Reports-Third-Quarter-Fiscal-2027-Results-2026.pdf"
-        },
-        {
-          "title": "CNBC: Stocks making the biggest moves (CarMax beat)",
-          "url": "https://www.cnbc.com/2026/12/17/stocks-moving-the-most-today-live-updates.html"
-        }
-      ],
-      "calledAt": "2026-12-17T09:58:01.486610-08:00",
-      "calledSession": "2026-12-17",
-      "validThrough": "2026-12-17",
-      "entryType": "zone",
-      "entryLow": 55.6,
-      "entryHigh": 56.8,
-      "chasePct": 0.015,
-      "target": 59.8,
-      "stop": 53.9,
-      "targetPct": 0.06405693950177915,
-      "stopPct": -0.040925266903914626,
-      "rewardRisk": 1.5652173913043423,
-      "maxHoldDays": 3,
-      "sizeHintPct": 0.12,
-      "priceAtCall": 56.52,
-      "risk": "Revenue was a hair light and per-unit gross profit fell; already +14% so a fade back toward the gap is possible on a market-wide reversal.",
-      "status": "open",
-      "last": 56.495,
-      "lastAt": "2026-12-17T12:56:41.060552-08:00",
-      "entry": 56.57,
-      "entryAt": "2026-12-17T09:58:01.560766-08:00",
-      "entrySession": "2026-12-17",
-      "timeStopDate": "2026-12-21",
-      "pnlPct": -0.0013257910553297059,
+      "pnlPct": 0.033578680203045774,
       "stopHit": false,
       "targetHit": false
     },
@@ -172,7 +122,413 @@
       "sizeHintPct": 0.12,
       "priceAtCall": 245.0,
       "risk": "EPS of $2.21 missed the $2.26 FactSet estimate and premarket volume was thin (~23.5k shares). The stock jumped from +3% to +8% within an hour, so a fade back to the 239 area is very possible. The market is soft (SPY -0.5% premarket).",
-      "status": "pending"
+      "status": "open",
+      "last": 244.23,
+      "lastAt": "2026-12-18T06:43:11.843569-08:00",
+      "entry": 244.115,
+      "entryAt": "2026-12-18T06:41:23.942274-08:00",
+      "entrySession": "2026-12-18",
+      "timeStopDate": "2026-12-22",
+      "pnlPct": 0.00047108944554818954,
+      "stopHit": false,
+      "targetHit": false
+    },
+    {
+      "id": "2026-12-18-FCEL",
+      "ticker": "FCEL",
+      "name": "FuelCell Energy",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -4.5% (-3.2% below sector ETF TAN) after a -6.5% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "FCEL quote page",
+          "url": "https://finance.yahoo.com/quote/FCEL"
+        }
+      ],
+      "calledAt": "2026-12-18T06:43:07.807062-08:00",
+      "calledSession": "2026-12-18",
+      "validThrough": "2026-12-18",
+      "entryType": "zone",
+      "entryLow": 7.124,
+      "entryHigh": 7.196,
+      "chasePct": 0.015,
+      "target": 7.733,
+      "stop": 6.659,
+      "targetPct": 0.08002793296089372,
+      "stopPct": -0.06997206703910619,
+      "rewardRisk": 1.1437125748502976,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 7.16,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending",
+      "last": 7.117,
+      "lastAt": "2026-12-18T06:43:11.843569-08:00"
+    },
+    {
+      "id": "2026-12-18-MSGE",
+      "ticker": "MSGE",
+      "name": "Madison Square Garden Entertainment",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -1.6% (-1.6% below sector ETF XLRE) after a -4.5% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "MSGE quote page",
+          "url": "https://finance.yahoo.com/quote/MSGE"
+        }
+      ],
+      "calledAt": "2026-12-18T06:43:07.807062-08:00",
+      "calledSession": "2026-12-18",
+      "validThrough": "2026-12-18",
+      "entryType": "zone",
+      "entryLow": 77.735,
+      "entryHigh": 78.516,
+      "chasePct": 0.015,
+      "target": 84.376,
+      "stop": 72.657,
+      "targetPct": 0.08000588796231711,
+      "stopPct": -0.06999635202334709,
+      "rewardRisk": 1.1430008228947601,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 78.1256,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending",
+      "last": 80.87,
+      "lastAt": "2026-12-18T06:43:11.843569-08:00"
+    },
+    {
+      "id": "2026-12-18-RVLV",
+      "ticker": "RVLV",
+      "name": "Revolve Group",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -2.7% (-2.7% below sector ETF XRT) after a -3.1% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "RVLV quote page",
+          "url": "https://finance.yahoo.com/quote/RVLV"
+        }
+      ],
+      "calledAt": "2026-12-18T06:43:07.807062-08:00",
+      "calledSession": "2026-12-18",
+      "validThrough": "2026-12-18",
+      "entryType": "zone",
+      "entryLow": 19.701,
+      "entryHigh": 19.899,
+      "chasePct": 0.015,
+      "target": 21.384,
+      "stop": 18.414,
+      "targetPct": 0.08000000000000007,
+      "stopPct": -0.06999999999999995,
+      "rewardRisk": 1.1428571428571432,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 19.8,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending",
+      "last": 19.69,
+      "lastAt": "2026-12-18T06:43:11.843569-08:00"
+    },
+    {
+      "id": "2026-12-18-HAS",
+      "ticker": "HAS",
+      "name": "Hasbro",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -3.1% (-3.0% below sector ETF KRE) after a -2.3% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "HAS quote page",
+          "url": "https://finance.yahoo.com/quote/HAS"
+        }
+      ],
+      "calledAt": "2026-12-18T06:43:07.807062-08:00",
+      "calledSession": "2026-12-18",
+      "validThrough": "2026-12-18",
+      "entryType": "zone",
+      "entryLow": 111.022,
+      "entryHigh": 112.138,
+      "chasePct": 0.015,
+      "target": 120.506,
+      "stop": 103.769,
+      "targetPct": 0.07999641512815914,
+      "stopPct": -0.07000358487184088,
+      "rewardRisk": 1.142747407502238,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 111.58,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending",
+      "last": 109.09,
+      "lastAt": "2026-12-18T06:43:11.843569-08:00"
+    },
+    {
+      "id": "2026-12-18-UNFI",
+      "ticker": "UNFI",
+      "name": "United Natural Foods",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -1.5% (-2.0% below sector ETF XLP) after a -2.9% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "UNFI quote page",
+          "url": "https://finance.yahoo.com/quote/UNFI"
+        }
+      ],
+      "calledAt": "2026-12-18T06:43:07.807062-08:00",
+      "calledSession": "2026-12-18",
+      "validThrough": "2026-12-18",
+      "entryType": "zone",
+      "entryLow": 52.427,
+      "entryHigh": 52.953,
+      "chasePct": 0.015,
+      "target": 56.905,
+      "stop": 49.002,
+      "targetPct": 0.07999620421332332,
+      "stopPct": -0.06999430631998471,
+      "rewardRisk": 1.1428958785249481,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 52.69,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending",
+      "last": 54.04,
+      "lastAt": "2026-12-18T06:43:11.843569-08:00"
+    },
+    {
+      "id": "2026-12-18-HLF",
+      "ticker": "HLF",
+      "name": "Herbalife",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -1.6% (-1.6% below sector ETF XRT) after a -1.6% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "HLF quote page",
+          "url": "https://finance.yahoo.com/quote/HLF"
+        }
+      ],
+      "calledAt": "2026-12-18T06:43:07.807062-08:00",
+      "calledSession": "2026-12-18",
+      "validThrough": "2026-12-18",
+      "entryType": "zone",
+      "entryLow": 17.253,
+      "entryHigh": 17.427,
+      "chasePct": 0.015,
+      "target": 18.727,
+      "stop": 16.126,
+      "targetPct": 0.07998846597462528,
+      "stopPct": -0.07001153402537474,
+      "rewardRisk": 1.1425041186161466,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 17.34,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "open",
+      "last": 17.356,
+      "lastAt": "2026-12-18T06:43:11.843569-08:00",
+      "entry": 17.356,
+      "entryAt": "2026-12-18T06:43:11.843569-08:00",
+      "entrySession": "2026-12-18",
+      "timeStopDate": "2026-12-18",
+      "pnlPct": 0.0,
+      "stopHit": false,
+      "targetHit": false
+    },
+    {
+      "id": "2026-12-18-ULCC",
+      "ticker": "ULCC",
+      "name": "Frontier Group Holdings",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -1.8% (-1.8% below sector ETF JETS) after a -1.3% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "ULCC quote page",
+          "url": "https://finance.yahoo.com/quote/ULCC"
+        }
+      ],
+      "calledAt": "2026-12-18T06:43:07.807062-08:00",
+      "calledSession": "2026-12-18",
+      "validThrough": "2026-12-18",
+      "entryType": "zone",
+      "entryLow": 7.92,
+      "entryHigh": 8.0,
+      "chasePct": 0.015,
+      "target": 8.597,
+      "stop": 7.403,
+      "targetPct": 0.08002512562814057,
+      "stopPct": -0.06997487437185934,
+      "rewardRisk": 1.143626570915618,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 7.96,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending",
+      "last": 8.16,
+      "lastAt": "2026-12-18T06:43:11.843569-08:00"
+    },
+    {
+      "id": "2026-12-18-AAMI",
+      "ticker": "AAMI",
+      "name": "Acadian Asset Management",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -1.5% (-1.8% below sector ETF XLF) after a -0.9% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "AAMI quote page",
+          "url": "https://finance.yahoo.com/quote/AAMI"
+        }
+      ],
+      "calledAt": "2026-12-18T06:43:07.807062-08:00",
+      "calledSession": "2026-12-18",
+      "validThrough": "2026-12-18",
+      "entryType": "zone",
+      "entryLow": 82.287,
+      "entryHigh": 83.113,
+      "chasePct": 0.015,
+      "target": 89.316,
+      "stop": 76.911,
+      "targetPct": 0.08000000000000007,
+      "stopPct": -0.07000000000000006,
+      "rewardRisk": 1.1428571428571426,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 82.7,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending",
+      "last": 84.9452,
+      "lastAt": "2026-12-18T06:43:11.843569-08:00"
+    },
+    {
+      "id": "2026-12-18-WGS",
+      "ticker": "WGS",
+      "name": "GeneDx Holdings",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -2.9% (-2.0% below sector ETF ARKK) after a -0.3% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "WGS quote page",
+          "url": "https://finance.yahoo.com/quote/WGS"
+        }
+      ],
+      "calledAt": "2026-12-18T06:43:07.807062-08:00",
+      "calledSession": "2026-12-18",
+      "validThrough": "2026-12-18",
+      "entryType": "zone",
+      "entryLow": 50.735,
+      "entryHigh": 51.245,
+      "chasePct": 0.015,
+      "target": 55.069,
+      "stop": 47.421,
+      "targetPct": 0.07999607766228678,
+      "stopPct": -0.06999411649343001,
+      "rewardRisk": 1.142897170075655,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 50.99,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending",
+      "last": 52.3402,
+      "lastAt": "2026-12-18T06:43:11.843569-08:00"
+    },
+    {
+      "id": "2026-12-18-FLNC",
+      "ticker": "FLNC",
+      "name": "Fluence Energy",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "down-open-overlay",
+        "gap-down"
+      ],
+      "catalyst": "SPY gap-down overlay: stock gapped -2.0% (-1.7% below sector ETF XLK) after a -0.5% down day",
+      "thesis": "Pre-registered down-open mean-reversion basket name. Enter inside open \u00b10.5% zone, sell at the 12:55 PM PT close. No news edge; stop is a disaster stop.",
+      "sources": [
+        {
+          "title": "FLNC quote page",
+          "url": "https://finance.yahoo.com/quote/FLNC"
+        }
+      ],
+      "calledAt": "2026-12-18T06:43:07.807062-08:00",
+      "calledSession": "2026-12-18",
+      "validThrough": "2026-12-18",
+      "entryType": "zone",
+      "entryLow": 6.076,
+      "entryHigh": 6.138,
+      "chasePct": 0.015,
+      "target": 6.596,
+      "stop": 5.68,
+      "targetPct": 0.08007204846897009,
+      "stopPct": -0.06991976420501056,
+      "rewardRisk": 1.145199063231853,
+      "maxHoldDays": 1,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 6.107,
+      "risk": "Mean-reversion basket; no news edge. Stop is a disaster stop.",
+      "status": "pending",
+      "last": 6.2518,
+      "lastAt": "2026-12-18T06:43:11.843569-08:00"
     }
   ],
   "closed": [
@@ -3260,17 +3616,71 @@
       "exitReason": "no-fill",
       "exitAt": "2026-12-17T12:56:41.060552-08:00",
       "pnlPct": null
+    },
+    {
+      "id": "2026-12-17-KMX-2",
+      "ticker": "KMX",
+      "name": "CarMax, Inc.",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "earnings-beat",
+        "gap-and-go"
+      ],
+      "catalyst": "FQ3 EPS $0.76 vs $0.42 expected; revenue +15.3% to $6.7B, retail used units +14.4%, comps +13.5% (reported Dec 17)",
+      "thesis": "Opened 52.71 (+6.7%), dipped to 51.11, then trended to a 58.30 high on ~1.4M shares in the first 3.5 hours and is consolidating 56.5\u201357.7. Buy the pullback zone 55.60\u201356.80 for a 1\u20133 day post-earnings drift toward the high and beyond. A break under 53.90 (below the early 54.85 base) invalidates it.",
+      "sources": [
+        {
+          "title": "CarMax Q3 FY2027 results (press release PDF)",
+          "url": "https://s21.q4cdn.com/986527125/files/doc_news/CarMax-Reports-Third-Quarter-Fiscal-2027-Results-2026.pdf"
+        },
+        {
+          "title": "CNBC: Stocks making the biggest moves (CarMax beat)",
+          "url": "https://www.cnbc.com/2026/12/17/stocks-moving-the-most-today-live-updates.html"
+        }
+      ],
+      "calledAt": "2026-12-17T09:58:01.486610-08:00",
+      "calledSession": "2026-12-17",
+      "validThrough": "2026-12-17",
+      "entryType": "zone",
+      "entryLow": 55.6,
+      "entryHigh": 56.8,
+      "chasePct": 0.015,
+      "target": 59.8,
+      "stop": 53.9,
+      "targetPct": 0.06405693950177915,
+      "stopPct": -0.040925266903914626,
+      "rewardRisk": 1.5652173913043423,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 56.52,
+      "risk": "Revenue was a hair light and per-unit gross profit fell; already +14% so a fade back toward the gap is possible on a market-wide reversal.",
+      "status": "target",
+      "last": 59.91,
+      "lastAt": "2026-12-18T06:41:23.942274-08:00",
+      "entry": 56.57,
+      "entryAt": "2026-12-17T09:58:01.560766-08:00",
+      "entrySession": "2026-12-17",
+      "timeStopDate": "2026-12-21",
+      "pnlPct": 0.059041894997348354,
+      "stopHit": false,
+      "targetHit": true,
+      "exitReason": "target",
+      "exitAt": "2026-12-18T06:41:23.942274-08:00",
+      "exit": 59.91,
+      "daysHeld": 2
     }
   ],
   "stats": {
-    "closedCount": 33,
+    "closedCount": 34,
     "noFillCount": 30,
-    "winCount": 13,
-    "winRatePct": 0.3939393939393939,
-    "avgPnlPct": 0.002620375213615211,
-    "avgWinPct": 0.06510106883082213,
+    "winCount": 14,
+    "winRatePct": 0.4117647058823529,
+    "avgPnlPct": 0.004279831677842657,
+    "avgWinPct": 0.06466827069985971,
     "avgLossPct": -0.03799207563756928,
-    "sumPnlPct": 0.08647238204930197,
+    "sumPnlPct": 0.14551427704665032,
     "avgDaysHeld": 2.0,
     "byGrade": {
       "A": {
@@ -3279,9 +3689,9 @@
         "avgPnlPct": 0.027499080565892897
       },
       "B": {
-        "n": 27,
-        "winRatePct": 0.4074074074074074,
-        "avgPnlPct": 0.0032482410539088295
+        "n": 28,
+        "winRatePct": 0.42857142857142855,
+        "avgPnlPct": 0.005240871551888813
       },
       "Lottery": {
         "n": 4,
