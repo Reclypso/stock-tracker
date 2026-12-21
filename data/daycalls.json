@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-18T13:04:12.493190-08:00",
-  "sessionDate": "2026-12-18",
-  "mode": "close",
+  "updated": "2026-12-21T06:00:16.496147-08:00",
+  "sessionDate": "2026-12-21",
+  "mode": "add",
   "book": "calls",
   "rules": "Buy-only catalyst calls, researched each morning and refreshed midday. Normal buy-then-sell shares, ETFs, or ADRs: no shorting, options, or inverse ETFs. Each call lists the catalyst with source links, an entry zone, a 3-10%+ target, a stop, and a 1-3 trading-day time stop (sold at the 12:55 PM PT / 15:55 ET close of the last day). Grades: A = strongest confluence of catalyst, volume, and chart; B = good setup with a normal risk; Lottery = high-variance momentum with small size. Paper fills use the quote at each check, so real fills can differ. Not financial advice.",
   "risks": [
@@ -285,6 +285,81 @@
       "pnlPct": 0.022149234495016046,
       "stopHit": false,
       "targetHit": false
+    },
+    {
+      "id": "2026-12-21-SMG",
+      "ticker": "SMG",
+      "name": "Scotts Miracle-Gro",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "analyst-upgrade",
+        "gap-and-go",
+        "oversold-bounce"
+      ],
+      "catalyst": "JPMorgan upgrades to Overweight from Neutral with a $67 target (about 30% above the 51.36 close), citing stable free cash flow; stock +3.7% premarket",
+      "thesis": "A major-bank upgrade on a stock that slid from about 69 to a 51 close (near its 47.90 52-week low) should bring buyers back after a one-sided selloff. Buy the 52.60-53.60 zone around the premarket gap and target the 56.4 area (the Dec 11-14 breakdown gap) within 3 days. A move back under Friday's 50.38 low (stop 50.30) means the upgrade gap failed.",
+      "sources": [
+        {
+          "title": "Investing.com: JPMorgan upgrades Scotts Miracle-Gro stock rating to Overweight, sets $67 target",
+          "url": "https://www.investing.com/news/analyst-ratings/jpmorgan-upgrades-scotts-miraclegro-stock-rating-to-overweight-sets-67-target-93CH-5097553"
+        }
+      ],
+      "calledAt": "2026-12-21T06:00:16.496147-08:00",
+      "calledSession": "2026-12-21",
+      "validThrough": "2026-12-21",
+      "entryType": "zone",
+      "entryLow": 52.6,
+      "entryHigh": 53.6,
+      "chasePct": 0.015,
+      "target": 56.4,
+      "stop": 50.3,
+      "targetPct": 0.062146892655367214,
+      "stopPct": -0.052730696798493515,
+      "rewardRisk": 1.1785714285714257,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 53.25,
+      "risk": "The stock has been in a steady downtrend (20-day SMA about 58), and JPMorgan itself flags a weak first half (retail inventory cuts, higher Q1 SG&A), so the gap can fade.",
+      "status": "pending"
+    },
+    {
+      "id": "2026-12-21-DG",
+      "ticker": "DG",
+      "name": "Dollar General",
+      "instrument": "stock",
+      "side": "long",
+      "grade": "B",
+      "tags": [
+        "analyst-upgrade",
+        "breakout"
+      ],
+      "catalyst": "Stifel upgrades to Buy from Hold and raises its target to $170 from $145 (higher-income shoppers trading in; FY27/28 EPS estimates raised above the Street), following a Citi upgrade last week",
+      "thesis": "A second upgrade in a week, with a target about 20% above the 141.21 close, on a stock already pressing its 60-day high (143.54 Friday, 144.61 swing high). Buy a break above 143.60 (chase cap ~145.75) and target about 148.5 within 3 days. A drop back below 139 voids the breakout.",
+      "sources": [
+        {
+          "title": "Investing.com via Yahoo Finance: Dollar General upgraded at Stifel as higher-income shoppers trade in",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/dollar-general-upgraded-stifel-higher-133009398.html"
+        }
+      ],
+      "calledAt": "2026-12-21T06:00:16.496147-08:00",
+      "calledSession": "2026-12-21",
+      "validThrough": "2026-12-21",
+      "entryType": "breakout",
+      "entryLow": 143.6,
+      "entryHigh": 143.6,
+      "chasePct": 0.015,
+      "target": 148.5,
+      "stop": 139.0,
+      "targetPct": 0.03412256267409486,
+      "stopPct": -0.03203342618384397,
+      "rewardRisk": 1.0652173913043503,
+      "maxHoldDays": 3,
+      "sizeHintPct": 0.12,
+      "priceAtCall": 141.35,
+      "risk": "Premarket reaction is muted (+0.1% on thin volume), so it may never trigger; a defensive name may lag a risk-on tape, and the CEO transition and FTC suit are overhangs.",
+      "status": "pending"
     }
   ],
   "closed": [
