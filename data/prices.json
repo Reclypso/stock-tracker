@@ -7,16 +7,16 @@
       "time": "2026-12-18T21:21:17Z"
     },
     "ANF": {
-      "changePct": -1.98,
-      "prevClose": 182.5972,
+      "changePct": -0.36,
+      "prevClose": 179.63,
       "price": 178.99,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
     },
     "CARL": {
-      "changePct": -2.12,
-      "prevClose": 27.3,
+      "changePct": -0.0,
+      "prevClose": 26.72,
       "price": 26.72,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
     },
     "CBOE": {
       "changePct": 1.78,
@@ -31,28 +31,28 @@
       "time": "2026-12-18T21:21:17Z"
     },
     "CHWY": {
-      "changePct": 2.04,
-      "prevClose": 25.7852,
+      "changePct": -0.0,
+      "prevClose": 26.31,
       "price": 26.31,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
     },
     "CIBR": {
-      "changePct": 3.91,
-      "prevClose": 111.98,
+      "changePct": -2.32,
+      "prevClose": 119.1281,
       "price": 116.36,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
     },
     "DLTR": {
-      "changePct": 2.47,
-      "prevClose": 147.5,
+      "changePct": 0.0,
+      "prevClose": 151.1361,
       "price": 151.14,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
     },
     "ELF": {
-      "changePct": 0.32,
-      "prevClose": 111.44,
+      "changePct": 0.33,
+      "prevClose": 111.4325,
       "price": 111.8,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
     },
     "EXPO": {
       "changePct": 1.12,
@@ -61,40 +61,40 @@
       "time": "2026-12-18T21:21:17Z"
     },
     "FROG": {
-      "changePct": 1.74,
-      "prevClose": 118.43,
+      "changePct": -1.3,
+      "prevClose": 122.08,
       "price": 120.49,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
     },
     "GKOS": {
-      "changePct": 1.9,
-      "prevClose": 262.2,
+      "changePct": 0.0,
+      "prevClose": 267.19,
       "price": 267.19,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
     },
     "IBB": {
-      "changePct": -0.48,
-      "prevClose": 221.8,
+      "changePct": -0.03,
+      "prevClose": 220.8,
       "price": 220.73,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
     },
     "IBN": {
-      "changePct": -1.02,
-      "prevClose": 37.25,
+      "changePct": -0.0,
+      "prevClose": 36.87,
       "price": 36.87,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
     },
     "LNG": {
-      "changePct": -0.12,
-      "prevClose": 306.9952,
+      "changePct": -0.17,
+      "prevClose": 307.15,
       "price": 306.63,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
     },
     "MGNI": {
-      "changePct": -0.27,
-      "prevClose": 32.97,
+      "changePct": -0.41,
+      "prevClose": 33.0153,
       "price": 32.88,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
     },
     "OPRT": {
       "changePct": 0.56,
@@ -103,28 +103,34 @@
       "time": "2026-12-18T21:21:17Z"
     },
     "QNST": {
-      "changePct": 1.43,
-      "prevClose": 21.0,
+      "changePct": 2.01,
+      "prevClose": 20.88,
       "price": 21.3,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
     },
     "S": {
-      "changePct": 6.35,
-      "prevClose": 31.98,
+      "changePct": -0.17,
+      "prevClose": 34.0664,
       "price": 34.01,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
     },
     "SN": {
-      "changePct": 1.62,
-      "prevClose": 248.99,
+      "changePct": -0.71,
+      "prevClose": 254.82,
       "price": 253.02,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
+    },
+    "TAC": {
+      "changePct": 0.0,
+      "prevClose": 15.13,
+      "price": 15.13,
+      "time": "2026-12-21T13:10:51Z"
     },
     "TLS": {
-      "changePct": 7.16,
-      "prevClose": 10.788,
+      "changePct": -0.26,
+      "prevClose": 11.59,
       "price": 11.56,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
     },
     "TRGP": {
       "changePct": 2.25,
@@ -133,23 +139,23 @@
       "time": "2026-12-18T21:21:17Z"
     },
     "UPBD": {
-      "changePct": -7.75,
-      "prevClose": 33.8121,
+      "changePct": -1.92,
+      "prevClose": 31.8,
       "price": 31.19,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
     },
     "XERS": {
-      "changePct": -0.95,
-      "prevClose": 20.7972,
+      "changePct": 0.37,
+      "prevClose": 20.5247,
       "price": 20.6,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
     },
     "ZIP": {
-      "changePct": -1.54,
-      "prevClose": 7.13,
+      "changePct": -1.82,
+      "prevClose": 7.15,
       "price": 7.02,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:10:51Z"
     }
   },
-  "updated": "2026-12-18T21:21:17Z"
+  "updated": "2026-12-21T13:10:51Z"
 }
