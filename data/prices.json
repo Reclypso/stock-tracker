@@ -97,10 +97,10 @@
       "time": "2026-12-21T13:10:51Z"
     },
     "OPRT": {
-      "changePct": 0.56,
-      "prevClose": 10.65,
+      "changePct": 0.0,
+      "prevClose": 10.71,
       "price": 10.71,
-      "time": "2026-12-18T21:21:17Z"
+      "time": "2026-12-21T13:11:35Z"
     },
     "QNST": {
       "changePct": 2.01,
@@ -151,11 +151,11 @@
       "time": "2026-12-21T13:10:51Z"
     },
     "ZIP": {
-      "changePct": -1.82,
-      "prevClose": 7.15,
+      "changePct": -1.54,
+      "prevClose": 7.13,
       "price": 7.02,
-      "time": "2026-12-21T13:10:51Z"
+      "time": "2026-12-21T13:11:35Z"
     }
   },
-  "updated": "2026-12-21T13:10:51Z"
+  "updated": "2026-12-21T13:11:35Z"
 }
